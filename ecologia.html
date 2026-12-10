@@ -8,15 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ЭкоШпора 11" />
   <meta name="theme-color" content="#0A0A0D" />
-  <title>ЭкоШпора 11 — Калуга Edition</title>
+  <title>ЭкоШпора 11 — Калуга</title>
 
   <!-- Inline SVG Apple Touch Icon -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230A0A0D'/%3E%3Crect x='12' y='12' width='156' height='156' rx='32' fill='%23131318' stroke='%23A78BFA' stroke-opacity='0.45' stroke-width='3'/%3E%3Ctext x='90' y='108' font-family='sans-serif' font-weight='700' font-size='64' text-anchor='middle' fill='%23F3F4F6'%3E11%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230A0A0D'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23131318' stroke='%23A855F7' stroke-opacity='0.5' stroke-width='3'/%3E%3Ctext x='90' y='108' font-family='sans-serif' font-weight='700' font-size='64' text-anchor='middle' fill='%23F3F4F6'%3E11%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter (body) + Comfortaa (brand title) -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +26,7 @@
       theme: {
         extend: {
           fontFamily: {
-            brand: ['Comfortaa', 'sans-serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -38,14 +37,18 @@
     :root {
       --bg-page: #0A0A0D;
       --bg-card: #131318;
-      --bg-elevated: #1A1A22;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-inner: rgba(255, 255, 255, 0.06);
-      --accent: #A78BFA;
-      --accent-soft: rgba(167, 139, 250, 0.14);
-      --text-primary: #F3F4F6;
-      --text-secondary: #9CA3AF;
-      --text-muted: #6B7280;
+      --bg-sub: #1A1A22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --accent: #C084FC;
+      --accent-strong: #A855F7;
+      --accent-bg: rgba(168, 85, 247, 0.14);
+      --green: #34D399;
+      --red: #F87171;
+      --text-1: #F3F4F6;
+      --text-2: #9CA3AF;
+      --text-3: #6B7280;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -55,8 +58,8 @@
 
     html, body {
       background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-size: 15px;
       line-height: 1.55;
       overscroll-behavior-y: none;
@@ -64,44 +67,44 @@
       min-height: 100vh;
     }
 
-    /* Clean Matte Card Surface */
-    .surface-card {
+    /* Matte Minimal Surfaces */
+    .card {
       background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 18px;
     }
 
-    .surface-sub {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-inner);
+    .subcard {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
     }
 
-    .card-divider {
-      border-top: 1px solid var(--border-inner);
+    .divider {
+      border-top: 1px solid var(--border-soft);
     }
 
-    /* Frosted Glass ONLY for Sticky Header & Floating Bottom Dock */
+    /* Frosted Glass ONLY on Sticky Header & Bottom Dock */
     .frosted-header {
       padding-top: calc(12px + env(safe-area-inset-top));
       padding-bottom: 12px;
-      background-color: rgba(18, 18, 24, 0.84);
+      background-color: rgba(16, 16, 22, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
     }
 
     .main-wrap {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(102px + env(safe-area-inset-bottom));
     }
 
-    .dock-container {
+    .dock-wrap {
       position: fixed;
       left: 0;
       right: 0;
       bottom: calc(12px + env(safe-area-inset-bottom));
       z-index: 40;
-      padding: 0 12px;
+      padding: 0 10px;
       pointer-events: none;
       display: flex;
       justify-content: center;
@@ -110,16 +113,16 @@
     .frosted-dock {
       pointer-events: auto;
       width: 100%;
-      max-width: 540px;
-      background-color: rgba(18, 18, 24, 0.84);
+      max-width: 600px;
+      background-color: rgba(16, 16, 22, 0.86);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
       padding: 5px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
     }
 
     .dock-btn {
@@ -128,24 +131,70 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 7px 4px;
-      border-radius: 14px;
-      color: var(--text-secondary);
-      font-size: 11px;
+      padding: 7px 2px;
+      border-radius: 15px;
+      color: var(--text-2);
+      font-size: 10.5px;
       font-weight: 500;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.22s var(--spring), color 0.22s var(--spring), transform 0.16s var(--spring);
+    }
+
+    .dock-btn:active {
+      transform: scale(0.94);
     }
 
     .dock-btn.active {
-      background-color: var(--accent-soft);
+      background-color: var(--accent-bg);
       color: var(--accent);
       font-weight: 600;
     }
 
-    /* Minimal Segmented Control & Pills */
+    /* Spring Animations */
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-animate {
+      animation: tabEnter 0.28s var(--spring) both;
+    }
+
+    /* Smooth Accordion via CSS Grid */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--spring), opacity 0.24s ease;
+      opacity: 0;
+    }
+
+    .accordion-body.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .chevron {
+      transition: transform 0.26s var(--spring);
+    }
+
+    .chevron.rotated {
+      transform: rotate(180deg);
+    }
+
+    /* Tactile Buttons & Controls */
+    .tap {
+      transition: transform 0.16s var(--spring), background-color 0.18s ease, border-color 0.18s ease, opacity 0.16s ease;
+    }
+    .tap:active {
+      transform: scale(0.975);
+    }
+
     .segmented {
       background-color: var(--bg-page);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 3px;
       display: grid;
@@ -158,84 +207,80 @@
       border-radius: 9px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
+      color: var(--text-2);
+      transition: all 0.2s var(--spring);
     }
 
     .seg-btn.active {
-      background-color: var(--accent-soft);
+      background-color: var(--accent-bg);
       color: var(--accent);
       font-weight: 600;
     }
 
-    .filter-pill {
+    .pill {
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      transition: all 0.2s var(--spring);
     }
 
-    .filter-pill.active {
-      background-color: var(--accent-soft);
-      border-color: rgba(167, 139, 250, 0.35);
+    .pill.active {
+      background-color: var(--accent-bg);
+      border-color: rgba(168, 85, 247, 0.4);
       color: var(--accent);
       font-weight: 600;
     }
 
-    .btn-tap {
-      transition: opacity 0.12s ease, transform 0.12s ease;
-    }
-    .btn-tap:active {
-      opacity: 0.82;
-      transform: scale(0.985);
+    .progress-fill {
+      transition: width 0.45s var(--spring);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#A78BFA]/25 selection:text-[#F3F4F6]">
+<body class="antialiased selection:bg-[#A855F7]/25 selection:text-[#F3F4F6]">
 
-  <!-- Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1A1A22] border border-white/10 text-xs font-medium text-[#F3F4F6]">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1A1A22] border border-white/10 text-xs font-medium text-[#F3F4F6] shadow-lg">
     <span id="toastText">Готово</span>
   </div>
 
   <!-- PWA / GitHub Pages Modal -->
   <div id="pwaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="surface-card max-w-md w-full p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+    <div class="card max-w-md w-full p-5 space-y-4 max-h-[88vh] overflow-y-auto tab-animate">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-semibold text-[#F3F4F6]">PWA и GitHub Pages</h3>
-          <p class="text-xs text-[#9CA3AF]">Запуск как нативное приложение на iOS</p>
+          <h3 class="text-base font-semibold text-[#F3F4F6]">iOS PWA и GitHub Pages</h3>
+          <p class="text-xs text-[#9CA3AF]">Запуск как нативное приложение без браузера</p>
         </div>
-        <button onclick="closePwaModal()" class="btn-tap w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-[#9CA3AF]" aria-label="Закрыть">
+        <button onclick="closePwaModal()" class="tap w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-[#9CA3AF]" aria-label="Закрыть">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="space-y-3 text-sm text-[#9CA3AF]">
-        <div class="surface-sub p-3.5 space-y-1.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#A78BFA]">1. GitHub Pages</div>
-          <p>Создай публичный репозиторий на GitHub, загрузи этот файл как <code class="text-[#F3F4F6]">index.html</code> в ветку <code class="text-[#F3F4F6]">main</code> и включи <span class="text-[#F3F4F6]">Settings → Pages → Deploy from a branch (main / root)</span>.</p>
+        <div class="subcard p-3.5 space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C084FC]">1. Деплой на GitHub Pages</div>
+          <p>Создай публичный репозиторий, залей этот файл как <code class="text-[#F3F4F6]">index.html</code> в корень ветки <code class="text-[#F3F4F6]">main</code>, затем открой <span class="text-[#F3F4F6]">Settings → Pages → Deploy from a branch (main / root)</span>.</p>
         </div>
 
-        <div class="surface-sub p-3.5 space-y-1.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#A78BFA]">2. Экран «Домой» в iOS Safari</div>
-          <p>Открой сайт в Safari, нажми <span class="text-[#F3F4F6]">«Поделиться» → «На экран „Домой“»</span>. Приложение откроется без адресной строки с учётом safe-area.</p>
+        <div class="subcard p-3.5 space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C084FC]">2. Экран «Домой» в iOS Safari</div>
+          <p>Открой ссылку в Safari, нажми <span class="text-[#F3F4F6]">«Поделиться» → «На экран „Домой“»</span>. Приложение откроется в полноэкранном режиме с учётом Dynamic Island и Home Indicator.</p>
         </div>
       </div>
 
-      <div class="pt-3 card-divider flex items-center justify-between gap-3">
-        <button onclick="resetAllProgress()" class="btn-tap px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-[#F87171]">
+      <div class="pt-3 divider flex items-center justify-between gap-3">
+        <button onclick="resetAllProgress()" class="tap px-3.5 py-2 rounded-xl bg-white/[0.05] text-xs font-medium text-[#F87171]">
           Сбросить прогресс
         </button>
-        <button onclick="closePwaModal()" class="btn-tap px-4 py-2 rounded-xl bg-[#A78BFA]/15 text-xs font-semibold text-[#A78BFA]">
-          Закрыть
+        <button onclick="closePwaModal()" class="tap px-4 py-2 rounded-xl bg-[#A855F7]/20 text-xs font-semibold text-[#C084FC]">
+          Понятно
         </button>
       </div>
     </div>
@@ -246,16 +291,16 @@
     <div class="max-w-3xl mx-auto px-4 flex items-center justify-between gap-3">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h1 class="font-brand text-base sm:text-lg font-bold text-[#F3F4F6] tracking-tight truncate">ЭкоШпора 11</h1>
+          <h1 class="text-base sm:text-lg font-bold text-[#F3F4F6] tracking-tight truncate">ЭкоШпора 11</h1>
           <span class="text-xs text-[#6B7280] font-medium">Калуга</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <span id="headerProgress" class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#9CA3AF]">
-          Выучено <strong id="learnedCountText" class="text-[#F3F4F6] font-semibold">0/56</strong>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#9CA3AF]">
+          Q&amp;A: <strong id="headerLearnedText" class="text-[#F3F4F6] font-semibold">0/52</strong>
         </span>
-        <button onclick="openPwaModal()" class="btn-tap px-3 py-1.5 rounded-full bg-[#A78BFA]/15 text-xs font-semibold text-[#A78BFA]">
+        <button onclick="openPwaModal()" class="tap px-3 py-1.5 rounded-full bg-[#A855F7]/15 border border-[#A855F7]/30 text-xs font-semibold text-[#C084FC]">
           PWA
         </button>
       </div>
@@ -265,34 +310,50 @@
   <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-4 pt-5 main-wrap">
 
-    <!-- ==================== TAB 1: МУНИЦИПЫ ==================== -->
-    <section id="tab-municips" class="tab-panel space-y-4">
-      <!-- Compact Summary -->
-      <div class="surface-card p-4 sm:p-5 space-y-2">
+    <!-- ==================== TAB 1: ТЕРМИНЫ ==================== -->
+    <section id="tab-terms" class="tab-panel tab-animate space-y-4">
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-[#F3F4F6]">Словарь терминов (82 понятия)</h2>
+            <p class="text-xs text-[#9CA3AF]">Нажми на термин, чтобы открыть объяснение, примеры и ловушки</p>
+          </div>
+          <span id="termsCountBadge" class="text-xs text-[#6B7280]">82</span>
+        </div>
+        <input id="termsSearchInput" type="text" placeholder="Поиск (экология, Геккель, эдификатор, сукцессия, ПДК)..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-sm text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A855F7]/50" />
+        <div id="termsCatBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <div id="termsList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: МУНИЦИПЫ ==================== -->
+    <section id="tab-municips" class="tab-panel hidden space-y-4">
+      <div class="card p-4 sm:p-5 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base font-semibold text-[#F3F4F6]">Реальные варианты Калужской области</h2>
-          <span class="text-xs text-[#6B7280]">Без эссе · 83 балла</span>
+          <span class="text-xs text-[#6B7280]">21 задание · 83–84 б.</span>
         </div>
         <p class="text-sm text-[#9CA3AF]">
-          Задания 1–8 (одиночный выбор, 16 б.), 9–14 (множественный выбор, 16–17 б.), 15а–15и (Да/Нет, 9 б.), 16–21 (картинки и Красная/Чёрная книги КО, 42 б.).
+          Задания 1–8 (1 ответ, 16 б.), 9–14 (несколько ответов, 16–17 б.), 15а–15и (Да/Нет, 9 б.), 16–21 (картинки и Книги КО, 42 б.).
         </p>
       </div>
 
-      <!-- Controls -->
-      <div class="surface-card p-4 space-y-3">
+      <div class="card p-4 space-y-3">
         <div class="segmented">
-          <button id="year2526Btn" onclick="setMunicipYear('2526')" class="seg-btn active">2025–26 уч. год (9–11 кл.)</button>
-          <button id="year2425Btn" onclick="setMunicipYear('2425')" class="seg-btn">2024–25 уч. год (10–11 кл.)</button>
+          <button id="year2526Btn" onclick="setMunicipYear('2526')" class="seg-btn active">2025–26 (9–11 кл.)</button>
+          <button id="year2425Btn" onclick="setMunicipYear('2425')" class="seg-btn">2024–25 (10–11 кл.)</button>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
           <div class="flex items-center gap-2">
-            <button id="modeShporaBtn" onclick="setMunicipMode('shpora')" class="filter-pill active">Шпора (ответы открыты)</button>
-            <button id="modeTestBtn" onclick="setMunicipMode('test')" class="filter-pill">Тест (проверь себя)</button>
+            <button id="modeShporaBtn" onclick="setMunicipMode('shpora')" class="pill active">Режим шпоры</button>
+            <button id="modeTestBtn" onclick="setMunicipMode('test')" class="pill">Режим теста</button>
           </div>
           <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-[#9CA3AF] select-none">
-            <input id="onlyRepeatsChk" type="checkbox" class="w-4 h-4 rounded accent-[#A78BFA]" />
-            <span>Только повторы (2024↔2025)</span>
+            <input id="onlyRepeatsChk" type="checkbox" class="w-4 h-4 rounded accent-[#A855F7]" />
+            <span>Только 🔥 ПОВТОРЫ</span>
           </label>
         </div>
       </div>
@@ -300,39 +361,23 @@
       <div id="municipList" class="space-y-3.5"></div>
     </section>
 
-    <!-- ==================== TAB 2: КНИГИ КО ==================== -->
-    <section id="tab-books" class="tab-panel hidden space-y-4">
-      <!-- Mini-Quiz Box -->
-      <div class="surface-card p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold text-[#F3F4F6]">Мини-квиз по Книгам КО (42 балла)</h2>
-            <p class="text-xs text-[#9CA3AF]">Тренировка распределения видов по статусу</p>
-          </div>
-          <span class="text-xs text-[#9CA3AF]">Счёт: <strong id="blitzScoreText" class="text-[#F3F4F6]">0</strong></span>
-        </div>
-        <div id="blitzContainer" class="surface-sub p-3.5 space-y-3"></div>
-      </div>
-
-      <!-- Filter & Search -->
-      <div class="surface-card p-4 space-y-3">
-        <input id="booksSearchInput" type="text" placeholder="Поиск по названию или примете..."
-          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-sm text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A78BFA]/50" />
-        <div id="booksFilterBar" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div id="booksList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-    </section>
-
     <!-- ==================== TAB 3: БАЗА Q&A ==================== -->
     <section id="tab-qa" class="tab-panel hidden space-y-4">
-      <div class="surface-card p-4 space-y-3">
-        <input id="qaSearchInput" type="text" placeholder="Поиск по базе (Либих, мирмекохория, сукцессия, ПДК)..."
-          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-sm text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A78BFA]/50" />
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs text-[#9CA3AF]">
+          <span>Прогресс изучения базы</span>
+          <strong id="qaProgressPct" class="text-[#C084FC]">0%</strong>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[#0A0A0D] overflow-hidden">
+          <div id="qaProgressBar" class="progress-fill h-full bg-[#A855F7] rounded-full" style="width: 0%"></div>
+        </div>
+
+        <input id="qaSearchInput" type="text" placeholder="Поиск по базе (Либих, Линдеман, эвтрофикация, ООПТ)..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-sm text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A855F7]/50" />
         <div class="flex items-center justify-between gap-2 text-xs text-[#9CA3AF]">
-          <span id="qaShowingText">Показано: 56</span>
+          <span id="qaShowingText">Показано: 52</span>
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input id="qaUnlearnedChk" type="checkbox" class="w-4 h-4 rounded accent-[#A78BFA]" />
+            <input id="qaUnlearnedChk" type="checkbox" class="w-4 h-4 rounded accent-[#A855F7]" />
             <span>Только неизученные</span>
           </label>
         </div>
@@ -342,23 +387,46 @@
       <div id="qaList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- ==================== TAB 4: ДА / НЕТ ==================== -->
+    <!-- ==================== TAB 4: КНИГИ КО ==================== -->
+    <section id="tab-books" class="tab-panel hidden space-y-4">
+      <!-- Blitz Quiz -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-[#F3F4F6]">Блиц-квиз «Угадай книгу» (42 балла)</h2>
+            <p class="text-xs text-[#9CA3AF]">Определи статус вида в Калужской области</p>
+          </div>
+          <span class="text-xs text-[#9CA3AF]">Счёт: <strong id="blitzScoreText" class="text-[#F3F4F6]">0</strong></span>
+        </div>
+        <div id="blitzContainer" class="subcard p-3.5 space-y-3"></div>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <input id="booksSearchInput" type="text" placeholder="Поиск вида или приметы..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-sm text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A855F7]/50" />
+        <div id="booksFilterBar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="booksList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: ДА / НЕТ ==================== -->
     <section id="tab-tf" class="tab-panel hidden space-y-4">
-      <div class="surface-card p-4 sm:p-5 space-y-3">
+      <div class="card p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-semibold text-[#F3F4F6]">Тренажёр «Да / Нет» (33 утверждения)</h2>
             <p class="text-xs text-[#9CA3AF]">18 реальных утверждений Калуги + 15 ловушек ВсОШ</p>
           </div>
           <div class="flex items-center gap-3 text-xs text-[#9CA3AF]">
-            <span>Серия: <strong id="tfStreakText" class="text-[#F3F4F6]">0</strong></span>
+            <span>Стрик: <strong id="tfStreakText" class="text-[#C084FC]">0</strong></span>
             <span>Верно: <strong id="tfScoreText" class="text-[#34D399]">0/0</strong></span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div id="tfFilterBar" class="flex flex-wrap gap-2"></div>
-          <button onclick="resetAndShuffleTF()" class="btn-tap px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#9CA3AF] hover:text-[#F3F4F6]">
+          <button onclick="resetAndShuffleTF()" class="tap px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#9CA3AF] hover:text-[#F3F4F6]">
             Перемешать
           </button>
         </div>
@@ -367,36 +435,43 @@
       <div id="tfList" class="space-y-3.5"></div>
     </section>
 
-    <!-- ==================== TAB 5: ШПОРА ==================== -->
+    <!-- ==================== TAB 6: ШПОРА ==================== -->
     <section id="tab-shpora" class="tab-panel hidden space-y-5">
-      <!-- Block 1: Top 15 Traps -->
+      <!-- Top 15 Traps -->
       <div class="space-y-3">
-        <h2 class="text-base font-semibold text-[#F3F4F6]">1. Топ-15 ловушек жюри</h2>
+        <h2 class="text-base font-semibold text-[#F3F4F6]">1. Топ-15 главных ловушек жюри</h2>
         <div id="trapsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- Block 2: Glossary / Prefixes with Search -->
-      <div class="surface-card p-4 sm:p-5 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold text-[#F3F4F6]">2. Справочник терминов и корней</h2>
-            <p class="text-xs text-[#9CA3AF]">Быстрая расшифровка терминов на тесте</p>
-          </div>
-          <input id="glossarySearchInput" type="text" placeholder="Найти термин..."
-            class="w-full sm:w-56 px-3 py-2 rounded-xl bg-[#0A0A0D] border border-white/[0.08] text-xs text-[#F3F4F6] placeholder-[#6B7280] focus:outline-none focus:border-[#A78BFA]/50" />
+      <!-- Greek & Latin Roots -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-semibold text-[#F3F4F6]">2. Греческие и латинские корни</h2>
+          <p class="text-xs text-[#9CA3AF]">Позволяют расшифровать незнакомый термин прямо на тесте</p>
         </div>
-        <div id="glossaryList" class="divide-y divide-white/[0.06]"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] text-xs text-[#6B7280]">
+                <th class="py-2 pr-3 font-medium">Корень</th>
+                <th class="py-2 pr-3 font-medium">Значение</th>
+                <th class="py-2 font-medium">Примеры</th>
+              </tr>
+            </thead>
+            <tbody id="rootsTableBody" class="divide-y divide-white/[0.06] text-sm"></tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- Block 3: Python Parser -->
-      <div class="surface-card p-4 sm:p-5 space-y-3">
+      <!-- Python Parser -->
+      <div class="card p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-semibold text-[#F3F4F6]">3. Python-скрипт для архивов ВсОШ</h2>
-            <p class="text-xs text-[#9CA3AF]">Скачивает PDF с olimpiada.ru в локальную папку</p>
+            <p class="text-xs text-[#9CA3AF]">Выкачивает PDF-файлы заданий и ключей с olimpiada.ru</p>
           </div>
-          <button onclick="copyPythonCode()" class="btn-tap px-3.5 py-1.5 rounded-full bg-[#A78BFA]/15 text-xs font-semibold text-[#A78BFA]">
-            Скопировать код
+          <button onclick="copyPythonCode()" class="tap px-3.5 py-1.5 rounded-full bg-[#A855F7]/15 border border-[#A855F7]/30 text-xs font-semibold text-[#C084FC]">
+            Копировать
           </button>
         </div>
 
@@ -432,20 +507,24 @@ for i, link in enumerate(links, 1):
 
   </main>
 
-  <!-- Floating Frosted Bottom Dock -->
-  <div class="dock-container">
+  <!-- Floating Frosted Bottom Dock (6 Tabs) -->
+  <div class="dock-wrap">
     <nav class="frosted-dock" aria-label="Навигация">
-      <button data-tab="municips" class="dock-btn active">
+      <button data-tab="terms" class="dock-btn active">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Термины</span>
+      </button>
+      <button data-tab="municips" class="dock-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         <span>Муниципы</span>
-      </button>
-      <button data-tab="books" class="dock-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span>Книги КО</span>
       </button>
       <button data-tab="qa" class="dock-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
         <span>База Q&amp;A</span>
+      </button>
+      <button data-tab="books" class="dock-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <span>Книги КО</span>
       </button>
       <button data-tab="tf" class="dock-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -459,14 +538,14 @@ for i, link in enumerate(links, 1):
   </div>
 
   <script>
-    // ==================== DYNAMIC PWA MANIFEST ====================
+    // ==================== INLINE DATA-URI PWA MANIFEST ====================
     (function setupManifest() {
       try {
         const iconSvg = "data:image/svg+xml," + encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0A0A0D"/><rect x="32" y="32" width="448" height="448" rx="92" fill="#131318" stroke="#A78BFA" stroke-width="10"/><text x="256" y="310" font-family="sans-serif" font-weight="700" font-size="190" text-anchor="middle" fill="#F3F4F6">11</text></svg>`
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0A0A0D"/><rect x="32" y="32" width="448" height="448" rx="92" fill="#131318" stroke="#A855F7" stroke-width="10"/><text x="256" y="310" font-family="sans-serif" font-weight="700" font-size="190" text-anchor="middle" fill="#F3F4F6">11</text></svg>`
         );
         const manifest = {
-          name: "ЭкоШпора 11 — Калуга Edition",
+          name: "ЭкоШпора 11 — Калуга",
           short_name: "ЭкоШпора 11",
           start_url: ".",
           display: "standalone",
@@ -474,50 +553,160 @@ for i, link in enumerate(links, 1):
           theme_color: "#0A0A0D",
           icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
         };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const dataUri = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
         const link = document.createElement("link");
         link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
+        link.href = dataUri;
         document.head.appendChild(link);
       } catch (e) {}
     })();
 
+    // ==================== DATA: 82 TERMS ====================
+    const TERM_CATS = [
+      { id: 'all', label: 'Все (82)' },
+      { id: 'general', label: 'Общая экология' },
+      { id: 'adapt', label: 'Организмы и адаптации' },
+      { id: 'pop', label: 'Популяции и биоценозы' },
+      { id: 'bio', label: 'Биосфера и ресурсы' },
+      { id: 'prot', label: 'Охрана и проблемы' }
+    ];
+
+    const TERMS_DATA = [
+      // Общая экология и разделы (1-10)
+      {
+        id: 1, cat: 'general', name: 'Экология',
+        short: 'Наука о взаимодействиях живых организмов между собой и с окружающей средой (Э. Геккель, 1866).',
+        detail: 'Термин ввёл немецкий биолог Эрнст Геккель в 1866 году от греческих слов «oikos» (дом, жилище) и «logos» (наука). Включает 4 классических подраздела: аутэкология (особь и среда), демэкология (популяции), синэкология (сообщества/биоценозы) и геоэкология (биосфера и экосистемы планеты).',
+        example: 'Изучение влияния температуры на размножение сосны, динамики численности волков в лесу или круговорота углерода.',
+        trap: 'Экология — это НЕ «хорошее/плохое состояние природы» и НЕ синоним охраны природы. Нельзя писать «плохая экология», правильно — «неблагоприятная экологическая обстановка».'
+      },
+      { id: 2, cat: 'general', name: 'Аутэкология', short: 'Раздел экологии, изучающий взаимоотношения отдельного организма (вида) со средой.', detail: 'Исследует пределы выносливости особи к температуре, влажности, свету и её физиологические и морфологические адаптации.', example: 'Как верблюжья колючка переносит жару +50°C.', trap: 'Не путай с демэкологией (популяции) и синэкологией (сообщества).' },
+      { id: 3, cat: 'general', name: 'Демэкология', short: 'Экология популяций: изучает численность, плотность, возрастную структуру и динамику популяций.', detail: 'От греч. «demos» — народ. Объясняет, почему численность вида растёт, падает или колеблется волнами.', example: 'Анализ циклов численности зайца-беляка и рыси.', trap: 'Оперирует именно популяцией одного вида, а не всем лесом.' },
+      { id: 4, cat: 'general', name: 'Синэкология', short: 'Экология сообществ (биоценозов): изучает связи между разными видами в экосистеме.', detail: 'От греч. «syn» — вместе. Изучает пищевые цепи, конкуренцию, симбиоз, ярусность и сукцессии.', example: 'Взаимоотношения деревьев, грибов, насекомых и птиц в дубраве.', trap: 'Синэкология всегда про многовидовые сообщества.' },
+      { id: 5, cat: 'general', name: 'Геоэкология (глобальная экология)', short: 'Изучает биосферу целиком и взаимодействие геосфер Земли с живым веществом и человеком.', detail: 'Рассматривает глобальные круговороты, изменение климата и антропогенную трансформацию ландшафтов.', example: 'Оценка влияния таяния вечной мерзлоты на климат планеты.', trap: 'Не путай с геологией (наукой о земной коре).' },
+      { id: 6, cat: 'general', name: 'Экологические факторы', short: 'Любые элементы среды, способные прямо или косвенно влиять на живые организмы.', detail: 'Делятся на 3 группы: абиотические (неживая природа: свет, температура, давление), биотические (влияние других организмов) и антропогенные (деятельность человека).', example: 'Заморозки, поедание травы оленями, вырубка леса.', trap: 'Освещённость и солёность — абиотические факторы, а вытаптывание туристами — антропогенный.' },
+      { id: 7, cat: 'general', name: 'Лимитирующий (ограничивающий) фактор', short: 'Фактор среды, который в данный момент находится в минимуме или максимуме и сдерживает развитие организма.', detail: 'Даже если все остальные условия идеальны, выживание и рост определяет именно этот фактор (законы Либиха и Шелфорда).', example: 'В пустыне — вода, на глубине океана — свет, в тундре — тепло.', trap: 'Лимитировать может не только недостаток, но и ИЗБЫТОК (например, избыток света или солей).' },
+      { id: 8, cat: 'general', name: 'Экологическая валентность (пластичность)', short: 'Способность вида приспосабливаться к колебаниям того или иного фактора среды.', detail: 'Определяет ширину зоны толерантности: чем шире диапазон выносимых значений, тем выше пластичность вида.', example: 'Бурый медведь имеет высокую валентность по температуре, а коала — низкую по пище.', trap: 'Виды с узкой валентностью — стенобионты, с широкой — эврибионты.' },
+      { id: 9, cat: 'general', name: 'Биоиндикация', short: 'Оценка состояния и загрязнённости среды с помощью чувствительных живых организмов.', detail: 'Дешёвый и наглядный метод мониторинга, показывающий суммарный эффект загрязнений за длительное время.', example: 'Лихеноиндикация — оценка чистоты воздуха по видовому составу лишайников.', trap: 'Лучшие биоиндикаторы — стенобионты, а не выносливые эврибионты.' },
+      { id: 10, cat: 'general', name: 'Адаптация', short: 'Приспособление организма или популяции к условиям среды, повышающее шансы на выживание и размножение.', detail: 'Бывают морфологические (строение), физиологические (обмен веществ) и поведенческие (миграции, спячка).', example: 'Белая шерсть песца зимой, накопление жира перед спячкой.', trap: 'Любая адаптация ОТНОСИТЕЛЬНА: покровительственная окраска не гарантирует выживание всем особям.' },
+
+      // Организмы и адаптации (11-26)
+      { id: 11, cat: 'adapt', name: 'Суккуленты', short: 'Растения засушливых мест, имеющие специальные ткани для запасания воды.', detail: 'Относятся к ксерофитам. Бывают листовые (алоэ, молодило) и стеблевые (кактусы). Имеют толстую кутикулу и часто колючки вместо листьев.', example: 'Кактус, алоэ, очиток, агава.', trap: 'В пустыне суккуленты и склерофиты ОДИНАКОВО конкурентоспособны (вопрос Калуги 2024–25).' },
+      { id: 12, cat: 'adapt', name: 'Склерофиты', short: 'Засухоустойчивые растения с жёсткими кожистыми листьями и глубокой корневой системой.', detail: 'Не запасают воду впрок, а экономно её расходуют и способны переносить сильное обезвоживание без гибели.', example: 'Саксаул, верблюжья колючка, ковыль, полынь.', trap: 'Склерофиты не «лучше» и не «хуже» суккулентов — это две равноценные стратегии.' },
+      { id: 13, cat: 'adapt', name: 'Стенобионты', short: 'Организмы, способные жить только в узком диапазоне условий среды.', detail: 'Очень чувствительны к малейшим изменениям температуры, солёности или загрязнения, поэтому служат лучшими биоиндикаторами.', example: 'Ручьевая форель, коралловые полипы, коала, кустистые лишайники.', trap: 'В тесте Калуги 2025–26: лучшие индикаторы — виды, требующие строго определённых условий.' },
+      { id: 14, cat: 'adapt', name: 'Эврибионты', short: 'Организмы, выдерживающие широкие колебания факторов среды.', detail: 'Обладают высокой экологической пластичностью и обычно имеют обширные ареалы распространения.', example: 'Серая крыса, волк, одуванчик, сосна обыкновенная.', trap: 'Эврибионты — плохие биоиндикаторы, так как выживают даже при загрязнении.' },
+      { id: 15, cat: 'adapt', name: 'Гомойотермные (теплокровные)', short: 'Животные, способные поддерживать постоянную температуру тела независимо от среды.', detail: 'Затрачивают много энергии пищи на терморегуляцию, но могут оставаться активными в мороз.', example: 'Птицы и млекопитающие.', trap: 'К ним относятся только птицы и млекопитающие (пресмыкающиеся — пойкилотермные).' },
+      { id: 16, cat: 'adapt', name: 'Пойкилотермные (холоднокровные)', short: 'Организмы, температура тела которых зависит от температуры окружающей среды.', detail: 'При похолодании их обмен веществ замедляется, и они впадают в оцепенение.', example: 'Рыбы, амфибии, рептилии, все беспозвоночные.', trap: 'Их преимущество — гораздо меньшая потребность в пище по сравнению с теплокровными.' },
+      { id: 17, cat: 'adapt', name: 'Фотопериодизм', short: 'Реакция организмов на сезонное изменение длины светового дня.', detail: 'Длина дня — самый надёжный астрономический сигнал для подготовки к зиме или размножению.', example: 'Листопад, отлёт перелётных птиц, линька зайца.', trap: 'Главный сигнал для миграции птиц — именно длина дня, а не похолодание.' },
+      { id: 18, cat: 'adapt', name: 'Мирмекохория', short: 'Распространение семян и плодов растений муравьями.', detail: 'Семена имеют мясистый питательный придаток — ариллус (элайосому). Муравьи уносят семя в муравейник, съедают придаток, а семя прорастает.', example: 'Хохлатка, чабрец, чистотел, копытень, фиалка.', trap: 'Прямой вопрос из варианта Калуги 2024–25 (№2).' },
+      { id: 19, cat: 'adapt', name: 'Барохория', short: 'Опадание тяжёлых плодов и семян под действием силы тяжести.', detail: 'От греч. «барос» — тяжесть. Семена падают прямо под материнским растением.', example: 'Жёлуди дуба, каштаны, грецкие орехи.', trap: 'Часто дополняется синзоохорией (белки и сойки растаскивают жёлуди).' },
+      { id: 20, cat: 'adapt', name: 'Анемохория', short: 'Распространение семян, плодов и спор с помощью ветра.', detail: 'От греч. «анемос» — ветер. Семена имеют летучки-парашюты, крылатки или микроскопический размер.', example: 'Одуванчик, клён, берёза, сосна, тополь.', trap: 'Не путай с анемофилией (опыление ветром)!' },
+      { id: 21, cat: 'adapt', name: 'Орнитохория', short: 'Распространение семян и плодов птицами.', detail: 'Птицы поедают яркие сочные плоды, а твёрдые семена не перевариваются и разносятся на большие расстояния.', example: 'Рябина, черёмуха, облепиха, ландыш.', trap: 'Является частным случаем зоохории.' },
+      { id: 22, cat: 'adapt', name: 'Синзоохория', short: 'Распространение семян животными при их активном растаскивании и запасании на зиму.', detail: 'Часть спрятанных запасов остаётся несъеденной и весной прорастает.', example: 'Кедровка (кедровые орешки), белка, сойка (жёлуди).', trap: 'Отличается от эндозоохории (прохождение через ЖКТ).' },
+      { id: 23, cat: 'adapt', name: 'Анемофилия и энтомофилия', short: 'Анемофилия — опыление ветром; энтомофилия — опыление насекомыми.', detail: 'Ветроопыляемые растения имеют невзрачные цветки и много лёгкой пыльцы; насекомоопыляемые — яркий венчик, запах и нектар.', example: 'Берёза, злаки (анемофилия); яблоня, клевер (энтомофилия).', trap: 'Корень «-филия» = опыление, а «-хория» = распространение семян.' },
+      { id: 24, cat: 'adapt', name: 'Миксотрофы', short: 'Организмы, сочетающие автотрофный (фотосинтез) и гетеротрофный способы питания.', detail: 'Насекомоядные растения фотосинтезируют, но ловят насекомых, чтобы восполнить дефицит азота на бедных болотных почвах.', example: 'Росянка, венерина мухоловка, пузырчатка, эвглена зелёная.', trap: 'Прямой вопрос Калуги 2024–25 (№3 — росянка).' },
+      { id: 25, cat: 'adapt', name: 'Физиологическая сухость', short: 'Состояние, когда воды в почве много, но корни растений не могут её всасывать.', detail: 'Возникает на холодных кислых болотах или сильно засолённых почвах.', example: 'Клюква, багульник и сосна на верховых болотах тайги.', trap: 'Утверждение «Растения болот таёжной зоны часто испытывают нехватку воды» — ВЕРНО (Калуга 2024–25).' },
+      { id: 26, cat: 'adapt', name: 'Гелиофиты и сциофиты', short: 'Гелиофиты — светолюбивые растения; сциофиты — тенелюбивые растения.', detail: 'Светолюбивые растут на открытых местах и в верхнем ярусе; тенелюбивые — под пологом леса.', example: 'Сосна, берёза, подорожник (гелиофиты); кислица, копытень (сциофиты).', trap: 'Сильное повышение освещённости может снижать фотосинтез (фотоингибирование).' },
+
+      // Популяции и биоценозы (27-50)
+      { id: 27, cat: 'pop', name: 'Популяция', short: 'Совокупность особей одного вида, длительно обитающих на общей территории и свободно скрещивающихся между собой.', detail: 'Элементарная единица эволюции. Характеризуется численностью, плотностью, рождаемостью, смертностью и возрастной структурой.', example: 'Все караси в одном изолированном пруду.', trap: 'Обязательно ОДИН вид и общая территория.' },
+      { id: 28, cat: 'pop', name: 'Биоценоз', short: 'Исторически сложившаяся совокупность популяций разных видов (растений, животных, грибов, микроорганизмов) на одной территории.', detail: 'Живая (биотическая) часть экосистемы. Включает фитоценоз, зооценоз, микоценоз и микробоценоз.', example: 'Все живые организмы дубравы или луга.', trap: 'Биоценоз + биотоп (неживая среда) = биогеоценоз (экосистема).' },
+      { id: 29, cat: 'pop', name: 'Биотоп', short: 'Участок земной поверхности (суши или водоёма) с однородными абиотическими условиями, занятый биоценозом.', detail: 'Неживая арена жизни: климат, почва, рельеф, вода.', example: 'Песчаный берег реки, дно озера.', trap: 'Биотоп — это «квартира», а биоценоз — «жильцы».' },
+      { id: 30, cat: 'pop', name: 'Экосистема', short: 'Единый природный комплекс, образованный живыми организмами и средой их обитания, связанными обменом веществ и энергии.', detail: 'Термин ввёл А. Тенсли в 1935 г. Безразмерное понятие: от капли воды и пня до океана и биосферы.', example: 'Аквариум, болото, тайга, Мировой океан.', trap: 'В отличие от биогеоценоза (В. Сукачёв), экосистема не привязана к границам растительного сообщества.' },
+      { id: 31, cat: 'pop', name: 'Эдификатор', short: 'Вид-средообразователь, определяющий микроклимат, структуру и условия жизни всего сообщества.', detail: 'Изменяя среду, эдификатор задаёт, какие другие виды смогут рядом с ним выжить.', example: 'Ель в ельнике, дуб в дубраве, сфагнум на болоте, сурки в степи.', trap: 'В варианте Калуги 2025–26 (№2) основными эдификаторами на территориях колоний сурков являются сами СУРКИ.' },
+      { id: 32, cat: 'pop', name: 'Доминант', short: 'Вид, преобладающий в сообществе по численности или биомассе.', detail: 'Обычно доминант и эдификатор совпадают, но не всегда (например, многочисленные травы под пологом дуба — доминанты яруса, но эдификатор — дуб).', example: 'Ковыль в степи, сосна в бору.', trap: 'Малочисленные виды тоже важны — они создают устойчивость биоценоза (Калуга 2024–25).' },
+      { id: 33, cat: 'pop', name: 'Сукцессия (первичная и вторичная)', short: 'Последовательная закономерная смена одних биоценозов другими на определённой территории.', detail: 'Первичная начинается на лишённом почвы субстрате (скалы, пески; пионеры — лишайники). Вторичная — там, где почва и семена сохранились (после пожара, вырубки).', example: 'Зарастание озера → болото → луг → лес.', trap: 'Вторичная сукцессия всегда идёт значительно быстрее первичной.' },
+      { id: 34, cat: 'pop', name: 'Климакс (климаксное сообщество)', short: 'Конечная, наиболее устойчивая и самовоспроизводящаяся стадия сукцессии.', detail: 'В климаксном сообществе биомасса максимальна, а продукция уравновешена дыханием.', example: 'Коренной еловый лес в тайге или дубрава в лесостепи.', trap: 'Климакс не вечен — пожар или вырубка снова запускают вторичную сукцессию.' },
+      { id: 35, cat: 'pop', name: 'Сидераты', short: 'Растения (зелёные удобрения), выращиваемые для запахивания в почву с целью её обогащения азотом и органикой.', detail: 'Улучшают структуру почвы, подавляют сорняки и вредителей.', example: 'Клевер, горох, люпин, горчица, фацелия.', trap: 'Прямой вопрос Калуги 2024–25 (№12): выбрать клевер, горох, горчицу, люпин.' },
+      { id: 36, cat: 'pop', name: 'Симбиоз', short: 'Тесное и длительное сожительство организмов разных видов.', detail: 'В широком смысле включает мутуализм (+/+), комменсализм (+/0) и паразитизм (+/-); в школьной программе чаще подразумевают взаимовыгодное сожительство.', example: 'Лишайник (гриб + водоросль), микориза.', trap: 'Симбиоз клубеньковых бактерий с бобовыми — НЕ микориза! Микориза — это грибы + корни (Калуга 2025–26).' },
+      { id: 37, cat: 'pop', name: 'Мутуализм', short: 'Взаимовыгодное (+/+) и часто обязательное сожительство двух видов.', detail: 'Оба партнёра получают пользу, а при облигатном мутуализме не могут существовать друг без друга.', example: 'Термиты и жгутиконосцы в их кишечнике, микориза, клубеньковые бактерии и бобовые.', trap: 'Если связь необязательна (рак-отшельник и актиния) — это протокооперация.' },
+      { id: 38, cat: 'pop', name: 'Комменсализм', short: 'Тип отношений (+/0), при котором один вид получает пользу, а другому это безразлично.', detail: 'Включает нахлебничество (остатки пищи), квартирантство (убежище) и форезию (перенос).', example: 'Рыба-прилипала и акула, орхидеи-эпифиты на коре деревьев.', trap: 'Не путай с аменсализмом (-/0), где второму виду наносится вред.' },
+      { id: 39, cat: 'pop', name: 'Паразитизм', short: 'Тип отношений (+/-), при котором один организм (паразит) живёт за счёт другого (хозяина), ослабляя его.', detail: 'В отличие от хищника, паразит обычно не убивает хозяина сразу, так как тот служит ему средой обитания и источником пищи.', example: 'Повилика, омела, аскарида, иксодовый клещ.', trap: 'Паразитоиды (наездники) в итоге убивают хозяина.' },
+      { id: 40, cat: 'pop', name: 'Аменсализм', short: 'Тип отношений (-/0), при котором один вид угнетает другой, не получая при этом ни пользы, ни вреда.', detail: 'Часто возникает из-за затенения или случайного выделения токсинов.', example: 'Высокая ель затеняет светолюбивые травы под своей кроной; плесень пеницилл угнетает бактерии.', trap: 'На олимпиадах часто подменяют на комменсализм или конкуренцию.' },
+      { id: 41, cat: 'pop', name: 'Аллелопатия', short: 'Взаимное химическое влияние растений друг на друга через выделение биологически активных веществ.', detail: 'Корни и листья выделяют фитонциды и колины, подавляющие прорастание семян конкурентов.', example: 'Грецкий орех (юглон), полынь, пырей, борщевик.', trap: 'Частный случай аменсализма или химической конкуренции.' },
+      { id: 42, cat: 'pop', name: 'Экологическая ниша', short: 'Место и функциональная роль вида в экосистеме (его «профессия», связи, пища и время активности).', detail: 'По принципу Гаузе два вида не могут устойчиво занимать одну и ту же нишу в одном биотопе.', example: 'Сова и ястреб живут в одном лесу, но охотятся в разное время суток (разные ниши).', trap: 'Не путай с биотопом (местообитание = «адрес», ниша = «профессия»).' },
+      { id: 43, cat: 'pop', name: 'Трофический уровень', short: 'Совокупность организмов, занимающих одинаковое положение в цепи питания.', detail: '1-й уровень — продуценты, 2-й — консументы I порядка (травоядные), 3-й — консументы II порядка (хищники) и т.д.', example: 'Трава (1) → заяц (2) → лиса (3) → волк (4).', trap: 'При переходе на следующий уровень переходит ~10% энергии, а теряется ~90%.' },
+      { id: 44, cat: 'pop', name: 'Продуценты', short: 'Автотрофные организмы, создающие органическое вещество из неорганического (CO₂ и H₂O).', detail: 'Основная масса — фототрофы (зелёные растения, водоросли, цианобактерии), часть — хемотрофы (серобактерии).', example: 'Дуб, клевер, фитопланктон.', trap: 'Обязательный компонент любой устойчивой экосистемы и агроэкосистемы.' },
+      { id: 45, cat: 'pop', name: 'Консументы', short: 'Гетеротрофные организмы, потребляющие готовое органическое вещество других организмов.', detail: 'Консументы I порядка — растительноядные; II, III и IV порядков — хищники и паразиты животных.', example: 'Лось (I), лягушка (II), уж (III), орёл (IV).', trap: 'Хищники могут быть консументами 2-го, 3-го и 4-го порядков (Калуга 2025–26, №11).' },
+      { id: 46, cat: 'pop', name: 'Редуценты', short: 'Организмы, разлагающие мёртвую органику до простых неорганических веществ (минерализация).', detail: 'Замыкают круговорот веществ, возвращая CO₂, воду и минеральные соли обратно продуцентам.', example: 'Сапротрофные бактерии и грибы.', trap: 'Дождевые черви, жуки-могильщики и мокрицы — НЕ редуценты, а детритофаги (консументы)!' },
+      { id: 47, cat: 'pop', name: 'Детритофаги', short: 'Животные, питающиеся мёртвым органическим веществом (детритом) и измельчающие его.', detail: 'Ускоряют работу бактерий и грибов, но сами не доводят органику до полной минерализации.', example: 'Дождевые черви, мокрицы, многоножки, личинки мух.', trap: 'В строгих олимпиадных ключах их относят к консументам.' },
+      { id: 48, cat: 'pop', name: 'r-стратеги и K-стратеги', short: 'Две стратегии размножения: ставка на количество потомства (r) или на его качество и выживаемость (K).', detail: 'r-стратеги быстро размножаются, не заботятся о потомстве и первыми заселяют нарушенные места; K-стратеги живут долго и доминируют в стабильных экосистемах.', example: 'Мыши, одуванчик (r); слоны, дуб, орлы (K).', trap: 'Крупная плейстоценовая мегафауна (мамонты) вымерла во многом из-за своей K-стратегии.' },
+      { id: 49, cat: 'pop', name: 'Максимальная (потенциальная) рождаемость', short: 'Теоретический максимум потомства, который популяция может дать в идеальных условиях.', detail: 'Определяется исключительно физиологической плодовитостью самок данного вида.', example: 'Рыба-луна способна выметать до 300 млн икринок.', trap: 'Прямой вопрос Калуги 2025–26 (№8): ответ — физиологическая плодовитость самок.' },
+      { id: 50, cat: 'pop', name: 'Пространственное распределение особей', short: 'Характер размещения особей популяции на территории: случайное, равномерное или групповое.', detail: 'Равномерное возникает при сильной конкуренции/антагонизме; групповое — при пятнистых ресурсах, защите от хищников и социальных связях.', example: 'Стада оленей (групповое), колонии пингвинов на гнёздах (равномерное).', trap: 'Вопрос №14 в Калуге 2024–25 и 2025–26: причины групп — ресурсы, хищники, соцвзаимодействия.' },
+
+      // Биосфера и ресурсы (51-60)
+      { id: 51, cat: 'bio', name: 'Биосфера', short: 'Глобальная экосистема Земли, область распространения жизни и продуктов её жизнедеятельности.', detail: 'Учение создал В.И. Вернадский. Охватывает нижнюю часть атмосферы (до озонового слоя ~20–25 км), всю гидросферу и верхнюю часть литосферы (3–4 км).', example: 'Вся совокупность экосистем нашей планеты.', trap: 'Выделяют 4 типа вещества биосферы: живое, биогенное, косное и биокосное (почва!).' },
+      { id: 52, cat: 'bio', name: 'Ноосфера', short: 'Высшая стадия развития биосферы, «сфера разума», где разумная деятельность человека становится главным фактором развития.', detail: 'Термин Э. Леруа и П. Тейяра де Шардена, развит В.И. Вернадским.', example: 'Переход к безотходным технологиям и сохранению биоразнообразия.', trap: 'В Калуге 2024–25 и 2025–26 (15и): первой попыткой обеспечения ноосферного развития является концепция устойчивого развития (ВЕРНО).' },
+      { id: 53, cat: 'bio', name: 'Биокосное вещество', short: 'Вещество, создаваемое одновременно живыми организмами и процессами неживой природы.', detail: 'Одна из 4 категорий вещества биосферы по Вернадскому.', example: 'Почва, природные воды, озёрный ил, кора выветривания.', trap: 'Почва — это НЕ косное вещество, а именно биокосное!' },
+      { id: 54, cat: 'bio', name: 'Круговорот веществ', short: 'Многократное циклическое перемещение химических элементов между живыми организмами и неживой природой.', detail: 'Углерод и азот имеют газовую фазу в атмосфере; фосфор совершает осадочный круговорот без газообразных соединений.', example: 'Фотосинтез (CO₂ → органика) и дыхание/гниение (органика → CO₂).', trap: 'Вещество совершает круговорот, а ЭНЕРГИЯ движется однонаправленно (поток энергии).' },
+      { id: 55, cat: 'bio', name: 'Экосистемные услуги', short: 'Прямые и косвенные выгоды (блага), которые человек получает от природных экосистем.', detail: 'Делятся на 4 группы: обеспечивающие (еда, древесина), регулирующие (климат, очистка воды), поддерживающие (почвообразование) и культурные (отдых, эстетика).', example: 'Опыление садов пчёлами, очистка воздуха лесом, отдых на природе.', trap: 'В Калуге 2024–25 (15ж): явления природы для физических и духовных потребностей — экосистемные услуги (ВЕРНО).' },
+      { id: 56, cat: 'bio', name: 'Исчерпаемые возобновимые ресурсы', short: 'Природные ресурсы, способные к самовосстановлению при рациональном использовании.', detail: 'Если скорость их добычи превышает скорость восстановления, они могут полностью исчезнуть.', example: 'Почвенные ресурсы, леса, дикие животные, пресная вода.', trap: 'Почвенные ресурсы — исчерпаемые потенциально возобновимые (Калуга 2024–25, №4).' },
+      { id: 57, cat: 'bio', name: 'Исчерпаемые невозобновимые ресурсы', short: 'Ресурсы, запасы которых не восстанавливаются в масштабах человеческой истории.', detail: 'Образовывались миллионы лет в недрах Земли.', example: 'Нефть, природный газ, каменный уголь, руды металлов.', trap: 'Полезные ископаемые всегда относятся к невозобновимым.' },
+      { id: 58, cat: 'bio', name: 'Неисчерпаемые ресурсы', short: 'Ресурсы, запасы которых практически не убывают при использовании человеком.', detail: 'Включают космические, климатические и водные (в масштабе планеты) ресурсы.', example: 'Солнечная энергия, энергия ветра, приливов, геотермальное тепло.', trap: 'Солнечная энергия и геотермальное тепло — неисчерпаемые.' },
+      { id: 59, cat: 'bio', name: 'Валовая первичная продуктивность (ВПП)', short: 'Общее количество органического вещества, созданного продуцентами в процессе фотосинтеза за единицу времени.', detail: 'Включает всю синтезированную органику, в том числе ту, что сами растения потратят на дыхание.', example: 'Суммарный фотосинтез всего леса за год.', trap: 'Не путай с ЧПП (скорость накопления фитомассы).' },
+      { id: 60, cat: 'bio', name: 'Чистая первичная продуктивность (ЧПП)', short: 'Скорость накопления фитомассы в сообществах (ВПП минус траты растений на дыхание).', detail: 'Именно эта часть продукции идёт на прирост растений и доступна травоядным животным.', example: 'Годовой прирост древесины и листвы в лесу.', trap: 'Прямой вопрос Калуги 2025–26 (№6): скорость накопления фитомассы = ЧПП.' },
+
+      // Охрана природы и проблемы (61-82)
+      { id: 61, cat: 'prot', name: 'Государственный природный заповедник', short: 'ООПТ с самым строгим режимом полной заповедности (полного невмешательства человека).', detail: 'Запрещена любая хозяйственная деятельность, охота, рубка и массовый туризм. Разрешены только научные исследования и мониторинг.', example: 'Заповедник «Калужские засеки».', trap: 'Зоны полного невмешательства обязательно есть в заповедниках и нацпарках (Калуга 2025–26, №12).' },
+      { id: 62, cat: 'prot', name: 'Национальный парк', short: 'Крупная ООПТ с функциональным зонированием: сочетает охрану природы и регулируемый туризм.', detail: 'По закону обязательно включает заповедную зону (полного невмешательства), рекреационную и хозяйственную зоны.', example: 'Национальный парк «Угра» в Калужской области.', trap: 'В нацпарке ТОЖЕ обязательно выделяется зона полного невмешательства!' },
+      { id: 63, cat: 'prot', name: 'Заказник', short: 'ООПТ, созданная для сохранения или восстановления отдельных видов или компонентов природы.', detail: 'Могут быть временными или постоянными; допускается ограниченная хозяйственная деятельность, не вредящая объекту охраны.', example: 'Зоологический или ботанический заказник.', trap: 'В заказниках НЕТ обязательного режима полного невмешательства.' },
+      { id: 64, cat: 'prot', name: 'Памятник природы', short: 'Уникальный, невосполнимый, ценный в экологическом и научном отношении природный объект.', detail: 'Обычно занимает небольшую площадь (водопад, вековое дерево, озеро, геологическое обнажение).', example: 'Калужский городской бор, озеро Тишь.', trap: 'Это локальный объект, а не крупная экосистема с зонированием.' },
+      { id: 65, cat: 'prot', name: 'Красная книга', short: 'Официальный список редких и находящихся под угрозой исчезновения видов животных, растений и грибов.', detail: 'Бывает Международная (МСОП), РФ и региональная (Красная книга Калужской области). Виды в ней подлежат строгой правовой охране.', example: 'Выхухоль, рысь, венерин башмачок, рябчик шахматный, аполлон.', trap: 'Ландыш майский и белый аист в Калужской области находятся в приложении (мониторинге), а не в основном списке!' },
+      { id: 66, cat: 'prot', name: 'Чёрная книга', short: 'Справочник чужеродных инвазивных видов, которые активно расселяются и угрожают местным экосистемам.', detail: 'Помогает планировать меры по сдерживанию и уничтожению опасных вселенцев.', example: 'Борщевик Сосновского, клён ясенелистный, золотарник гигантский, ротан, американская норка.', trap: 'В Калуге за Книги КО дают 42 балла (половину всей олимпиады!).' },
+      { id: 67, cat: 'prot', name: 'Инвазивные виды', short: 'Чужеродные виды, занесённые человеком за пределы их естественного ареала и вытесняющие местную флору и фауну.', detail: 'На новом месте у них нет естественных врагов и болезней, поэтому они дают вспышку численности.', example: 'Колорадский жук, ясеневая изумрудная златка, борщевик Сосновского.', trap: 'Главные причины сегодня: антропогенное вмешательство, туризм и изменение климата (Калуга 2024–25).' },
+      { id: 68, cat: 'prot', name: 'Эндемики', short: 'Виды, обитающие исключительно на ограниченной географической территории и нигде больше в мире.', detail: 'Часто встречаются на островах, в горах и древних озёрах.', example: 'Байкальская нерпа, русская выхухоль (эндемик бассейна Волги, Дона, Урала), кенгуру.', trap: 'Не путай с реликтами (древними видами).' },
+      { id: 69, cat: 'prot', name: 'Реликты', short: 'Древние виды, сохранившиеся до наших дней как остатки флоры и фауны прошлых геологических эпох.', detail: 'Обычно имеют разорванный ареал и нуждаются в охране.', example: 'Гинкго билоба, водяной орех (чилим), выхухоль, щитни.', trap: 'Вид может быть одновременно и реликтом, и эндемиком (как выхухоль).' },
+      { id: 70, cat: 'prot', name: 'Эвтрофикация', short: 'Обогащение водоёмов биогенными элементами (азотом и фосфором), вызывающее бурное «цветение» воды.', detail: 'Массово отмершие водоросли разлагаются бактериями, которые забирают весь кислород → гипоксия и массовый замор рыб.', example: 'Смыв минеральных удобрений с полей и стоки с фосфатными порошками.', trap: 'Рыба гибнет не от самих удобрений, а от резкого дефицита растворённого кислорода.' },
+      { id: 71, cat: 'prot', name: 'Опустынивание', short: 'Деградация земель в засушливых районах под влиянием климата и деятельности человека (перевыпас, вырубка).', detail: 'Прямые последствия: почвенная эрозия, потеря плодородия и снижение биоразнообразия.', example: 'Чёрные земли Калмыкии, зона Сахеля в Африке.', trap: 'В Калуге 2024–25 (15е): «комплекс мер по сохранению почв называется опустыниванием» — НЕВЕРНО.' },
+      { id: 72, cat: 'prot', name: 'Парниковый эффект', short: 'Задержка инфракрасного (теплового) излучения Земли парниковыми газами атмосферы.', detail: 'Естественный парниковый эффект делает Землю пригодной для жизни (+15°C вместо -18°C), но антропогенный рост CO₂, CH₄ и N₂O вызывает глобальное потепление.', example: 'Сжигание угля, нефти и газа, животноводство (метан).', trap: 'НЕ путать с озоновой дырой! Парниковый эффект = ИК-тепло + CO₂/CH₄.' },
+      { id: 73, cat: 'prot', name: 'Озоновая дыра', short: 'Локальное истончение стратосферного озонового слоя (O₃), защищающего Землю от жёсткого УФ-излучения.', detail: 'Вызывается выбросами хлорфторуглеродов (фреонов). Ограничено Монреальским протоколом (1987).', example: 'Сезонное истончение озона над Антарктидой.', trap: 'Озоновая дыра — НЕ главная причина глобального потепления; её опасность — рост ультрафиолета.' },
+      { id: 74, cat: 'prot', name: 'Кислотные дожди', short: 'Атмосферные осадки с повышенной кислотностью (pH < 5,6) из-за выбросов оксидов серы (SO₂) и азота (NOₓ).', detail: 'Соединяясь с влагой воздуха, оксиды образуют серную и азотную кислоты. Повреждают хвою, закисляют озёра, разрушают мрамор.', example: 'Выбросы угольных ТЭС и металлургических заводов.', trap: 'Главные газы — SO₂ и NOₓ (не CO₂).' },
+      { id: 75, cat: 'prot', name: 'Биоаккумуляция и биомагнификация', short: 'Биоаккумуляция — накопление яда в одном организме; биомагнификация — рост концентрации яда вверх по пищевой цепи.', detail: 'Стойкие токсины (ДДТ, тяжёлые металлы, ртуть) не выводятся и концентрируются в жировой ткани хищников.', example: 'Отравление хищных птиц (орланов, скоп) пестицидом ДДТ.', trap: 'Максимальная доза всегда у верховных хищников.' },
+      { id: 76, cat: 'prot', name: 'ПДК (предельно допустимая концентрация)', short: 'Максимальная концентрация вредного вещества в воде, воздухе или почве, не вызывающая негативных последствий для здоровья.', detail: 'Базовый санитарно-гигиенический норматив качества среды.', example: 'ПДК нитратов в питьевой воде — 45 мг/л.', trap: 'ПДК измеряет состояние СРЕДЫ, а ПДВ — выброс конкретного ЗАВОДА.' },
+      { id: 77, cat: 'prot', name: 'ПДВ (предельно допустимый выброс)', short: 'Норматив максимального выброса загрязняющего вещества конкретным источником в единицу времени.', detail: 'Устанавливается для предприятий так, чтобы в жилой зоне не превышалась ПДК.', example: 'Лимит выбросов SO₂ для трубы ТЭЦ в граммах в секунду.', trap: 'Для сбросов в воду используют аналогичный термин ПДС (сброс).' },
+      { id: 78, cat: 'prot', name: 'Экологический мониторинг', short: 'Система регулярных наблюдений, оценки и прогноза состояния окружающей среды.', detail: 'Бывает глобальным, региональным и локальным; включает спутниковый, химический и биологический контроль.', example: 'Ежедневный замер качества воздуха на станциях в городе.', trap: 'Мониторинг — это наблюдение и прогноз, а не само управление.' },
+      { id: 79, cat: 'prot', name: 'Устойчивое развитие', short: 'Развитие общества, при котором потребности нынешнего поколения удовлетворяются без ущерба для будущих поколений.', detail: 'Концепция ООН (доклад Брундтланд, 1987). Сочетает 3 опоры: экономику, социальную сферу и экологию.', example: 'Переход на ВИЭ, циклическая экономика, охрана лесов.', trap: 'Считается первой практической попыткой обеспечения ноосферного развития (Калуга 2024–26).' },
+      { id: 80, cat: 'prot', name: 'Агроэкосистема (агроценоз)', short: 'Искусственная экосистема, созданная человеком для получения сельскохозяйственной продукции.', detail: 'Неустойчива, имеет короткие цепи питания, низкое биоразнообразие и незамкнутый круговорот веществ (урожай увозится).', example: 'Пшеничное поле, яблоневый сад, огород.', trap: 'Обязательные условия существования: автотрофный компонент + энергетические дотации человека (Калуга 2025–26, №13).' },
+      { id: 81, cat: 'prot', name: 'Мелиорация', short: 'Комплекс мер по коренному улучшению свойств земель (орошение, осушение, посадка лесополос, известкование).', detail: 'Направлена на повышение плодородия почв и защиту от эрозии.', example: 'Капельное орошение в засушливых степях.', trap: 'Не путай с рекультивацией (восстановление нарушенных карьеров и свалок).' },
+      { id: 82, cat: 'prot', name: 'Самоочищение водоёмов', short: 'Способность водоёма естественным путём разрушать и обезвреживать поступающие загрязнения.', detail: 'Обеспечивается физическими (разбавление, перемешивание, отстаивание), химическими (окисление) и биологическими (бактерии, водоросли, моллюски) факторами.', example: 'Фильтрация воды двустворчатыми моллюсками (перловицами).', trap: 'Прямой вопрос Калуги 2025–26 (№7): физический фактор — разбавление и перемешивание.' }
+    ];
+
     // ==================== DATA: KALUGA MUNICIPS (2025-26 & 2024-25) ====================
     const MUNICIPS_DATA = {
       '2526': [
-        { num: '1', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Случайное распределение особей одного вида в пространстве наблюдается в природе когда:', opts: ['а) среда однородна и между особями очень сильна конкуренция', 'б) среда неоднородна и особи не стремятся объединиться в группы', 'в) среда однородна и между особями существует антагонизм', 'г) среда не однородна и особи образуют различные скопления'], ans: [1], explain: 'Варианты «а» и «в» описывают равномерное распределение, «г» — групповое. Методом исключения верный ключ здесь — б).' },
-        { num: '2', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'На территориях, занятых колониями сурков, основными эдификаторами являются:', opts: ['а) дерновые злаки', 'б) сурки', 'в) копытные животные', 'г) различные сорные травы'], ans: [1], explain: 'Сурки — классические животные-эдификаторы: роют глубокие норы, перемешивают грунт и формируют особый микрорельеф и растительность.' },
-        { num: '3', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Лучшими индикаторами (показателями) состояния среды являются виды, которые:', opts: ['а) требуют строго определенных условий существования', 'б) существуют в широком диапазоне условий среды обитания', 'в) приспосабливаются к влиянию антропогенных факторов', 'г) проявляют пластичность к действию факторов среды'], ans: [0], explain: 'Это стенобионты (например, форель, лишайники): при малейшем отклонении условий они сразу исчезают, сигнализируя о проблеме.' },
+        { num: '1', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Случайное распределение особей одного вида в пространстве наблюдается в природе когда:', opts: ['а) среда однородна и между особями очень сильна конкуренция', 'б) среда неоднородна и особи не стремятся объединиться в группы', 'в) среда однородна и между особями существует антагонизм', 'г) среда не однородна и особи образуют различные скопления'], ans: [1], explain: 'Варианты «а» и «в» описывают равномерное распределение (сильная конкуренция/антагонизм), «г» — групповое. Методом исключения верный ключ — б).' },
+        { num: '2', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'На территориях, занятых колониями сурков, основными эдификаторами являются:', opts: ['а) дерновые злаки', 'б) сурки', 'в) копытные животные', 'г) различные сорные травы'], ans: [1], explain: 'Сурки — классические животные-эдификаторы: они роют глубокие норы, выносят грунт (сурчины) и полностью меняют микрорельеф и растительность.' },
+        { num: '3', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Лучшими индикаторами (показателями) состояния среды являются виды, которые:', opts: ['а) требуют строго определенных условий существования', 'б) существуют в широком диапазоне условий среды обитания', 'в) приспосабливаются к влиянию антропогенных факторов', 'г) проявляют пластичность к действию факторов среды'], ans: [0], explain: 'Это стенобионты (форель, кустистые лишайники): при малейшем отклонении условий они исчезают, сразу сигнализируя о загрязнении.' },
         { num: '4', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Согласно правилу пирамиды чисел общее количество особей, участвующих в цепях питания, с каждым звеном:', opts: ['а) уменьшается', 'б) увеличивается', 'в) остается неизменным', 'г) подчиняется синусоидному графику'], ans: [0], explain: 'В классической пирамиде чисел количество особей уменьшается от продуцентов к верхним хищникам.' },
-        { num: '5', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', trap: true, q: 'При передаче энергии с одного трофического уровня на другой происходят ее потери:', opts: ['а) в пределах 10%', 'б) в пределах 90%', 'в) в пределах 20%', 'г) в пределах 78%'], ans: [1], explain: 'Ловушка формулировки: на следующий уровень переходит ~10%, а теряется (на дыхание и тепло) ~90%.' },
+        { num: '5', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'При передаче энергии с одного трофического уровня на другой происходят ее потери:', opts: ['а) в пределах 10%', 'б) в пределах 90%', 'в) в пределах 20%', 'г) в пределах 78%'], ans: [1], explain: 'Ловушка формулировки! По правилу Линдемана на следующий уровень переходит ~10%, а ТЕРЯЕТСЯ (на дыхание и тепло) ~90%.' },
         { num: '6', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Скорость накопления фитомассы в сообществах представляет собой:', opts: ['а) чистую первичную продуктивность', 'б) валовую первичную продуктивность', 'в) вторичную продуктивность', 'г) продуктивность ландшафта'], ans: [0], explain: 'Чистая первичная продуктивность (ЧПП) = валовая продуктивность минус траты растений на собственное дыхание.' },
         { num: '7', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'К физическим факторам самоочищения водоемов относятся:', opts: ['а) окисление органических и неорганических веществ', 'б) разбавление и перемешивание поступающих загрязнений', 'в) наличие в водоеме водорослей и микроскопических грибов', 'г) фильтрация воды речными моллюсками'], ans: [1], explain: 'Разбавление и перемешивание — физический процесс. Окисление — химический, водоросли/грибы и моллюски — биологические.' },
-        { num: '8', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Максимальная рождаемость определяется:', opts: ['а) территориальным поведением самцов', 'б) физиологической плодовитостью самок', 'в) склонностью к миграции новорожденных особей', 'г) богатством кормовых ресурсов популяции'], ans: [1], explain: 'Максимальная (потенциальная) рождаемость — теоретический максимум потомства в идеальных условиях, зависит только от физиологии самок.' },
+        { num: '8', part: 'Задание 1 · 1 ответ (2 б.)', type: 'single', q: 'Максимальная рождаемость определяется:', opts: ['а) территориальным поведением самцов', 'б) физиологической плодовитостью самок', 'в) склонностью к миграции новорожденных особей', 'г) богатством кормовых ресурсов популяции'], ans: [1], explain: 'Максимальная (потенциальная) рождаемость — теоретический максимум в идеальных условиях, зависит только от физиологической плодовитости самок.' },
 
         { num: '9', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Как изменится жизнь дубравы, если в ней химическим способом будут уничтожены все растительноядные насекомые:', opts: ['а) увеличится численность лосей, кабанов, косуль, зайцев...', 'б) численность насекомоопыляемых растений резко сократится', 'в) состояние дубравы улучшится, т.к. насекомые — вредители', 'г) резко сократится численность или исчезнут насекомоядные организмы (консументы II порядка)', 'д) часть химических веществ попадет в почву, все нарушения могут привести к гибели дубравы', 'е) состояние останется стабильным...'], ans: [1, 3, 4], explain: 'Исчезнут опылители (б), останутся без корма насекомоядные птицы и звери (г), а ядохимикаты отравят почву и экосистему (д).' },
-        { num: '10', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Какая из мер наиболее эффективна при охране редких видов животных и растений:', opts: ['а) охрана каждой особи в отдельности', 'б) охрана мест обитания', 'в) охрана мест размножения', 'г) охрана пищевых ресурсов этих видов', 'д) выращивание в искусственных условиях'], ans: [1, 2, 3], explain: 'Основа охраны in situ — сохранение среды обитания (б), мест размножения (в) и кормовой базы (г).' },
-        { num: '11', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Виды животных, являющиеся хищниками, могут выступать в пищевых цепях в качестве:', opts: ['а) продуцентов', 'б) консументов 1-го порядка', 'в) консументов 2-го порядка', 'г) консументов 3-го порядка', 'д) консументов 4-го порядка', 'е) редуцентов'], ans: [2, 3, 4], explain: 'Консументы 1-го порядка — растительноядные. Все хищники относятся к консументам 2-го, 3-го и 4-го порядков.' },
+        { num: '10', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Какая из мер наиболее эффективна при охране редких видов животных и растений:', opts: ['а) охрана каждой особи в отдельности', 'б) охрана мест обитания', 'в) охрана мест размножения', 'г) охрана пищевых ресурсов этих видов', 'д) выращивание в искусственных условиях'], ans: [1, 2, 3], explain: 'Основа охраны in situ — сохранение мест обитания (б), мест размножения (в) и кормовой базы (г).' },
+        { num: '11', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Виды животных, являющиеся хищниками, могут выступать в пищевых цепях в качестве:', opts: ['а) продуцентов', 'б) консументов 1-го порядка', 'в) консументов 2-го порядка', 'г) консументов 3-го порядка', 'д) консументов 4-го порядка', 'е) редуцентов'], ans: [2, 3, 4], explain: 'Консументы 1-го порядка — травоядные. Все хищники относятся к консументам 2-го, 3-го и 4-го порядков.' },
         { num: '12', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'В каких особо охраняемых природных территориях, расположенных в пределах России, обязательно выделяют зоны полного невмешательства:', opts: ['а) национальные парки', 'б) комплексные заказники', 'в) зоологические заказники', 'г) природно-исторические парки', 'д) памятники природы', 'е) заповедники'], ans: [0, 5], explain: 'Заповедники (е) целиком имеют режим полной заповедности, а в национальных парках (а) по закону обязательно выделяется заповедная зона.' },
         { num: '13', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Необходимым условием существования агроэкосистемы являются:', opts: ['а) автотрофный компонент', 'б) энергетические дотации', 'в) избыток продукции', 'г) использование пестицидов', 'д) выращивание монокультуры', 'е) мелиорация земли'], ans: [0, 1], explain: 'Любой агроэкосистеме обязательно нужны культурные растения (автотрофы, а) и дополнительные вложения энергии/труда человека (энергетические дотации, б).' },
-        { num: '14', part: 'Задание 2 · Несколько ответов', type: 'multi', repeat: true, q: 'Назовите причины, которые могут привести к формированию внутри популяций животных обособленных групп (колоний, стад, стай и т.п.):', opts: ['а) неравномерное распределение ресурсов', 'б) воздействие хищников', 'в) суточные ритмы', 'г) социальные взаимодействия', 'д) колебания численности', 'е) браконьерство'], ans: [0, 1, 3], explain: 'Повтор из 2024–25: группы формируются вокруг ресурсов (а), для защиты от хищников (б) и из-за социальных взаимодействий (г).' },
+        { num: '14', part: 'Задание 2 · Несколько ответов', type: 'multi', repeat: true, q: 'Назовите причины, которые могут привести к формированию внутри популяций животных обособленных групп (колоний, стад, стай и т.п.):', opts: ['а) неравномерное распределение ресурсов', 'б) воздействие хищников', 'в) суточные ритмы', 'г) социальные взаимодействия', 'д) колебания численности', 'е) браконьерство'], ans: [0, 1, 3], explain: 'Полный повтор из 2024–25: группы формируются вокруг ресурсов (а), для защиты от хищников (б) и из-за социальных взаимодействий (г).' },
 
         { num: '15', part: 'Задание 3 · Верно / Неверно (9 б.)', type: 'tf_group', repeat: true, q: 'Определите верные и неверные утверждения (15а–15и):', items: [
           { letter: 'а', text: 'По правилу экологической пирамиды хищников в экосистеме всегда больше, чем растительноядных.', ok: false, note: 'Неверно — хищников меньше.' },
           { letter: 'б', text: 'Разрастание сфагнума вызывает заболачивание почв.', ok: true, note: 'Верно — сфагнум удерживает воду и закисляет почву.' },
           { letter: 'в', text: 'Грибы являются одними из основных разрушителей опада в лесных экосистемах.', ok: true, note: 'Верно — грибы-редуценты разлагают лигнин и целлюлозу.' },
-          { letter: 'г', text: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, repeat: true, note: 'Повтор 2024–25. Верно.' },
-          { letter: 'д', text: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, repeat: true, note: 'Повтор 2024–25. Верно.' },
+          { letter: 'г', text: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, repeat: true, note: '🔥 ПОВТОР 2024–25. Верно.' },
+          { letter: 'д', text: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, repeat: true, note: '🔥 ПОВТОР 2024–25. Верно.' },
           { letter: 'е', text: 'Симбиоз клубеньковых бактерий с бобовыми растениями называется микоризой.', ok: false, note: 'Неверно — микориза это симбиоз корней с грибами.' },
           { letter: 'ж', text: 'Покровительственная окраска гарантирует выживание всех организмов.', ok: false, note: 'Неверно — любая адаптация относительна.' },
           { letter: 'з', text: 'Устойчивые к ядохимикатам формы возникают в результате искусственного отбора в природе.', ok: false, note: 'Неверно — это естественный отбор под действием антропогенного фактора.' },
-          { letter: 'и', text: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, repeat: true, note: 'Повтор 2024–25. Верно.' }
+          { letter: 'и', text: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, repeat: true, note: '🔥 ПОВТОР 2024–25. Верно.' }
         ]},
 
         { num: '16–18', part: 'Задание 4 · Растения и Книги КО (21 б.)', type: 'match', repeat: true, q: 'Соотнесите изображения растений с названиями и распределите по Книгам Калужской области:', rows: [
           { img: 'А', name: 'Сальвиния плавающая (6)', status: 'red', note: 'Плавающий водный папоротник с овальными листьями в пупырышках. Красная книга КО.' },
           { img: 'Б', name: 'Облепиха крушиновидная (4)', status: 'black', note: 'Серебристые узкие листья и оранжевые ягоды. Чужеродный вид (Чёрная книга).' },
           { img: 'В', name: 'Лапчатка белая (5)', status: 'red', note: 'Белые цветки из 5 лепестков и пальчатые листья из 5 долей. Красная книга КО.' },
-          { img: 'Г', name: 'Ландыш майский (2)', status: 'common', repeat: true, note: 'Повтор 2024–25! В основном списке Красной книги КО не числится (только в списке мониторинга).' },
+          { img: 'Г', name: 'Ландыш майский (2)', status: 'common', repeat: true, note: '🔥 ПОВТОР 2024–25! В основном списке Красной книги КО не числится (только в мониторинге).' },
           { img: 'Д', name: 'Рябчик шахматный (3)', status: 'red', note: 'Поникший фиолетовый колокольчик с рисунком в шахматную клетку. Красная книга КО и РФ.' },
           { img: 'Е', name: 'Золотарник гигантский (1)', status: 'black', note: 'Высокие жёлтые метёлки-соцветия. Инвазив из Чёрной книги КО.' }
         ]},
@@ -544,27 +733,27 @@ for i, link in enumerate(links, 1):
 
         { num: '9', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'К прямым последствиям опустынивания относятся:', opts: ['а) истончение озонового слоя', 'б) снижение биоразнообразия', 'в) почвенная эрозия', 'г) усиление парникового эффекта', 'д) таяние ледников', 'е) загрязнение Мирового океана'], ans: [1, 2], explain: 'Деградация растительного покрова напрямую вызывает почвенную эрозию (в) и гибель местных видов (б).' },
         { num: '10', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'Какие из перечисленных параметров входят в перечень показателей контроля качества воды?', opts: ['а) плотность', 'б) вязкость', 'в) содержание железа', 'г) гранулометрический состав', 'д) содержание растворённого кислорода', 'е) цветность', 'ж) влажность'], ans: [2, 4, 5], explain: 'Для воды определяют железо (в), растворённый кислород (д) и цветность (е). Гранулометрический состав — показатель почвы.' },
-        { num: '11', part: 'Задание 2 · Несколько ответов', type: 'multi', trap: true, q: 'В чём потенциальная опасность грязного фильтра в кондиционере?', opts: ['а) появляется неприятный запах', 'б) размножаются вирусы', 'в) размножаются болезнетворные бактерии', 'г) размножаются плесневые грибы'], ans: [0, 2, 3], explain: 'Ловушка: вирусы не размножаются на фильтре (им нужны живые клетки хозяина), а бактерии и плесневые грибы активно растут.' },
+        { num: '11', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'В чём потенциальная опасность грязного фильтра в кондиционере?', opts: ['а) появляется неприятный запах', 'б) размножаются вирусы', 'в) размножаются болезнетворные бактерии', 'г) размножаются плесневые грибы'], ans: [0, 2, 3], explain: 'Ловушка: вирусы не размножаются на фильтре (им нужны живые клетки хозяина), а бактерии и плесневые грибы активно растут.' },
         { num: '12', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'К растениям-сидератам относятся:', opts: ['а) клевер', 'б) горох', 'в) горчица', 'г) люпин', 'д) томат', 'е) вьюнок', 'ж) лебеда', 'з) борщевик Сосновского', 'и) пырей ползучий'], ans: [0, 1, 2, 3], explain: 'Сидераты (зелёные удобрения) обогащают почву азотом и органикой: клевер, горох, горчица, люпин.' },
         { num: '13', part: 'Задание 2 · Несколько ответов', type: 'multi', q: 'В сегодняшних реалиях скорость распространения инвазивных видов резко увеличилась. В чём основные причины этого?', opts: ['а) изменение климата', 'б) туризм и путешествия', 'в) природоохранная деятельность', 'г) высокий уровень экологической грамотности'], ans: [0, 1], explain: 'Потепление климата (а) и глобальные перемещения людей и грузов (б).' },
-        { num: '14', part: 'Задание 2 · Несколько ответов', type: 'multi', repeat: true, q: 'Назовите причины, которые могут привести к формированию внутри популяций животных обособленных групп (колоний, стад, стай и т.п.):', opts: ['а) неравномерное распределение ресурсов', 'б) воздействие хищников', 'в) суточные ритмы', 'г) социальные взаимодействия', 'д) колебания численности', 'е) браконьерство'], ans: [0, 1, 3], explain: 'Повтор в 2025–26: неравномерные ресурсы (а), защита от хищников (б) и социальные взаимодействия (г).' },
+        { num: '14', part: 'Задание 2 · Несколько ответов', type: 'multi', repeat: true, q: 'Назовите причины, которые могут привести к формированию внутри популяций животных обособленных групп (колоний, стад, стай и т.п.):', opts: ['а) неравномерное распределение ресурсов', 'б) воздействие хищников', 'в) суточные ритмы', 'г) социальные взаимодействия', 'д) колебания численности', 'е) браконьерство'], ans: [0, 1, 3], explain: '🔥 ПОВТОР в 2025–26: неравномерные ресурсы (а), защита от хищников (б) и социальные взаимодействия (г).' },
 
         { num: '15', part: 'Задание 3 · Верно / Неверно (9 б.)', type: 'tf_group', repeat: true, q: 'Определите верные и неверные утверждения (15а–15и):', items: [
           { letter: 'а', text: 'Растения болот таёжной зоны часто испытывают нехватку воды.', ok: true, note: 'Верно — явление физиологической сухости (холодная кислая вода плохо всасывается корнями).' },
           { letter: 'б', text: 'Экологические факторы, воздействующие на городскую популяцию, имеют в основном антропогенный характер.', ok: true, note: 'Верно.' },
           { letter: 'в', text: 'Сильное повышение освещённости может приводить к снижению интенсивности фотосинтеза у растений.', ok: true, note: 'Верно — фотоингибирование по закону толерантности Шелфорда.' },
-          { letter: 'г', text: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, repeat: true, note: 'Повтор в 2025–26. Верно.' },
-          { letter: 'д', text: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, repeat: true, note: 'Повтор в 2025–26. Верно.' },
+          { letter: 'г', text: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, repeat: true, note: '🔥 ПОВТОР в 2025–26. Верно.' },
+          { letter: 'д', text: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, repeat: true, note: '🔥 ПОВТОР в 2025–26. Верно.' },
           { letter: 'е', text: 'Комплекс мер по сохранению почв и почвенного плодородия называется опустыниванием.', ok: false, note: 'Неверно — опустынивание это деградация земель.' },
           { letter: 'ж', text: 'Явления природы, которые используются человеком для удовлетворения физических и духовных потребностей, называются экосистемными услугами.', ok: true, note: 'Верно.' },
           { letter: 'з', text: 'Рекреационные ресурсы относятся к ресурсам производственной сферы.', ok: false, note: 'Неверно — это непроизводственная сфера.' },
-          { letter: 'и', text: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, repeat: true, note: 'Повтор в 2025–26. Верно.' }
+          { letter: 'и', text: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, repeat: true, note: '🔥 ПОВТОР в 2025–26. Верно.' }
         ]},
 
         { num: '16–18', part: 'Задание 4 · Растения и Книги КО (21 б.)', type: 'match', repeat: true, q: 'Соотнесите изображения растений с названиями и распределите по Книгам Калужской области:', rows: [
           { img: 'А', name: 'Борщевик Сосновского (5)', status: 'black', note: 'Гигантские белые зонтики и крупные рассечённые листья. Чёрная книга КО.' },
           { img: 'Б', name: 'Карагана древовидная / жёлтая акация (1)', status: 'black', note: 'Парноперистые листья, жёлтые цветки и узкие бобы. Чужеродный вид (Чёрная книга).' },
-          { img: 'В', name: 'Ландыш майский (4)', status: 'common', repeat: true, note: 'Повтор в 2025–26! В основном списке Красной книги КО не числится (список мониторинга).' },
+          { img: 'В', name: 'Ландыш майский (4)', status: 'common', repeat: true, note: '🔥 ПОВТОР в 2025–26! В основном списке Красной книги КО не числится (список мониторинга).' },
           { img: 'Г', name: 'Венерин башмачок настоящий (3)', status: 'red', note: 'Орхидея с ярко-жёлтой губой-туфелькой и тёмно-бордовыми лепестками. Красная книга КО и РФ.' },
           { img: 'Д', name: 'Лютик ползучий (6)', status: 'common', note: 'Жёлтые 5-лепестковые цветки и ползучие побеги. Обычный местный вид.' },
           { img: 'Е', name: 'Клён ясенелистный / американский (2)', status: 'black', note: 'Сложный лист из 3–5 листочков и висячие крылатки. Чёрная книга КО.' }
@@ -581,14 +770,97 @@ for i, link in enumerate(links, 1):
       ]
     };
 
-    // ==================== DATA: 40 SPECIES (KALUGA BOOKS) ====================
+    // ==================== DATA: 52 Q&A CARDS (8 SECTIONS) ====================
+    const QA_SECTIONS = [
+      { id: 'all', label: 'Все (52)' },
+      { id: 'laws', label: '1. Законы' },
+      { id: 'ecosystems', label: '2. Экосистемы' },
+      { id: 'populations', label: '3. Популяции' },
+      { id: 'succession', label: '4. Сукцессии и биосфера' },
+      { id: 'pollution', label: '5. Загрязнения' },
+      { id: 'oopt', label: '6. ООПТ и ресурсы' },
+      { id: 'organisms', label: '7. Адаптации' },
+      { id: 'agro', label: '8. Агро и урбо' }
+    ];
+
+    const QA_DATA = [
+      // 1. Законы (1-7)
+      { id: 1, cat: 'laws', q: 'Правило Линдемана (10%): переход и потери энергии', short: 'На следующий трофический уровень переходит ~10% энергии, а теряется ~90% (на дыхание и тепло).', explain: 'При переходе от продуцентов к консументам I порядка и далее к хищникам большая часть энергии расходуется на поддержание жизнедеятельности, движение и рассеивается в виде тепла. Поэтому пищевые цепи редко бывают длиннее 4–5 звеньев.', keywords: ['10% переход', '90% потери', 'дыхание', 'тепло'] },
+      { id: 2, cat: 'laws', q: 'Закон минимума Либиха («бочка Либиха»)', short: 'Рост и выживание ограничивает тот фактор, который находится в наибольшем дефиците.', explain: 'Представь бочку с досками разной длины: вода выльется через самую короткую доску. Так и в природе: даже если света и воды вдоволь, отсутствие фосфора остановит рост растений.', keywords: ['лимитирующий фактор', 'минимум', 'Либих'] },
+      { id: 3, cat: 'laws', q: 'Закон толерантности Шелфорда', short: 'Лимитирующим может быть как недостаток, так и избыток фактора; между ними лежит зона оптимума.', explain: 'У каждого вида есть нижний и верхний пределы выносливости. Например, слабый свет замедляет фотосинтез, но и слишком яркий свет вызывает фотоингибирование и тоже снижает его.', keywords: ['толерантность', 'оптимум', 'пессимум', 'избыток'] },
+      { id: 4, cat: 'laws', q: 'Четыре закона экологии Барри Коммонера', short: '1) Всё связано со всем; 2) Всё должно куда-то деваться; 3) Природа «знает» лучше; 4) Ничто не даётся даром.', explain: 'Универсальная логика для анализа последствий вмешательства человека: если вытравить всех насекомых в дубраве, исчезнут опылители и насекомоядные птицы, а яд отравит почву.', keywords: ['Коммонер', 'взаимосвязь', 'круговорот'] },
+      { id: 5, cat: 'laws', q: 'Правила Бергмана, Аллена и Глогера', short: 'На севере тело крупнее (Бергман), уши/хвост короче (Аллен), окраска светлее (Глогер).', explain: 'У крупного животного с короткими выступающими частями меньше отношение площади поверхности к объёму, поэтому оно теряет меньше тепла на морозе.', keywords: ['Бергман', 'Аллен', 'Глогер', 'терморегуляция'] },
+      { id: 6, cat: 'laws', q: 'Принцип конкурентного исключения Гаузе', short: 'Два вида с одинаковыми экологическими потребностями не могут устойчиво жить в одном биотопе.', explain: 'В итоге один вид вытесняет другой либо виды разделяют экологические ниши (разные ярусы леса, разное время охоты или разный корм).', keywords: ['принцип Гаузе', 'экологическая ниша', 'конкуренция'] },
+      { id: 7, cat: 'laws', q: 'Типы экологических пирамид и перевёрнутые пирамиды', short: 'Пирамида энергии всегда прямая; пирамиды чисел и биомассы могут быть перевёрнутыми.', explain: 'В океане пирамида биомассы часто перевёрнута: фитопланктон весит меньше зоопланктона в моменте, но размножается в разы быстрее. В лесу пирамида чисел перевёрнута: 1 дуб кормит тысячи насекомых.', keywords: ['пирамида энергии', 'перевёрнутая пирамида', 'фитопланктон'] },
+
+      // 2. Экосистемы (8-14)
+      { id: 8, cat: 'ecosystems', q: 'Продуценты, консументы, редуценты и детритофаги', short: 'Редуценты — только бактерии и грибы (минерализация). Черви и мокрицы — детритофаги (консументы).', explain: 'Продуценты создают органику, консументы I порядка (травоядные) и II–IV порядков (хищники) её потребляют, детритофаги измельчают мёртвую органику, а редуценты возвращают минералы в почву.', keywords: ['редуценты', 'детритофаги', 'консументы II–IV'] },
+      { id: 9, cat: 'ecosystems', q: 'Валовая (ВПП) и чистая первичная продуктивность (ЧПП)', short: 'ЧПП = ВПП минус траты растений на дыхание. ЧПП отражает скорость накопления фитомассы.', explain: 'Часть созданной при фотосинтезе органики растения тратят сами на дыхание. Остаток (ЧПП) идёт на прирост биомассы и служит пищей для консументов.', keywords: ['ЧПП', 'ВПП', 'фитомасса'] },
+      { id: 10, cat: 'ecosystems', q: 'Пастбищная и детритная цепи питания', short: 'Пастбищная начинается с живых растений, детритная — с мёртвого органического вещества (опада).', explain: 'В наземных лесах большая часть энергии проходит именно через детритную цепь при участии грибов-разрушителей опада.', keywords: ['пастбищная цепь', 'детритная цепь', 'опад'] },
+      { id: 11, cat: 'ecosystems', q: 'Круговороты углерода, азота и фосфора', short: 'Углерод и азот имеют газовую фазу в атмосфере; фосфор — осадочный круговорот без газов.', explain: 'Атмосферный азот фиксируют клубеньковые бактерии (в симбиозе с бобовыми) и свободноживущие азотфиксаторы, переводя его в доступные растениям нитраты и аммоний.', keywords: ['круговорот фосфора', 'азотфиксация', 'клубеньковые бактерии'] },
+      { id: 12, cat: 'ecosystems', q: 'Самоочищение водоёмов: 3 группы факторов', short: 'Физические (разбавление, перемешивание), химические (окисление) и биологические (водоросли, бактерии, моллюски).', explain: 'Речные двустворчатые моллюски (перловицы) прокачивают через себя десятки литров воды, осаждая взвесь, а бактерии разлагают растворённую органику.', keywords: ['самоочищение', 'разбавление', 'фильтрация'] },
+      { id: 13, cat: 'ecosystems', q: 'Виды-эдификаторы и роль малочисленных видов', short: 'Эдификаторы создают среду сообщества (ель, дуб, сурки). Малочисленные виды обеспечивают устойчивость биоценоза.', explain: 'Малочисленные виды образуют функциональный резерв: если из-за болезни или засухи выпадет доминант, они займут его место и сохранят экосистему.', keywords: ['эдификатор', 'сурки', 'малочисленные виды', 'устойчивость'] },
+      { id: 14, cat: 'ecosystems', q: 'Среды обитания и максимальная видовая насыщенность', short: 'Четыре среды: водная, наземно-воздушная, почвенная, организменная. Максимум видов на единицу объёма — в почве.', explain: 'В одном кубическом метре почвы сосуществуют тысячи видов бактерий, грибов, простейших, червей и членистоногих благодаря мозаичности условий.', keywords: ['почвенная среда', 'видовая насыщенность'] },
+
+      // 3. Популяции (15-20)
+      { id: 15, cat: 'populations', q: 'Типы пространственного распределения особей', short: 'Случайное (нет тяги к группам), равномерное (сильная конкуренция/антагонизм), групповое (стада, колонии).', explain: 'Групповое распределение возникает из-за неравномерного распределения ресурсов, защиты от хищников и социальных взаимодействий.', keywords: ['случайное', 'равномерное', 'групповое'] },
+      { id: 16, cat: 'populations', q: 'Максимальная и экологическая рождаемость', short: 'Максимальная определяется физиологической плодовитостью самок; экологическая — реальная с учётом среды.', explain: 'Экологическая рождаемость всегда ниже максимальной из-за конкуренции, нехватки пищи, болезней и стресса.', keywords: ['максимальная рождаемость', 'плодовитость самок'] },
+      { id: 17, cat: 'populations', q: 'r-стратеги и K-стратеги', short: 'r-стратеги: много потомства, быстрый рост, нет заботы. K-стратеги: мало детёнышей, долгая забота.', explain: 'r-стратеги (мыши, сорняки) первыми заселяют нарушенные земли; K-стратеги (слоны, дубы) доминируют в стабильных климаксных сообществах.', keywords: ['r-стратеги', 'K-стратеги', 'ёмкость среды'] },
+      { id: 18, cat: 'populations', q: 'Положительные биотические связи (+/+ и +/0)', short: 'Мутуализм (+/+) — обязательный симбиоз; протокооперация (+/+) — необязательная; комменсализм (+/0) — выгода одному.', explain: 'Лишайник и микориза — мутуализм; рак-отшельник и актиния — протокооперация; рыба-прилипала и акула — комменсализм.', keywords: ['мутуализм', 'протокооперация', 'комменсализм'] },
+      { id: 19, cat: 'populations', q: 'Отрицательные биотические связи (-/0, +/-, -/-)', short: 'Аменсализм (-/0), хищничество и паразитизм (+/-), конкуренция (-/-).', explain: 'Затенение светолюбивых трав высокой елью — классический аменсализм: ели безразлично, а травам хуже.', keywords: ['аменсализм', 'паразитизм', 'конкуренция'] },
+      { id: 20, cat: 'populations', q: 'Кривые выживания I, II и III типов', short: 'I тип — низкая детская смертность (человек); II — постоянная (птицы); III — массовая гибель молоди (рыбы).', explain: 'Кривая III типа характерна для r-стратегов, вымётывающих миллионы икринок без заботы о потомстве.', keywords: ['кривые выживания', 'смертность'] },
+
+      // 4. Сукцессии и биосфера (21-26)
+      { id: 21, cat: 'succession', q: 'Первичная и вторичная экологическая сукцессия', short: 'Первичная начинается на голом субстрате (скалы; пионеры — лишайники); вторичная — где почва сохранилась (гарь, вырубка).', explain: 'Вторичная сукцессия протекает намного быстрее, потому что в почве уже есть гумус, семена и микроорганизмы.', keywords: ['сукцессия', 'пионерные виды', 'климакс'] },
+      { id: 22, cat: 'succession', q: 'Заболачивание лесов при разрастании сфагнума', short: 'Мох сфагнум удерживает воду в 20–25 раз больше своей массы и закисляет почву, вызывая заболачивание.', explain: 'Из-за дефицита кислорода и кислой среды отмершие части сфагнума не сгнивают полностью, а превращаются в торф.', keywords: ['сфагнум', 'заболачивание', 'торф'] },
+      { id: 23, cat: 'succession', q: 'Учение В.И. Вернадского о 4 типах вещества биосферы', short: 'Живое (организмы), биогенное (нефть, уголь, мел), косное (гранит), биокосное (почва, природная вода, ил).', explain: 'Биокосное вещество формируется одновременно живыми организмами и процессами неживой природы.', keywords: ['Вернадский', 'биокосное вещество', 'почва'] },
+      { id: 24, cat: 'succession', q: 'Ноосфера и концепция устойчивого развития', short: 'Ноосфера — сфера разума. Первой практической попыткой ноосферного развития является концепция устойчивого развития.', explain: 'Концепция устойчивого развития (1987, доклад Брундтланд) требует удовлетворять нужды нынешнего поколения, не лишая ресурсов будущие.', keywords: ['ноосфера', 'устойчивое развитие', 'Брундтланд'] },
+      { id: 25, cat: 'succession', q: 'Вымирание плейстоценовой мегафауны', short: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих.', explain: 'Мамонты, большерогие олени и пещерные медведи были K-стратегами с медленным размножением и не выдержали пресса охоты.', keywords: ['мегафауна', 'мамонт', 'огонь и оружие'] },
+      { id: 26, cat: 'succession', q: 'Границы биосферы и функции живого вещества', short: 'Верхняя граница — озоновый экран (~20–25 км), нижняя — 3–4 км в литосфере и 11 км в океане. Функции: газовая, концентрационная, ОВР, энергетическая.', explain: 'Концентрационная функция объясняет накопление кальция, кремния и образование залежей известняка и руд.', keywords: ['границы биосферы', 'функции живого вещества'] },
+
+      // 5. Загрязнения (27-33)
+      { id: 27, cat: 'pollution', q: 'Парниковый эффект vs Озоновая дыра', short: 'Парниковый: CO₂, CH₄ задерживают ИК-тепло → потепление. Озоновая дыра: фреоны разрушают O₃ → рост УФ.', explain: 'Это два разных глобальных процесса с разными газами-виновниками и разными последствиями. На олимпиадах их постоянно специально путают.', keywords: ['CO2', 'CH4', 'фреоны', 'УФ', 'ИК'] },
+      { id: 28, cat: 'pollution', q: 'Кислотные дожди (pH < 5,6)', short: 'Образуются при соединении оксидов серы (SO₂) и азота (NOₓ) с влагой воздуха.', explain: 'Вызывают гибель хвойных лесов, закисление озёр, вымывание кальция и магния из почв и коррозию памятников.', keywords: ['кислотные дожди', 'SO2', 'NOx'] },
+      { id: 29, cat: 'pollution', q: 'Эвтрофикация водоёмов и замор рыб', short: 'Смыв фосфатов и нитратов → цветение водорослей → отмирание и гниение → дефицит O₂ → гибель рыб.', explain: 'Аэробные бактерии при разложении массы отмерших водорослей расходуют весь растворённый кислород, вызывая гипоксию.', keywords: ['эвтрофикация', 'фосфаты', 'гипоксия'] },
+      { id: 30, cat: 'pollution', q: 'Лондонский и Лос-Анджелесский (фотохимический) смог', short: 'Лондонский: дым + туман + SO₂ от угля. Фотохимический: выхлопы авто (NOₓ) + солнце → токсичный приземный озон (O₃).', explain: 'Озон в стратосфере полезен (щит от УФ), а в тропосфере (у земли) — сильный яд и компонент фотохимического смога.', keywords: ['фотохимический смог', 'тропосферный озон'] },
+      { id: 31, cat: 'pollution', q: 'Биоаккумуляция и биомагнификация', short: 'Биоаккумуляция — накопление яда в одной особи; биомагнификация — рост концентрации токсина (ДДТ, ртуть) по пищевой цепи.', explain: 'Хищники верхних уровней получают максимальную дозу стойких загрязнителей, что приводит к их гибели и бесплодию.', keywords: ['биомагнификация', 'ДДТ', 'ртуть'] },
+      { id: 32, cat: 'pollution', q: 'Опустынивание и его прямые последствия', short: 'Деградация аридных земель; прямые последствия — почвенная эрозия и снижение биоразнообразия.', explain: 'Вызывается перевыпасом скота, вырубкой кустарников и неправильным орошением (вторичным засолением).', keywords: ['опустынивание', 'эрозия', 'биоразнообразие'] },
+      { id: 33, cat: 'pollution', q: 'Показатели контроля качества воды', short: 'Содержание железа, растворённого кислорода, цветность, мутность, pH, БПК и ХПК.', explain: 'Гранулометрический состав — это показатель механического состава почвы, а не воды.', keywords: ['качество воды', 'железо', 'кислород', 'цветность'] },
+
+      // 6. ООПТ и ресурсы (34-39)
+      { id: 34, cat: 'oopt', q: 'Заповедник, нацпарк, заказник и памятник природы', short: 'Зоны полного невмешательства обязательно выделяют в заповедниках и национальных парках.', explain: 'В заказниках охраняются отдельные виды/компоненты с допуском ограниченного хозяйства; памятники природы — локальные уникальные объекты.', keywords: ['заповедник', 'нацпарк', 'заказник'] },
+      { id: 35, cat: 'oopt', q: 'Структура биосферного заповедника (ЮНЕСКО)', short: 'Три зоны: заповедное ядро, буферная зона (наука, экотуризм) и переходная зона сотрудничества.', explain: 'Позволяет сочетать строгую охрану эталонной природы с устойчивым развитием окружающих территорий.', keywords: ['ядро', 'буферная зона', 'переходная зона'] },
+      { id: 36, cat: 'oopt', q: 'Эффективные меры охраны редких видов (in situ)', short: 'Наиболее эффективна охрана мест обитания, мест размножения и пищевых ресурсов вида в природе.', explain: 'Охрана отдельных особей или разведение в зоопарках (ex situ) бесполезны, если разрушена естественная среда обитания.', keywords: ['in situ', 'места обитания', 'места размножения'] },
+      { id: 37, cat: 'oopt', q: 'Инвазивные виды и причины их распространения', short: 'Чужеродные виды, вытесняющие местные. Главные причины: антропогенный перенос, туризм и изменение климата.', explain: 'Не имея естественных врагов на новой территории, инвазивы стремительно захватывают экосистемы (борщевик, ротан, американская норка).', keywords: ['инвазивные виды', 'Чёрная книга', 'туризм'] },
+      { id: 38, cat: 'oopt', q: 'Классификация природных ресурсов', short: 'Неисчерпаемые (солнце, геотермальное тепло) и исчерпаемые: возобновимые (почвы, леса) и невозобновимые (полезные ископаемые).', explain: 'Почвы относятся к исчерпаемым потенциально возобновимым ресурсам, так как 1 см плодородного слоя формируется столетиями.', keywords: ['почвенные ресурсы', 'возобновимые', 'неисчерпаемые'] },
+      { id: 39, cat: 'oopt', q: 'Международные экологические конвенции', short: 'Монреальский протокол (озон), Парижское соглашение (климат), Рамсарская (болота), СИТЕС (торговля редкими видами).', explain: 'Рамсарская конвенция охраняет водно-болотные угодья как места обитания водоплавающих птиц.', keywords: ['Монреаль', 'Рамсар', 'СИТЕС', 'Париж'] },
+
+      // 7. Адаптации (40-46)
+      { id: 40, cat: 'organisms', q: 'Суккуленты и склерофиты в пустыне', short: 'Суккуленты запасают воду (кактус, алоэ); склерофиты экономно её тратят (саксаул). Обе стратегии конкурентоспособны.', explain: 'Обе группы ксерофитов успешно выживают в экстремально засушливых пустынных местообитаниях.', keywords: ['суккуленты', 'склерофиты', 'ксерофиты'] },
+      { id: 41, cat: 'organisms', q: 'Физиологическая сухость таёжных болот', short: 'Растения болот испытывают нехватку воды, так как холодная кислая вода плохо всасывается корнями.', explain: 'Из-за этого у болотных растений (клюква, багульник) формируются ксероморфные признаки — мелкие кожистые листья с восковым налётом.', keywords: ['физиологическая сухость', 'болота'] },
+      { id: 42, cat: 'organisms', q: 'Стенобионты как лучшие биоиндикаторы', short: 'Лучшие индикаторы — стенобионты, требующие строго определённых условий существования.', explain: 'Эврибионты выдерживают сильные колебания факторов и не позволяют вовремя заметить ухудшение среды.', keywords: ['стенобионты', 'эврибионты', 'биоиндикация'] },
+      { id: 43, cat: 'organisms', q: 'Относительность адаптаций и покровительственная окраска', short: 'Любое приспособление целесообразно лишь в конкретных условиях и не гарантирует выживание всем особям.', explain: 'Например, белый заяц хорошо заметен на тёмной земле при бесснежной зиме, а окраска не спасает от хищников с острым обонянием.', keywords: ['относительность адаптаций', 'покровительственная окраска'] },
+      { id: 44, cat: 'organisms', q: 'Растения-миксотрофы (насекомоядные)', short: 'Росянка, пузырчатка и венерина мухоловка дополняют фотосинтез гетеротрофным питанием насекомыми.', explain: 'Ловля насекомых позволяет им получать дефицитные соединения азота на бедных торфяных болотах.', keywords: ['миксотрофы', 'росянка', 'азот'] },
+      { id: 45, cat: 'organisms', q: 'Вертикальные миграции в океане и давление', short: 'Главный фактор, затрудняющий вертикальные миграции в океане, — резкий перепад гидростатического давления.', explain: 'Каждые 10 метров глубины добавляют 1 атмосферу давления, что критично для организмов с газовыми полостями.', keywords: ['давление', 'океан', 'вертикальные миграции'] },
+      { id: 46, cat: 'organisms', q: 'Проводимость звука в почве и мирмекохория', short: 'В плотной почве звук распространяется быстрее и дальше, чем в воздухе. Мирмекохория — разнос семян с ариллусом муравьями.', explain: 'Оба факта встречались в варианте Калужской области 2024–25 (№2 и №5).', keywords: ['проводимость звука', 'мирмекохория', 'ариллус'] },
+
+      // 8. Агро и урбо (47-52)
+      { id: 47, cat: 'agro', q: 'Обязательные условия существования агроэкосистемы', short: 'Автотрофный компонент (культурные растения) и энергетические дотации человека.', explain: 'Без регулярных вложений энергии и труда (вспашка, посев, полив, прополка) агроэкосистема быстро зарастает сорняками и разрушается.', keywords: ['агроэкосистема', 'автотрофы', 'энергетические дотации'] },
+      { id: 48, cat: 'agro', q: 'Устойчивость вредителей к ядохимикатам', short: 'Возникает в результате естественного отбора (под действием антропогенного фактора), а не искусственного.', explain: 'Человек не стремится вывести устойчивых вредителей — выживают и размножаются особи со случайными мутациями резистентности.', keywords: ['естественный отбор', 'резистентность', 'пестициды'] },
+      { id: 49, cat: 'agro', q: 'Растения-сидераты (зелёные удобрения)', short: 'Клевер, горох, люпин, горчица — запахиваются в почву для обогащения азотом и гумусом.', explain: 'Бобовые сидераты фиксируют азот с помощью клубеньковых бактерий, а крестоцветные (горчица) подавляют почвенных вредителей.', keywords: ['сидераты', 'клевер', 'горох', 'горчица', 'люпин'] },
+      { id: 50, cat: 'agro', q: 'Опасность грязного фильтра в кондиционере', short: 'Неприятный запах, размножение болезнетворных бактерий и плесневых грибов. Вирусы там НЕ размножаются.', explain: 'Вирусы — облигатные внутриклеточные паразиты и не могут размножаться на неживой поверхности фильтра.', keywords: ['кондиционер', 'бактерии', 'плесневые грибы', 'вирусы'] },
+      { id: 51, cat: 'agro', q: 'Городская среда и рекреационные ресурсы', short: 'На городские популяции влияют преимущественно антропогенные факторы. Рекреационные ресурсы относятся к непроизводственной сфере.', explain: 'В городах формируется «остров тепла» (+2…6°C), снижается видовое разнообразие и доминируют синантропные виды.', keywords: ['городская популяция', 'рекреационные ресурсы', 'остров тепла'] },
+      { id: 52, cat: 'agro', q: 'Классы опасности отходов и иерархия 5R', short: 'I класс — ртуть/градусники, II — батарейки, IV — ТКО, V — неопасные. В 5R приоритет — Refuse и Reduce (предотвращение).', explain: 'Переработка (Recycle) стоит не на первом месте: важнее изначально не создавать лишний мусор.', keywords: ['классы опасности', '5R', 'диоксины'] }
+    ];
+
+    // ==================== DATA: 38 SPECIES (KALUGA BOOKS) ====================
     const BOOKS_DATA = [
-      // 24 REAL SPECIES FROM 2024-25 & 2025-26
-      { id: 1, name: 'Сальвиния плавающая', group: 'Растения · 2025–26', status: 'red', cue: 'Плавающий водный папоротник с парами овальных зелёных листьев в мелких пупырышках; внизу пучок тонких корней.' },
-      { id: 2, name: 'Рябчик шахматный', group: 'Растения · 2025–26', status: 'red', cue: 'Поникший фиолетовый колокольчик с чётким рисунком в «шахматную клетку» и узкими линейными листьями.' },
+      // Real species from 2024-25 & 2025-26
+      { id: 1, name: 'Сальвиния плавающая', group: 'Растения · 2025–26', status: 'red', cue: 'Плавающий водный папоротник с парами овальных зелёных листьев в мелких пупырышках; внизу пучок корней.' },
+      { id: 2, name: 'Рябчик шахматный', group: 'Растения · 2025–26', status: 'red', cue: 'Поникший фиолетовый колокольчик с чётким рисунком в «шахматную клетку» и узкими листьями.' },
       { id: 3, name: 'Лапчатка белая', group: 'Растения · 2025–26', status: 'red', cue: 'Невысокая трава с белыми 5-лепестковыми цветками и пальчатыми листьями из 5 узких долей.' },
       { id: 4, name: 'Венерин башмачок настоящий', group: 'Растения · 2024–25', status: 'red', cue: 'Крупная орхидея с ярко-жёлтой вздутой губой-«туфелькой» и 4 тёмно-бордовыми лепестками.' },
-      { id: 5, name: 'Щитень весенний', group: 'Животные · 2025–26', status: 'red', cue: 'Доисторический рачок с плоским овальным щитом-панцирем сверху и двумя длинными нитевидными хвостами.' },
+      { id: 5, name: 'Щитень весенний', group: 'Животные · 2025–26', status: 'red', cue: 'Древний рачок с плоским овальным щитом-панцирем сверху и двумя длинными нитевидными хвостами.' },
       { id: 6, name: 'Аполлон', group: 'Животные · 2025–26', status: 'red', cue: 'Крупная белая бабочка с чёрными пятнами и двумя яркими красными глазками в чёрной окантовке.' },
       { id: 7, name: 'Выхухоль русская', group: 'Животные · 2024–25', status: 'red', cue: 'Зверёк с подвижным хоботком-носом, перепончатыми лапами и длинным сплющенным с боков хвостом.' },
       { id: 8, name: 'Рысь обыкновенная', group: 'Животные · 2024–25', status: 'red', cue: 'Крупная пятнистая кошка с чёрными кисточками на ушах, бакенбардами и коротким обрубленным хвостом.' },
@@ -605,130 +877,40 @@ for i, link in enumerate(links, 1):
       { id: 18, name: 'Ротан', group: 'Животные · 2024–25', status: 'black', cue: 'Тёмная пятнистая рыба с большой головой, широкой пастью и двумя спинными плавниками.' },
       { id: 19, name: 'Колорадский жук', group: 'Животные · 2024–25', status: 'black', cue: 'Овальный жёлто-оранжевый жук с 10 продольными чёрными полосками на надкрыльях.' },
 
-      { id: 20, name: 'Ландыш майский', group: 'Растения · 2024–25 и 2025–26', status: 'common', cue: 'Два широких листа, белые колокольчики, красные ягоды. Ловушка: не в основном списке КК КО (только в мониторинге).' },
-      { id: 21, name: 'Аист белый', group: 'Животные · 2025–26', status: 'common', cue: 'Белая птица с чёрными концами крыльев и красным клювом. Ловушка: в новой КК КО в приложении (в отличие от Чёрного аиста).' },
+      { id: 20, name: 'Ландыш майский', group: 'Растения · 2024–26', status: 'common', cue: 'Два широких листа, белые колокольчики, красные ягоды. Ловушка: в КК КО только в мониторинге!' },
+      { id: 21, name: 'Аист белый', group: 'Животные · 2025–26', status: 'common', cue: 'Белая птица с чёрными концами крыльев и красным клювом. Ловушка: в новой КК КО в приложении (мониторинг).' },
       { id: 22, name: 'Лютик ползучий', group: 'Растения · 2024–25', status: 'common', cue: 'Блестящие жёлтые 5-лепестковые цветки, тройчатые листья и стелющиеся усы. Обычный местный вид.' },
       { id: 23, name: 'Барсук', group: 'Животные · 2024–25', status: 'common', cue: 'Приземистый серый зверь с белой мордой и двумя чёткими чёрными полосами от носа через глаза.' },
-      { id: 24, name: 'Бобр речной (евразийский)', group: 'Животные · Прогноз', status: 'common', cue: 'Крупный водный грызун с плоским чешуйчатым хвостом-лопатой. Восстановленный обычный вид региона.' },
 
-      // 16 FORECAST SPECIES FOR KALUGA OBLAST
-      { id: 25, name: 'Прострел раскрытый (сон-трава)', group: 'Растения · Прогноз', status: 'red', cue: 'Ранневесенний пушистый фиолетовый колокольчик с жёлтыми тычинками; весь стебель густо опушён.' },
-      { id: 26, name: 'Башмачок крапчатый', group: 'Растения · Прогноз', status: 'red', cue: 'Невысокая орхидея с бело-розовой губой в густую фиолетово-красную крапинку и двумя листьями.' },
-      { id: 27, name: 'Лунник оживающий', group: 'Растения · Прогноз', status: 'red', cue: 'Сиреневые 4-лепестковые цветки и крупные плоские полупрозрачные стручки-«монетки» с перламутровой перегородкой.' },
-      { id: 28, name: 'Водяной орех (чилим)', group: 'Растения · Прогноз', status: 'red', cue: 'Плавающая розетка ромбических зубчатых листьев с вздутыми черешками и чёрный твёрдый орех с 4 рогами.' },
-      { id: 29, name: 'Росянка круглолистная', group: 'Растения · Прогноз', status: 'red', cue: 'Мелкая болотная розетка круглых листьев, покрытых красными железистыми ресничками с капельками клея.' },
-      { id: 30, name: 'Жук-олень', group: 'Животные · Прогноз', status: 'red', cue: 'Самый крупный жук Европы с огромными ветвистыми красно-бурыми «рогами» (верхними челюстями) у самца.' },
-      { id: 31, name: 'Мнемозина (чёрный аполлон)', group: 'Животные · Прогноз', status: 'red', cue: 'Белая полупрозрачная по краям бабочка с чёрными жилками и двумя чёрными пятнами (без красных глазков!).' },
-      { id: 32, name: 'Подалирий', group: 'Животные · Прогноз', status: 'red', cue: 'Крупная бледно-жёлтая бабочка с длинными чёрными полосами как у зебры и длинными «хвостиками» внизу.' },
-      { id: 33, name: 'Журавль серый', group: 'Животные · Прогноз', status: 'red', cue: 'Крупная серая птица с длинной шеей, пучком пышных перьев на хвосте и красной шапочкой на темени.' },
-      { id: 34, name: 'Скопа', group: 'Животные · Прогноз', status: 'red', cue: 'Крупный рыбоядный хищник с чисто белым брюхом, тёмной спиной и чёрной полосой через глаз.' },
-      { id: 35, name: 'Орлан-белохвост', group: 'Животные · Прогноз', status: 'red', cue: 'Огромный бурый хищник с широкими крыльями, массивным жёлтым клювом и коротким чисто-белым клиновидным хвостом.' },
-      { id: 36, name: 'Элодея канадская (водяная чума)', group: 'Растения · Прогноз', status: 'black', cue: 'Подводное растение с длинными ветвящимися стеблями, густо покрытыми мелкими листьями по 3 в мутовке.' },
-      { id: 37, name: 'Недотрога железистая', group: 'Растения · Прогноз', status: 'black', cue: 'Высокий сочный стебель до 2 м с розово-малиновыми цветками и плодами, с треском выстреливающими семена.' },
-      { id: 38, name: 'Рейнутрия японская', group: 'Растения · Прогноз', status: 'black', cue: 'Мощные заросли с полыми стеблями похожими на бамбук и крупными сердцевидно-овальными листьями.' },
-      { id: 39, name: 'Мелколепестник канадский', group: 'Растения · Прогноз', status: 'black', cue: 'Прямой жёсткий стебель с узкими листьями и густой метёлкой из мелких беловатых пушистых корзинок.' },
-      { id: 40, name: 'Ондатра', group: 'Животные · Прогноз', status: 'black', cue: 'Крупная водная бурая крыса с длинным голым хвостом, сплющенным с боков (как у выхухоли, но без хоботка!).' }
-    ];
-
-    // ==================== DATA: 56 Q&A CARDS (8 SECTIONS) ====================
-    const QA_SECTIONS = [
-      { id: 'all', label: 'Все (56)' },
-      { id: 'laws', label: '1. Законы' },
-      { id: 'ecosystems', label: '2. Экосистемы' },
-      { id: 'populations', label: '3. Популяции' },
-      { id: 'succession', label: '4. Сукцессии и биосфера' },
-      { id: 'pollution', label: '5. Загрязнения' },
-      { id: 'oopt', label: '6. ООПТ и ресурсы' },
-      { id: 'organisms', label: '7. Растения и животные' },
-      { id: 'agro', label: '8. Агро и урбо' }
-    ];
-
-    const QA_DATA = [
-      // 1. Законы экологии (1-7)
-      { id: 1, cat: 'laws', q: 'Правило Линдемана (10%): переход и потери энергии', short: 'На следующий трофический уровень переходит ~10% энергии, а теряется ~90% (на дыхание и тепло).', explain: 'Частая ловушка в тестах: внимательно смотри, о чём спрашивают — о переходе (10%) или о потерях (90%).', keywords: ['10% переход', '90% потери', 'дыхание'] },
-      { id: 2, cat: 'laws', q: 'Закон минимума Либиха («бочка Либиха»)', short: 'Рост и выживание ограничивает тот экологический фактор, который находится в наибольшем дефиците.', explain: 'Даже если остальных ресурсов в избытке, урожай или численность определит самый дефицитный элемент (например, фосфор).', keywords: ['лимитирующий фактор', 'минимум', 'Либих'] },
-      { id: 3, cat: 'laws', q: 'Закон толерантности Шелфорда', short: 'Лимитирующим может быть как недостаток, так и избыток фактора; между ними лежит зона оптимума.', explain: 'Например, избыток света вызывает фотоингибирование и снижает интенсивность фотосинтеза.', keywords: ['толерантность', 'оптимум', 'пессимум', 'избыток'] },
-      { id: 4, cat: 'laws', q: 'Четыре закона экологии Барри Коммонера', short: '1) Всё связано со всем; 2) Всё должно куда-то деваться; 3) Природа «знает» лучше; 4) Ничто не даётся даром.', explain: 'Универсальная логика для анализа последствий: уничтожение одной группы организмов меняет всю экосистему.', keywords: ['Коммонер', 'взаимосвязь', 'круговорот'] },
-      { id: 5, cat: 'laws', q: 'Экогеографические правила Бергмана, Аллена и Глогера', short: 'В холодном климате размеры тела больше (Бергман), выступающие части короче (Аллен), окраска светлее (Глогер).', explain: 'Крупное тело с короткими ушами и хвостом имеет меньшую относительную площадь поверхности и теряет меньше тепла.', keywords: ['Бергман', 'Аллен', 'Глогер', 'терморегуляция'] },
-      { id: 6, cat: 'laws', q: 'Принцип конкурентного исключения Гаузе', short: 'Два вида с одинаковыми экологическими потребностями не могут устойчиво сосуществовать в одном биотопе.', explain: 'Один вид вытеснит другой либо виды разделят экологические ниши (по времени активности, ярусам или корму).', keywords: ['принцип Гаузе', 'экологическая ниша', 'конкуренция'] },
-      { id: 7, cat: 'laws', q: 'Типы экологических пирамид и их форма', short: 'Пирамида энергии всегда прямая; пирамиды чисел и биомассы могут быть перевёрнутыми.', explain: 'В океане пирамида биомассы перевёрнута из-за быстрого размножения фитопланктона; в лесу пирамида чисел перевёрнута (1 дерево кормит тысячи насекомых).', keywords: ['пирамида энергии', 'перевёрнутая пирамида', 'фитопланктон'] },
-
-      // 2. Экосистемы и трофические цепи (8-14)
-      { id: 8, cat: 'ecosystems', q: 'Продуценты, консументы, редуценты и детритофаги', short: 'Редуценты — только бактерии и грибы (минерализация до неорганики). Черви и мокрицы — детритофаги (консументы).', explain: 'Хищники в цепях питания выступают как консументы 2-го, 3-го и 4-го порядков; растительноядные — консументы 1-го порядка.', keywords: ['редуценты', 'детритофаги', 'консументы II–IV'] },
-      { id: 9, cat: 'ecosystems', q: 'Валовая (ВПП) и чистая первичная продуктивность (ЧПП)', short: 'ЧПП = ВПП минус затраты растений на дыхание. ЧПП отражает скорость накопления фитомассы.', explain: 'Именно чистая первичная продуктивность доступна консументам следующего трофического уровня.', keywords: ['ЧПП', 'ВПП', 'фитомасса'] },
-      { id: 10, cat: 'ecosystems', q: 'Пастбищная и детритная цепи питания', short: 'Пастбищная начинается с живых растений, детритная — с мёртвого органического вещества (опада, трупов).', explain: 'В наземных лесных экосистемах основная часть энергии проходит именно через детритную цепь при участии грибов.', keywords: ['пастбищная цепь', 'детритная цепь', 'опад'] },
-      { id: 11, cat: 'ecosystems', q: 'Биогеохимические круговороты углерода, азота и фосфора', short: 'Углерод и азот имеют газовую фазу в атмосфере; фосфор — осадочный круговорот без газообразных соединений.', explain: 'Фиксацию атмосферного азота осуществляют клубеньковые бактерии (в симбиозе с бобовыми) и свободноживущие азотфиксаторы.', keywords: ['круговорот фосфора', 'азотфиксация', 'клубеньковые бактерии'] },
-      { id: 12, cat: 'ecosystems', q: 'Самоочищение водоёмов: 3 группы факторов', short: 'Физические (разбавление, перемешивание, отстаивание), химические (окисление) и биологические (водоросли, бактерии, моллюски).', explain: 'Моллюски-фильтраторы, высшие водные растения и аэробные бактерии эффективно очищают воду от органики.', keywords: ['самоочищение', 'разбавление', 'фильтрация'] },
-      { id: 13, cat: 'ecosystems', q: 'Виды-эдификаторы и роль малочисленных видов', short: 'Эдификаторы создают среду сообщества (ель, дуб, сурки в степи). Малочисленные виды обеспечивают устойчивость биоценоза.', explain: 'При выпадении доминанта малочисленные виды занимают его функциональное место и предотвращают распад экосистемы.', keywords: ['эдификатор', 'сурки', 'малочисленные виды', 'устойчивость'] },
-      { id: 14, cat: 'ecosystems', q: 'Среды обитания и максимальная видовая насыщенность', short: 'Четыре среды: водная, наземно-воздушная, почвенная, организменная. Максимальная видовая насыщенность — в почвенной среде.', explain: 'В единице объёма почвы сосредоточено наибольшее число видов (бактерии, грибы, простейшие, черви, членистоногие).', keywords: ['почвенная среда', 'видовая насыщенность'] },
-
-      // 3. Популяции и биоценозы (15-21)
-      { id: 15, cat: 'populations', q: 'Типы пространственного распределения особей в популяции', short: 'Случайное (однородная среда, нет тяги к группам), равномерное (сильная конкуренция/антагонизм), групповое (пятнистое).', explain: 'Образованию стад и колоний способствуют неравномерность ресурсов, защита от хищников и социальные взаимодействия.', keywords: ['случайное', 'равномерное', 'групповое'] },
-      { id: 16, cat: 'populations', q: 'Максимальная и экологическая рождаемость', short: 'Максимальная рождаемость определяется физиологической плодовитостью самок; экологическая — реальная с учётом среды.', explain: 'В природе реальная рождаемость всегда ниже максимальной из-за нехватки корма, болезней и стресса.', keywords: ['максимальная рождаемость', 'плодовитость самок'] },
-      { id: 17, cat: 'populations', q: 'r-стратеги и K-стратеги', short: 'r-стратеги: высокая плодовитость, раннее размножение, нет заботы о потомстве. K-стратеги: мало детёнышей, долгая забота.', explain: 'r-стратеги (мыши, однолетние сорняки) быстро заселяют нарушенные места; K-стратеги (слоны, дубы) доминируют в климаксных сообществах.', keywords: ['r-стратеги', 'K-стратеги', 'ёмкость среды'] },
-      { id: 18, cat: 'populations', q: 'Положительные биотические связи (+/+ и +/0)', short: 'Мутуализм (+/+) — обязательный симбиоз; протокооперация (+/+) — необязательная; комменсализм (+/0) — выгода одному.', explain: 'Лишайник и микориза — мутуализм; рак-отшельник и актиния — протокооперация; рыба-прилипала и акула — комменсализм.', keywords: ['мутуализм', 'протокооперация', 'комменсализм'] },
-      { id: 19, cat: 'populations', q: 'Отрицательные биотические связи (-/0, +/-, -/-)', short: 'Аменсализм (-/0), хищничество и паразитизм (+/-), конкуренция (-/-).', explain: 'Угнетение светолюбивых трав под кроной высокой ели — классический аменсализм.', keywords: ['аменсализм', 'паразитизм', 'конкуренция'] },
-      { id: 20, cat: 'populations', q: 'Кривые выживания I, II и III типов', short: 'I тип — низкая детская смертность (человек); II — постоянная смертность (птицы); III — массовая гибель молоди (рыбы).', explain: 'Кривая III типа характерна для видов с высокой плодовитостью и отсутствием заботы о потомстве.', keywords: ['кривые выживания', 'смертность'] },
-      { id: 21, cat: 'populations', q: 'Экологическая ниша: фундаментальная и реализованная', short: 'Фундаментальная — теоретически возможная без конкурентов; реализованная — реальная ниша в присутствии конкурентов.', explain: 'Реализованная ниша всегда уже или равна фундаментальной.', keywords: ['фундаментальная ниша', 'реализованная ниша'] },
-
-      // 4. Сукцессии и биосфера (22-28)
-      { id: 22, cat: 'succession', q: 'Первичная и вторичная экологическая сукцессия', short: 'Первичная начинается на лишённом почвы субстрате (скалы, пески; пионеры — лишайники); вторичная — где почва сохранилась (гарь, вырубка).', explain: 'Вторичная сукцессия протекает значительно быстрее, так как в почве сохраняются семена и микроорганизмы.', keywords: ['сукцессия', 'пионерные виды', 'климакс'] },
-      { id: 23, cat: 'succession', q: 'Заболачивание лесов при разрастании сфагнума', short: 'Мох сфагнум способен поглощать воду в 20–25 раз больше своей массы и закисляет почву, вызывая заболачивание.', explain: 'Из-за недостатка кислорода и низкой температуры в сфагновом торфе органика не разлагается полностью.', keywords: ['сфагнум', 'заболачивание', 'торф'] },
-      { id: 24, cat: 'succession', q: 'Учение В.И. Вернадского о 4 типах вещества биосферы', short: 'Живое (организмы), биогенное (нефть, уголь, известняк), косное (гранит, базальт), биокосное (почва, природная вода, ил).', explain: 'Биокосное вещество создаётся одновременно живыми организмами и неживой природой.', keywords: ['Вернадский', 'биокосное вещество', 'почва'] },
-      { id: 25, cat: 'succession', q: 'Ноосфера и концепция устойчивого развития', short: 'Ноосфера — сфера разума. Первой практической попыткой обеспечения ноосферного развития является концепция устойчивого развития.', explain: 'Устойчивое развитие (1987, доклад Брундтланд) — удовлетворение нужд нынешнего поколения без ущерба для будущих.', keywords: ['ноосфера', 'устойчивое развитие', 'Брундтланд'] },
-      { id: 26, cat: 'succession', q: 'Антропогенное вымирание плейстоценовой мегафауны', short: 'Использование человеком огня и изобретение метательного оружия привели к массовому уничтожению крупных млекопитающих.', explain: 'Пострадали медленно размножающиеся K-стратеги: мамонт, шерстистый носорог, большерогий олень, пещерный медведь.', keywords: ['мегафауна', 'мамонт', 'огонь и оружие'] },
-      { id: 27, cat: 'succession', q: 'Функции живого вещества по В.И. Вернадскому', short: 'Газовая, концентрационная, окислительно-восстановительная, энергетическая и средообразующая.', explain: 'Концентрационная функция объясняет образование залежей мела, кремнезёма и биогенных руд.', keywords: ['функции живого вещества', 'концентрационная'] },
-      { id: 28, cat: 'succession', q: 'Границы биосферы', short: 'Верхняя — озоновый экран в стратосфере (~20–25 км); нижняя — на суше 3–4 км (литосфера), в океане — до дна Марианской впадины (11 км).', explain: 'Наибольшая концентрация жизни сосредоточена на границе соприкосновения сред («плёнки жизни»).', keywords: ['границы биосферы', 'озоновый экран'] },
-
-      // 5. Загрязнения и глобальные проблемы (29-35)
-      { id: 29, cat: 'pollution', q: 'Парниковый эффект vs Озоновая дыра', short: 'Парниковый эффект: CO₂, CH₄, N₂O задерживают ИК-тепло → потепление. Озоновая дыра: фреоны (ХФУ) разрушают O₃ → рост УФ-излучения.', explain: 'Не путать причины и механизмы: фреоны разрушают озон, а углекислый газ и метан усиливают парниковый эффект.', keywords: ['CO2', 'CH4', 'фреоны', 'УФ', 'ИК'] },
-      { id: 30, cat: 'pollution', q: 'Кислотные дожди (pH < 5,6)', short: 'Образуются при соединении оксидов серы (SO₂) и азота (NOₓ) с атмосферной влагой с образованием кислот.', explain: 'Вызывают гибель хвойных лесов, закисление озёр и вымывание питательных элементов из почвы.', keywords: ['кислотные дожди', 'SO2', 'NOx'] },
-      { id: 31, cat: 'pollution', q: 'Эвтрофикация водоёмов и замор рыб', short: 'Смыв удобрений (фосфатов, нитратов) → бурное цветение водорослей → отмирание и гниение → дефицит O₂ → гибель рыб.', explain: 'Главная непосредственная причина замора — гипоксия (резкое падение концентрации растворённого кислорода).', keywords: ['эвтрофикация', 'фосфаты', 'гипоксия'] },
-      { id: 32, cat: 'pollution', q: 'Лондонский (зимний) и Лос-Анджелесский (фотохимический) смог', short: 'Лондонский: дым + туман + SO₂ от угля. Фотохимический: выхлопы авто (NOₓ) + яркое солнце → образование тропосферного озона (O₃).', explain: 'Тропосферный (приземный) озон является сильным окислителем и токсичным загрязнителем.', keywords: ['фотохимический смог', 'тропосферный озон'] },
-      { id: 33, cat: 'pollution', q: 'Биоаккумуляция и биомагнификация', short: 'Биоаккумуляция — накопление токсина в одном организме; биомагнификация — рост концентрации яда (ДДТ, ртуть) по пищевой цепи.', explain: 'Верховные хищники (орланы, тюлени, крупные рыбы) получают максимальную дозу стойких загрязнителей.', keywords: ['биомагнификация', 'ДДТ', 'ртуть'] },
-      { id: 34, cat: 'pollution', q: 'Опустынивание и его прямые последствия', short: 'Деградация земель в аридных зонах из-за перевыпаса и вырубок; прямые последствия — почвенная эрозия и снижение биоразнообразия.', explain: 'Борьба с опустыниванием включает фитомелиорацию (посадку лесополос) и нормирование выпаса скота.', keywords: ['опустынивание', 'эрозия', 'биоразнообразие'] },
-      { id: 35, cat: 'pollution', q: 'Показатели контроля качества воды', short: 'Содержание железа, растворённого кислорода, цветность, мутность, pH, БПК и ХПК.', explain: 'Гранулометрический состав — это характеристика почвы, а не воды.', keywords: ['качество воды', 'железо', 'кислород', 'цветность'] },
-
-      // 6. ООПТ и ресурсы (36-42)
-      { id: 36, cat: 'oopt', q: 'Заповедник, национальный парк, заказник и памятник природы', short: 'Зоны полного невмешательства обязательно выделяют в заповедниках и национальных парках.', explain: 'В заказниках охраняются отдельные компоненты или виды, при этом допускается ограниченная хозяйственная деятельность.', keywords: ['заповедник', 'нацпарк', 'заказник'] },
-      { id: 37, cat: 'oopt', q: 'Структура биосферного заповедника (ЮНЕСКО)', short: 'Три функциональные зоны: заповедное ядро, буферная зона (наука и экотуризм) и переходная зона сотрудничества.', explain: 'Создаются в рамках программы ЮНЕСКО «Человек и биосфера» (МАБ).', keywords: ['ядро', 'буферная зона', 'переходная зона'] },
-      { id: 38, cat: 'oopt', q: 'Эффективные меры охраны редких видов (in situ)', short: 'Наиболее эффективна охрана мест обитания, мест размножения и пищевых ресурсов вида в природе.', explain: 'Охрана отдельных особей или разведение в неволе (ex situ) не дадут результата, если уничтожен биотоп.', keywords: ['in situ', 'места обитания', 'места размножения'] },
-      { id: 39, cat: 'oopt', q: 'Инвазивные виды и причины их распространения', short: 'Чужеродные виды, вытесняющие аборигенную флору и фауну. Основные причины сегодня: антропогенный перенос, изменение климата и туризм.', explain: 'Инвазивные виды заносятся в региональные Чёрные книги (например, борщевик Сосновского, ротан, американская норка).', keywords: ['инвазивные виды', 'Чёрная книга', 'туризм'] },
-      { id: 40, cat: 'oopt', q: 'Классификация природных ресурсов', short: 'Неисчерпаемые (солнечная энергия, геотермальное тепло, ветер) и исчерпаемые: возобновимые (почвы, леса) и невозобновимые (полезные ископаемые).', explain: 'Почвенные ресурсы относятся к исчерпаемым потенциально возобновимым ресурсам.', keywords: ['почвенные ресурсы', 'возобновимые', 'неисчерпаемые'] },
-      { id: 41, cat: 'oopt', q: 'Экосистемные услуги и рекреационные ресурсы', short: 'Экосистемные услуги — природные блага, используемые для физических и духовных потребностей. Рекреационные ресурсы относятся к непроизводственной сфере.', explain: 'Выделяют обеспечивающие, регулирующие, поддерживающие и культурные экосистемные услуги.', keywords: ['экосистемные услуги', 'рекреационные ресурсы'] },
-      { id: 42, cat: 'oopt', q: 'Международные экологические конвенции', short: 'Монреальский протокол (озон), Парижское соглашение (климат), Рамсарская конвенция (водно-болотные угодья), СИТЕС (торговля редкими видами).', explain: 'СИТЕС регулирует международную торговлю дикими животными и растениями.', keywords: ['Монреаль', 'Рамсар', 'СИТЕС', 'Париж'] },
-
-      // 7. Экология растений и животных (43-49)
-      { id: 43, cat: 'organisms', q: 'Суккуленты и склерофиты в пустыне', short: 'Суккуленты запасают воду в тканях (кактусы, алоэ); склерофиты имеют жёсткие листья и глубокие корни (саксаул). Обе стратегии конкурентоспособны.', explain: 'Оба типа ксерофитов успешно адаптированы к экстремально засушливым местообитаниям.', keywords: ['суккуленты', 'склерофиты', 'ксерофиты'] },
-      { id: 44, cat: 'organisms', q: 'Физиологическая сухость таёжных болот', short: 'Растения болот часто испытывают нехватку воды, так как холодная, кислая и бедная кислородом вода плохо всасывается корнями.', explain: 'Поэтому у болотных кустарничков (багульник, клюква) формируются ксероморфные признаки (мелкие кожистые листья).', keywords: ['физиологическая сухость', 'болота', 'ксероморфизм'] },
-      { id: 45, cat: 'organisms', q: 'Стенобионты как лучшие биоиндикаторы', short: 'Лучшими индикаторами состояния среды являются стенобионты — виды, требующие строго определённых условий существования.', explain: 'Эврибионты выдерживают широкий диапазон факторов и не реагируют на умеренное загрязнение.', keywords: ['стенобионты', 'эврибионты', 'биоиндикация'] },
-      { id: 46, cat: 'organisms', q: 'Относительность адаптаций и покровительственная окраска', short: 'Любое приспособление (включая покровительственную окраску) целесообразно только в конкретных условиях и не гарантирует выживание всем особям.', explain: 'При изменении фона среды или против хищников с хорошим обонянием окраска перестаёт защищать.', keywords: ['относительность адаптаций', 'покровительственная окраска'] },
-      { id: 47, cat: 'organisms', q: 'Растения-миксотрофы (насекомоядные)', short: 'Росянка, венерина мухоловка и пузырчатка сочетают автотрофный фотосинтез с гетеротрофным питанием насекомыми.', explain: 'Так растения на бедных торфяных почвах компенсируют нехватку соединений азота.', keywords: ['миксотрофы', 'росянка', 'азот'] },
-      { id: 48, cat: 'organisms', q: 'Вертикальные миграции в океане и гидростатическое давление', short: 'Главный фактор, затрудняющий быстрые вертикальные миграции в океане, — резкий перепад гидростатического давления.', explain: 'Давление увеличивается на 1 атм каждые 10 метров глубины.', keywords: ['давление', 'океан', 'вертикальные миграции'] },
-      { id: 49, cat: 'organisms', q: 'Распространение семян: мирмекохория и другие способы', short: 'Мирмекохория — распространение семян с мясистым придатком (ариллусом) муравьями (хохлатка, чабрец, чистотел).', explain: 'Анемохория — ветром, орнитохория — птицами, барохория — под действием силы тяжести.', keywords: ['мирмекохория', 'ариллус', 'хохлатка'] },
-
-      // 8. Агроэкосистемы и урбоэкология (50-56)
-      { id: 50, cat: 'agro', q: 'Обязательные условия существования агроэкосистемы', short: 'Необходимы два условия: автотрофный компонент (культурные растения) и энергетические дотации человека.', explain: 'Без постоянного вложения энергии (вспашка, посев, прополка) агроэкосистема быстро разрушается.', keywords: ['агроэкосистема', 'автотрофы', 'энергетические дотации'] },
-      { id: 51, cat: 'agro', q: 'Устойчивость вредителей к ядохимикатам', short: 'Формируется в результате естественного отбора (под действием антропогенного фактора), а не искусственного.', explain: 'Человек не ставит цель вывести устойчивых вредителей — выживают особи со случайными мутациями резистентности.', keywords: ['естественный отбор', 'резистентность', 'пестициды'] },
-      { id: 52, cat: 'agro', q: 'Растения-сидераты (зелёные удобрения)', short: 'Клевер, горох, люпин, горчица — растения, которые выращивают для запахивания в почву с целью её обогащения азотом и гумусом.', explain: 'Бобовые сидераты фиксируют азот с помощью клубеньковых бактерий, а горчица подавляет почвенных вредителей.', keywords: ['сидераты', 'клевер', 'горох', 'горчица', 'люпин'] },
-      { id: 53, cat: 'agro', q: 'Опасность грязного фильтра в кондиционере', short: 'Появляется неприятный запах, размножаются болезнетворные бактерии (легионелла) и плесневые грибы. Вирусы там не размножаются.', explain: 'Вирусы являются внутриклеточными паразитами и не способны размножаться вне живых клеток.', keywords: ['кондиционер', 'бактерии', 'плесневые грибы', 'вирусы'] },
-      { id: 54, cat: 'agro', q: 'Городская среда: антропогенные факторы и остров тепла', short: 'На городские популяции воздействуют преимущественно антропогенные факторы; температура в центре города на 2–6°C выше пригорода.', explain: 'Тепловое загрязнение и асфальт формируют «городской остров тепла».', keywords: ['городская популяция', 'антропогенные факторы', 'остров тепла'] },
-      { id: 55, cat: 'agro', q: 'ПДК, ПДВ и лихеноиндикация', short: 'ПДК — безопасная концентрация вещества в среде; ПДВ — норматив выброса для источника. Лишайники — индикаторы чистоты воздуха (чувствительны к SO₂).', explain: 'По мере усиления загрязнения первыми исчезают кустистые лишайники, затем листоватые, последними — накипные.', keywords: ['ПДК', 'ПДВ', 'лихеноиндикация'] },
-      { id: 56, cat: 'agro', q: 'Классы опасности отходов и иерархия 5R', short: 'I класс — чрезвычайно опасные (ртуть, градусники), II — батарейки, IV — ТКО, V — практически неопасные. В 5R приоритет — предотвращение (Refuse/Reduce).', explain: 'При сжигании ПВХ-пластика образуются высокотоксичные диоксины.', keywords: ['классы опасности', '5R', 'диоксины'] }
+      // Frequent & forecast species of Kaluga Oblast
+      { id: 24, name: 'Прострел раскрытый (сон-трава)', group: 'Растения · Частый в КО', status: 'red', cue: 'Ранневесенний пушистый фиолетовый колокольчик с жёлтыми тычинками; весь стебель густо опушён.' },
+      { id: 25, name: 'Купальница европейская', group: 'Растения · Частый в КО', status: 'red', cue: 'Крупный шаровидный ярко-жёлтый цветок, похожий на закрытый бутон розы, на сырых лугах.' },
+      { id: 26, name: 'Зубр европейский', group: 'Животные · Символ КО', status: 'red', cue: 'Мощный тёмно-бурый лесной бык с горбом на холке и густой гривой. Обитает в «Калужских засеках».' },
+      { id: 27, name: 'Аист чёрный', group: 'Животные · Частый в КО', status: 'red', cue: 'Чёрная птица с металлическим блеском, белым брюхом, красным клювом и ногами (в отличие от белого — в КК КО и РФ!).' },
+      { id: 28, name: 'Лунник оживающий', group: 'Растения · Частый в КО', status: 'red', cue: 'Сиреневые 4-лепестковые цветки и крупные плоские полупрозрачные стручки-«монетки».' },
+      { id: 29, name: 'Водяной орех (чилим)', group: 'Растения · Частый в КО', status: 'red', cue: 'Плавающая розетка ромбических зубчатых листьев с вздутыми черешками и чёрный орех с 4 рогами.' },
+      { id: 30, name: 'Росянка круглолистная', group: 'Растения · Частый в КО', status: 'red', cue: 'Мелкая болотная розетка круглых листьев с красными ресничками и капельками клея.' },
+      { id: 31, name: 'Жук-олень', group: 'Животные · Частый в КО', status: 'red', cue: 'Крупнейший жук Европы с огромными ветвистыми красно-бурыми «рогами»-челюстями у самца.' },
+      { id: 32, name: 'Мнемозина (чёрный аполлон)', group: 'Животные · Частый в КО', status: 'red', cue: 'Белая полупрозрачная бабочка с чёрными жилками и двумя чёрными пятнами (без красных глазков!).' },
+      { id: 33, name: 'Орлан-белохвост', group: 'Животные · Частый в КО', status: 'red', cue: 'Огромный бурый хищник с массивным жёлтым клювом и коротким чисто-белым клиновидным хвостом.' },
+      { id: 34, name: 'Элодея канадская (водяная чума)', group: 'Растения · Инвазив КО', status: 'black', cue: 'Подводное растение с длинными ветвящимися стеблями и мелкими листьями по 3 в мутовке.' },
+      { id: 35, name: 'Недотрога железистая', group: 'Растения · Инвазив КО', status: 'black', cue: 'Высокий сочный стебель до 2 м с розово-малиновыми цветками и плодами, выстреливающими семена.' },
+      { id: 36, name: 'Рейнутрия японская', group: 'Растения · Инвазив КО', status: 'black', cue: 'Мощные заросли с полыми стеблями похожими на бамбук и крупными сердцевидными листьями.' },
+      { id: 37, name: 'Ондатра', group: 'Животные · Инвазив КО', status: 'black', cue: 'Крупная водная бурая крыса с длинным голым хвостом, сплющенным с боков (как у выхухоли, но без хоботка!).' },
+      { id: 38, name: 'Бобр речной', group: 'Животные · Обычный КО', status: 'common', cue: 'Крупный водный грызун с плоским чешуйчатым хвостом-лопатой. Восстановленный обычный вид региона.' }
     ];
 
     // ==================== DATA: 33 TRUE/FALSE STATEMENTS ====================
     const TF_DATA = [
-      // 18 REAL KALUGA STATEMENTS
       { id: 1, kaluga: true, tag: 'Калуга 2025–26', s: 'По правилу экологической пирамиды хищников в экосистеме всегда больше, чем растительноядных.', ok: false, exp: 'Неверно. Численность и биомасса хищников меньше, чем растительноядных, из-за потерь ~90% энергии при переходе на следующий уровень.' },
       { id: 2, kaluga: true, tag: 'Калуга 2025–26', s: 'Разрастание сфагнума вызывает заболачивание почв.', ok: true, exp: 'Верно. Мох сфагнум удерживает огромное количество влаги и закисляет почву, вызывая заболачивание лесов.' },
       { id: 3, kaluga: true, tag: 'Калуга 2025–26', s: 'Грибы являются одними из основных разрушителей опада в лесных экосистемах.', ok: true, exp: 'Верно. Грибы-редуценты разлагают сложные органические полимеры опада (целлюлозу и лигнин).' },
-      { id: 4, kaluga: true, tag: 'Повтор 2024–26', s: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, exp: 'Верно. Почвенная среда обладает наибольшей видовой насыщенностью на единицу объёма.' },
-      { id: 5, kaluga: true, tag: 'Повтор 2024–26', s: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, exp: 'Верно. Охота с применением огня и оружия стала одним из ключевых факторов вымирания плейстоценовой мегафауны.' },
+      { id: 4, kaluga: true, tag: '🔥 Повтор 2024–26', s: 'Максимальная видовая насыщенность (число видов на единицу площади или объёма) достигается в почвенной среде обитания.', ok: true, exp: 'Верно. Почвенная среда обладает наибольшей видовой насыщенностью на единицу объёма.' },
+      { id: 5, kaluga: true, tag: '🔥 Повтор 2024–26', s: 'Использование человеком огня и изобретение оружия привели к массовому уничтожению крупных млекопитающих (большерогий олень, пещерный медведь, мамонт).', ok: true, exp: 'Верно. Охота с применением огня и оружия стала одним из ключевых факторов вымирания плейстоценовой мегафауны.' },
       { id: 6, kaluga: true, tag: 'Калуга 2025–26', s: 'Симбиоз клубеньковых бактерий с бобовыми растениями называется микоризой.', ok: false, exp: 'Неверно. Микориза (грибокорень) — это симбиоз корней растений с грибами, а не с бактериями.' },
       { id: 7, kaluga: true, tag: 'Калуга 2025–26', s: 'Покровительственная окраска гарантирует выживание всех организмов.', ok: false, exp: 'Неверно. Любая адаптация носит относительный характер и не даёт абсолютной гарантии выживания.' },
       { id: 8, kaluga: true, tag: 'Калуга 2025–26', s: 'Устойчивые к ядохимикатам формы возникают в результате искусственного отбора в природе.', ok: false, exp: 'Неверно. Устойчивость формируется в результате естественного отбора под действием антропогенного фактора.' },
-      { id: 9, kaluga: true, tag: 'Повтор 2024–26', s: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, exp: 'Верно. Концепция устойчивого развития рассматривается как первый практический шаг к ноосферному развитию.' },
+      { id: 9, kaluga: true, tag: '🔥 Повтор 2024–26', s: 'Первой попыткой обеспечения ноосферного развития является концепция устойчивого развития.', ok: true, exp: 'Верно. Концепция устойчивого развития рассматривается как первый практический шаг к ноосферному развитию.' },
       { id: 10, kaluga: true, tag: 'Калуга 2024–25', s: 'Растения болот таёжной зоны часто испытывают нехватку воды.', ok: true, exp: 'Верно. Из-за низкой температуры, высокой кислотности и дефицита кислорода корни плохо всасывают воду (физиологическая сухость).' },
       { id: 11, kaluga: true, tag: 'Калуга 2024–25', s: 'Экологические факторы, воздействующие на городскую популяцию, имеют в основном антропогенный характер.', ok: true, exp: 'Верно. В урбоэкосистемах преобладают факторы, связанные с деятельностью человека.' },
       { id: 12, kaluga: true, tag: 'Калуга 2024–25', s: 'Сильное повышение освещённости может приводить к снижению интенсивности фотосинтеза у растений.', ok: true, exp: 'Верно. Избыток света вызывает фотоингибирование (действие закона толерантности Шелфорда).' },
@@ -737,11 +919,10 @@ for i, link in enumerate(links, 1):
       { id: 15, kaluga: true, tag: 'Калуга 2024–25', s: 'Рекреационные ресурсы относятся к ресурсам производственной сферы.', ok: false, exp: 'Неверно. Рекреационные ресурсы (отдых, туризм, санаторное лечение) относятся к непроизводственной сфере.' },
       { id: 16, kaluga: true, tag: 'Калуга 2024–25', s: 'На грязном фильтре кондиционера активно размножаются вирусы.', ok: false, exp: 'Неверно. Вирусы не могут размножаться вне живых клеток (в отличие от бактерий и плесневых грибов).' },
       { id: 17, kaluga: true, tag: 'Калуга 2025–26', s: 'При передаче энергии с одного трофического уровня на другой теряется около 10% энергии.', ok: false, exp: 'Неверно. Около 10% переходит на следующий уровень, а теряется около 90%.' },
-      { id: 18, kaluga: true, tag: 'Повтор 2024–26', s: 'Ландыш майский включён в основной список Красной книги Калужской области.', ok: false, exp: 'Неверно. В Калужской области ландыш майский включён только в список видов, нуждающихся в особом внимании (мониторинге).' },
+      { id: 18, kaluga: true, tag: '🔥 Повтор 2024–26', s: 'Ландыш майский включён в основной список Красной книги Калужской области.', ok: false, exp: 'Неверно. В Калужской области ландыш майский включён только в список видов, нуждающихся в особом внимании (мониторинге).' },
 
-      // 15 CLASSIC OLYMPIAD TRAPS
       { id: 19, kaluga: false, tag: 'Классика ВсОШ', s: 'Пирамида биомассы в любых природных экосистемах всегда сужается к вершине.', ok: false, exp: 'Неверно. В океанических экосистемах пирамида биомассы часто перевёрнута из-за высокой скорости размножения фитопланктона.' },
-      { id: 20, kaluga: false, tag: 'Классика ВсОШ', s: 'Озоновая дыра в стратосфере является главной причиной современного глобального потепления.', ok: false, exp: 'Неверно. Озоновая дыра увеличивает поток УФ-излучения, а потепление обусловлено ростом концентрации парниковых газов (CO₂, CH₄).' },
+      { id: 20, kaluga: false, tag: 'Классика ВсОШ', s: 'Озоновая дыра в стратосфере является главной причиной современного глобального потепления.', ok: false, exp: 'Неверно. Озоновая дыра увеличивает поток УФ-излучения, а потепление обусловлено ростом парниковых газов (CO₂, CH₄).' },
       { id: 21, kaluga: false, tag: 'Классика ВсОШ', s: 'Дождевых червей относят к детритофагам (консументам), а не к редуцентам.', ok: true, exp: 'Верно. Настоящие редуценты — только бактерии и грибы, минерализующие органику до неорганических веществ.' },
       { id: 22, kaluga: false, tag: 'Классика ВсОШ', s: 'При работе ядерного реактора АЭС в атмосферу не выделяется углекислый газ (CO₂).', ok: true, exp: 'Верно. В реакторе не происходит сжигания углеродного топлива, из градирен выходит водяной пар.' },
       { id: 23, kaluga: false, tag: 'Классика ВсОШ', s: 'Почва по классификации В.И. Вернадского относится к косному веществу биосферы.', ok: false, exp: 'Неверно. Почва — классический пример биокосного вещества, созданного совместно организмами и неживой природой.' },
@@ -757,12 +938,12 @@ for i, link in enumerate(links, 1):
       { id: 33, kaluga: false, tag: 'Классика ВсОШ', s: 'Монреальский протокол (1987) направлен на ограничение выбросов фреонов, разрушающих озоновый слой.', ok: true, exp: 'Верно.' }
     ];
 
-    // ==================== DATA: TOP 15 TRAPS & GLOSSARY ====================
+    // ==================== DATA: TOP 15 TRAPS & ROOTS ====================
     const TRAPS_DATA = [
       { n: 1, vs: 'Путают 10% перехода и 90% потерь энергии', fix: 'Переходит ~10%, а теряется (на дыхание и тепло) ~90% (Калуга 2025–26).' },
       { n: 2, vs: 'Думают, что на фильтре кондиционера растут вирусы', fix: 'Растут бактерии и плесневые грибы; вирусам нужны живые клетки (Калуга 2024–25).' },
       { n: 3, vs: 'Думают, что на болотах растениям хватает воды', fix: 'На таёжных болотах физиологическая сухость: холодная кислая вода плохо всасывается (Калуга 2024–25).' },
-      { n: 4, vs: 'Записывают ландыш и белого аиста в Красную книгу КО', fix: 'В Калужской области они в списке мониторинга (приложении), а не в основном списке КК КО.' },
+      { n: 4, vs: 'Записывают ландыш и белого аиста в Красную книгу КО', fix: 'В Калужской области они в приложении (мониторинге), а не в основном списке КК КО.' },
       { n: 5, vs: 'Путают микоризу и клубеньковые бактерии', fix: 'Микориза — симбиоз корней с грибами; клубеньковые бактерии живут с бобовыми (Калуга 2025–26).' },
       { n: 6, vs: 'Считают устойчивость к ядам искусственным отбором', fix: 'Это естественный отбор под действием антропогенного фактора (Калуга 2025–26).' },
       { n: 7, vs: 'Считают лучшими индикаторами выносливых эврибионтов', fix: 'Лучшие биоиндикаторы — стенобионты со строгими требованиями к условиям (Калуга 2025–26).' },
@@ -773,63 +954,67 @@ for i, link in enumerate(links, 1):
       { n: 12, vs: 'Ищут зоны полного невмешательства в заказниках', fix: 'Обязательны только в заповедниках и национальных парках (Калуга 2025–26).' },
       { n: 13, vs: 'Путают клён ясенелистный с обычным остролистным клёном', fix: 'У ясенелистного сложный лист из 3–5 листочков, он входит в Чёрную книгу КО.' },
       { n: 14, vs: 'Путают американскую и европейскую норок', fix: 'Американская (Чёрная книга) — белое пятно только на нижней губе; европейская (Красная) — на обеих.' },
-      { n: 15, vs: 'Доверяют категоричным словам «всегда», «гарантирует всем»', fix: 'В экологии адаптации относительны, поэтому категоричные утверждения обычно неверны.' }
+      { n: 15, vs: 'Пишут «плохая экология» вместо «экологическая обстановка»', fix: 'Экология — это наука (Геккель, 1866), она не бывает хорошей или плохой.' }
     ];
 
-    const GLOSSARY_DATA = [
-      { term: 'Мирмекохория', def: 'Распространение семян муравьями (семена с мясистым придатком ариллусом: хохлатка, чабрец).' },
-      { term: 'Анемохория / Анемофилия', def: 'Анемохория — разнос семян ветром; анемофилия — опыление ветром.' },
-      { term: 'Синзоохория / Орнитохория', def: 'Синзоохория — растаскивание и запасание плодов животными (кедровка, белка); орнитохория — птицами.' },
-      { term: 'Барохория / Гидрохория', def: 'Барохория — опадание тяжёлых плодов под действием силы тяжести; гидрохория — водой.' },
-      { term: 'Эдификаторы', def: 'Виды-средообразователи, определяющие структуру и микроклимат сообщества (ель, дуб, сурки).' },
-      { term: 'Суккуленты', def: 'Растения засушливых мест, запасающие воду в сочных листьях или стеблях (кактус, алоэ).' },
-      { term: 'Склерофиты', def: 'Засухоустойчивые растения с жёсткими кожистыми листьями и глубокими корнями (саксаул).' },
-      { term: 'Сидераты', def: 'Зелёные удобрения, запахиваемые в почву для обогащения азотом и гумусом (клевер, люпин, горох, горчица).' },
-      { term: 'Эвтрофикация', def: 'Обогащение водоёмов биогенами (фосфатами, нитратами), вызывающее цветение воды и замор рыб.' },
-      { term: 'Стено- / Эври- (бионты)', def: 'Стено- — узкий диапазон выносливости (лучшие индикаторы); эври- — широкий диапазон.' },
-      { term: 'Ксеро- / Гигро- / Гидро- / Гало-', def: 'Фиты: ксеро- (сухие места), гигро- (влажные), гидро- (водные), гало- (засолённые почвы).' },
-      { term: 'Гелио- / Сцио- (фиты)', def: 'Гелиофиты — светолюбивые растения (сосна); сциофиты — теневыносливые/тенелюбивые (кислица).' },
-      { term: 'Микориза', def: 'Взаимовыгодный симбиоз мицелия гриба с корнями высших растений (грибокорень).' },
-      { term: 'Рекультивация', def: 'Комплекс мер по экологическому и экономическому восстановлению нарушенных земель (карьеров, отвалов).' }
+    const ROOTS_DATA = [
+      { root: '-хория', mean: 'Распространение семян', ex: 'Мирмекохория (муравьи), анемохория (ветер), барохория (тяжесть)' },
+      { root: '-филия', mean: 'Опыление / любовь к фактору', ex: 'Анемофилия (ветер), энтомофилия (насекомые), галофилы (соль)' },
+      { root: '-бионт', mean: 'Обитатель среды', ex: 'Гидробионт (вода), стенобионт, эврибионт' },
+      { root: '-троф', mean: 'Питание', ex: 'Автотроф, гетеротроф, миксотроф, эвтрофикация' },
+      { root: 'стено- / эври-', mean: 'Узкий / широкий диапазон', ex: 'Стенотермные (узкая t°), эвригалинные (широкая солёность)' },
+      { root: 'авто- / гетеро-', mean: 'Сам / другой', ex: 'Автотрофы (сами создают органику), гетеротрофы (готовая)' },
+      { root: 'аут- / дем- / син-', mean: 'Особь / популяция / вместе', ex: 'Аутэкология, демэкология, синэкология, биоценоз' },
+      { root: 'ксеро- / гигро- / гидро-', mean: 'Сухой / влажный / водный', ex: 'Ксерофиты (пустыня), гигрофиты (болото), гидрофиты (вода)' },
+      { root: 'гелио- / сцио-', mean: 'Солнце / тень', ex: 'Гелиофиты (светолюбивые), сциофиты (тенелюбивые)' },
+      { root: 'мирмеко- / орнито- / зоо-', mean: 'Муравей / птица / животное', ex: 'Мирмекохория, орнитохория, синзоохория' }
     ];
 
     // ==================== STATE & STORAGE ====================
     const STORAGE = {
-      learned: 'eko11_min_learned_v1',
-      tf: 'eko11_min_tf_v1',
-      mTest: 'eko11_min_mtest_v1'
+      learned: 'eko11_kaluga_v3_learned',
+      tf: 'eko11_kaluga_v3_tf',
+      mTest: 'eko11_kaluga_v3_mtest'
     };
 
     let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE.learned) || '[]'));
     let tfAnswers = JSON.parse(localStorage.getItem(STORAGE.tf) || '{}');
     let mTestAnswers = JSON.parse(localStorage.getItem(STORAGE.mTest) || '{}');
 
-    let currentTab = 'municips';
+    let currentTab = 'terms';
+    let termsCat = 'all';
+    let termsQuery = '';
+    let openTerms = new Set([1]); // "Экология" open by default
+
     let municipYear = '2526';
     let municipMode = 'shpora';
     let onlyRepeats = false;
     let openExplains = new Set();
+
+    let qaCatFilter = 'all';
+    let qaQuery = '';
+    let qaOnlyUnlearned = false;
 
     let booksStatusFilter = 'all';
     let booksQuery = '';
     let blitzItem = null;
     let blitzScore = 0;
 
-    let qaCatFilter = 'all';
-    let qaQuery = '';
-    let qaOnlyUnlearned = false;
-
     let tfOrder = TF_DATA.map(x => x.id);
-    let tfFilter = 'all'; // 'all' | 'kaluga' | 'wrong'
+    let tfFilter = 'all';
     let tfStreak = 0;
-
-    let glossaryQuery = '';
 
     function persistState() {
       localStorage.setItem(STORAGE.learned, JSON.stringify([...learnedSet]));
       localStorage.setItem(STORAGE.tf, JSON.stringify(tfAnswers));
       localStorage.setItem(STORAGE.mTest, JSON.stringify(mTestAnswers));
-      document.getElementById('learnedCountText').textContent = `${learnedSet.size}/${QA_DATA.length}`;
+
+      const total = QA_DATA.length;
+      const done = learnedSet.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('headerLearnedText').textContent = `${done}/${total}`;
+      document.getElementById('qaProgressPct').textContent = `${pct}%`;
+      document.getElementById('qaProgressBar').style.width = `${pct}%`;
     }
 
     function showToast(text) {
@@ -843,8 +1028,15 @@ for i, link in enumerate(links, 1):
     // ==================== NAVIGATION ====================
     function switchTab(tabId) {
       currentTab = tabId;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('tab-animate');
+      });
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      activePanel.classList.remove('hidden');
+      void activePanel.offsetWidth;
+      activePanel.classList.add('tab-animate');
+
       document.querySelectorAll('.dock-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
@@ -855,7 +1047,79 @@ for i, link in enumerate(links, 1):
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // ==================== TAB 1: MUNICIPS ====================
+    // ==================== TAB 1: ТЕРМИНЫ ====================
+    function renderTermsCats() {
+      document.getElementById('termsCatBar').innerHTML = TERM_CATS.map(c => `
+        <button onclick="setTermsCat('${c.id}')" class="pill shrink-0 ${termsCat === c.id ? 'active' : ''}">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function setTermsCat(id) {
+      termsCat = id;
+      renderTermsCats();
+      renderTermsList();
+    }
+
+    function toggleTerm(id) {
+      if (openTerms.has(id)) openTerms.delete(id);
+      else openTerms.add(id);
+      const body = document.getElementById(`term-body-${id}`);
+      const chev = document.getElementById(`term-chev-${id}`);
+      if (body && chev) {
+        body.classList.toggle('open', openTerms.has(id));
+        chev.classList.toggle('rotated', openTerms.has(id));
+      }
+    }
+
+    function renderTermsList() {
+      const q = termsQuery.trim().toLowerCase();
+      const filtered = TERMS_DATA.filter(t => {
+        if (termsCat !== 'all' && t.cat !== termsCat) return false;
+        if (q && !`${t.name} ${t.short} ${t.detail} ${t.example} ${t.trap}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('termsCountBadge').textContent = `${filtered.length}`;
+      document.getElementById('termsList').innerHTML = filtered.map(t => {
+        const isOpen = openTerms.has(t.id);
+        return `
+          <article class="card overflow-hidden">
+            <button onclick="toggleTerm(${t.id})" class="tap w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-[15px] sm:text-base font-semibold text-[#F3F4F6]">${t.name}</h3>
+                  ${t.id === 1 ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#A855F7]/20 text-[#C084FC]">База</span>' : ''}
+                </div>
+                <p class="text-sm text-[#9CA3AF]">${t.short}</p>
+              </div>
+              <svg id="term-chev-${t.id}" class="chevron w-5 h-5 text-[#6B7280] shrink-0 mt-0.5 ${isOpen ? 'rotated' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="term-body-${t.id}" class="accordion-body ${isOpen ? 'open' : ''}">
+              <div class="accordion-inner">
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 divider space-y-2.5 text-sm">
+                  <p class="text-[#F3F4F6]">${t.detail}</p>
+                  <p class="text-[#9CA3AF]"><span class="text-[#F3F4F6] font-medium">Примеры:</span> ${t.example}</p>
+                  <div class="subcard p-3 text-xs sm:text-sm text-[#C084FC]">
+                    <span class="font-semibold">На чём ловят:</span> <span class="text-[#F3F4F6]">${t.trap}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || `<div class="card p-8 text-center text-sm text-[#6B7280]">Термин не найден</div>`;
+    }
+
+    document.getElementById('termsSearchInput').addEventListener('input', e => {
+      termsQuery = e.target.value;
+      renderTermsList();
+    });
+
+    // ==================== TAB 2: МУНИЦИПЫ ====================
     function setMunicipYear(yr) {
       municipYear = yr;
       document.getElementById('year2526Btn').classList.toggle('active', yr === '2526');
@@ -904,7 +1168,7 @@ for i, link in enumerate(links, 1):
     function statusChipHtml(status) {
       if (status === 'red') return '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#34D399]/10 text-[#34D399]">Красная книга КО</span>';
       if (status === 'black') return '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#F87171]/10 text-[#F87171]">Чёрная книга КО</span>';
-      return '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-white/[0.05] text-[#9CA3AF]">Обычный / мониторинг</span>';
+      return '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-white/[0.06] text-[#9CA3AF]">Обычный / мониторинг</span>';
     }
 
     function renderMunicips() {
@@ -915,12 +1179,12 @@ for i, link in enumerate(links, 1):
         const qKey = `${municipYear}_${item.num}`;
         const st = mTestAnswers[qKey] || { picks: [], checked: false };
         const showAnswer = (municipMode === 'shpora') || st.checked;
-        const isExplainOpen = openExplains.has(qKey);
+        const isExplainOpen = openExplains.has(qKey) || (municipMode === 'shpora');
 
         const headerMeta = `
           <div class="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
             <span>№ ${item.num} · ${item.part}</span>
-            ${item.repeat ? '<span class="px-2 py-0.5 rounded-md bg-[#A78BFA]/15 text-[#A78BFA] font-medium">Повтор 2024↔2025</span>' : ''}
+            ${item.repeat ? '<span class="px-2 py-0.5 rounded-md bg-[#A855F7]/15 text-[#C084FC] font-medium">🔥 ПОВТОР</span>' : ''}
           </div>
         `;
 
@@ -942,12 +1206,12 @@ for i, link in enumerate(links, 1):
                 mark = '<span class="text-[#F87171] font-semibold shrink-0">✕</span>';
               }
             } else if (isPicked) {
-              rowStyle = 'bg-[#A78BFA]/14 border-[#A78BFA]/40 text-[#F3F4F6]';
+              rowStyle = 'bg-[#A855F7]/15 border-[#A855F7]/40 text-[#F3F4F6]';
             }
 
             return `
               <button onclick="selectMunicipOption('${qKey}', ${idx}, ${isMulti})"
-                class="btn-tap w-full text-left px-3.5 py-2.5 rounded-xl border text-sm flex items-start justify-between gap-3 ${rowStyle}">
+                class="tap w-full text-left px-3.5 py-2.5 rounded-xl border text-sm flex items-start justify-between gap-3 ${rowStyle}">
                 <span>${opt}</span>
                 ${mark}
               </button>
@@ -955,21 +1219,18 @@ for i, link in enumerate(links, 1):
           }).join('');
 
           return `
-            <article class="surface-card p-4 sm:p-5 space-y-3.5">
+            <article class="card p-4 sm:p-5 space-y-3.5">
               ${headerMeta}
               <h3 class="text-[15px] sm:text-base font-medium text-[#F3F4F6]">${item.q}</h3>
               <div class="space-y-2">${optionsHtml}</div>
               ${isMulti && !showAnswer ? `
-                <button onclick="checkMunicipMulti('${qKey}')" class="btn-tap w-full py-2.5 rounded-xl bg-[#A78BFA]/15 text-sm font-semibold text-[#A78BFA]">
+                <button onclick="checkMunicipMulti('${qKey}')" class="tap w-full py-2.5 rounded-xl bg-[#A855F7]/20 text-sm font-semibold text-[#C084FC]">
                   Проверить ответ
                 </button>
               ` : ''}
               ${showAnswer ? `
-                <div class="pt-2.5 card-divider">
-                  <button onclick="toggleExplain('${qKey}')" class="text-xs font-medium text-[#A78BFA] hover:opacity-80">
-                    ${isExplainOpen ? 'Скрыть разбор ▲' : 'Показать разбор ▼'}
-                  </button>
-                  ${isExplainOpen ? `<p class="mt-2 text-sm text-[#9CA3AF]">${item.explain}</p>` : ''}
+                <div class="pt-2.5 divider text-sm text-[#9CA3AF]">
+                  <span class="text-[#C084FC] font-medium">Разбор:</span> ${item.explain}
                 </div>
               ` : ''}
             </article>
@@ -978,7 +1239,7 @@ for i, link in enumerate(links, 1):
 
         if (item.type === 'tf_group') {
           return `
-            <article class="surface-card p-4 sm:p-5 space-y-3.5">
+            <article class="card p-4 sm:p-5 space-y-3.5">
               ${headerMeta}
               <h3 class="text-[15px] sm:text-base font-medium text-[#F3F4F6]">${item.q}</h3>
               <div class="divide-y divide-white/[0.06]">
@@ -1002,14 +1263,14 @@ for i, link in enumerate(links, 1):
 
         if (item.type === 'match') {
           return `
-            <article class="surface-card p-4 sm:p-5 space-y-3.5">
+            <article class="card p-4 sm:p-5 space-y-3.5">
               ${headerMeta}
               <h3 class="text-[15px] sm:text-base font-medium text-[#F3F4F6]">${item.q}</h3>
               <div class="divide-y divide-white/[0.06]">
                 ${item.rows.map(r => `
                   <div class="py-3 first:pt-0 last:pb-0 space-y-1.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                      <span class="text-sm font-medium text-[#F3F4F6]"><span class="text-[#A78BFA]">${r.img}:</span> ${r.name}</span>
+                      <span class="text-sm font-medium text-[#F3F4F6]"><span class="text-[#C084FC]">${r.img}:</span> ${r.name}</span>
                       ${statusChipHtml(r.status)}
                     </div>
                     <p class="text-xs text-[#9CA3AF]">${r.note}</p>
@@ -1028,103 +1289,10 @@ for i, link in enumerate(links, 1):
       renderMunicips();
     });
 
-    // ==================== TAB 2: КНИГИ КО ====================
-    const BOOKS_FILTERS = [
-      { id: 'all', label: 'Все 40' },
-      { id: 'red', label: 'Красная книга КО' },
-      { id: 'black', label: 'Чёрная книга КО' },
-      { id: 'common', label: 'Обычные виды' }
-    ];
-
-    function renderBooksFilters() {
-      document.getElementById('booksFilterBar').innerHTML = BOOKS_FILTERS.map(f => `
-        <button onclick="setBooksStatusFilter('${f.id}')" class="filter-pill ${booksStatusFilter === f.id ? 'active' : ''}">
-          ${f.label}
-        </button>
-      `).join('');
-    }
-
-    function setBooksStatusFilter(id) {
-      booksStatusFilter = id;
-      renderBooksFilters();
-      renderBooksList();
-    }
-
-    function renderBooksList() {
-      const q = booksQuery.trim().toLowerCase();
-      const filtered = BOOKS_DATA.filter(sp => {
-        if (booksStatusFilter !== 'all' && sp.status !== booksStatusFilter) return false;
-        if (q && !`${sp.name} ${sp.group} ${sp.cue}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById('booksList').innerHTML = filtered.map(sp => `
-        <article class="surface-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-[15px] font-semibold text-[#F3F4F6]">${sp.name}</h3>
-              <div class="text-xs text-[#6B7280] mt-0.5">${sp.group}</div>
-            </div>
-            ${statusChipHtml(sp.status)}
-          </div>
-          <div class="pt-2.5 card-divider text-sm text-[#9CA3AF]">
-            <span class="text-[#F3F4F6] font-medium">Как узнать за 2 сек:</span> ${sp.cue}
-          </div>
-        </article>
-      `).join('') || `<div class="surface-card p-8 text-center text-sm text-[#6B7280] col-span-full">Ничего не найдено</div>`;
-    }
-
-    function nextBlitzQuestion() {
-      blitzItem = BOOKS_DATA[Math.floor(Math.random() * BOOKS_DATA.length)];
-      renderBlitzBox(null);
-    }
-
-    function answerBlitzQuestion(choice) {
-      if (!blitzItem) return;
-      const isOk = (choice === blitzItem.status);
-      if (isOk) blitzScore++;
-      document.getElementById('blitzScoreText').textContent = blitzScore;
-      renderBlitzBox({ isOk });
-    }
-
-    function renderBlitzBox(result) {
-      const el = document.getElementById('blitzContainer');
-      if (!blitzItem) return;
-
-      el.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-semibold text-[#F3F4F6]">${blitzItem.name}</div>
-            <div class="text-xs text-[#6B7280]">${blitzItem.group}</div>
-          </div>
-          ${result ? `<span class="text-xs font-semibold ${result.isOk ? 'text-[#34D399]' : 'text-[#F87171]'}">${result.isOk ? 'Верно ✓' : 'Ошибка ✕'}</span>` : ''}
-        </div>
-        ${!result ? `
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="answerBlitzQuestion('red')" class="btn-tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#34D399]">Красная КО</button>
-            <button onclick="answerBlitzQuestion('black')" class="btn-tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#F87171]">Чёрная КО</button>
-            <button onclick="answerBlitzQuestion('common')" class="btn-tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#9CA3AF]">Обычный</button>
-          </div>
-        ` : `
-          <div class="space-y-2.5 text-xs text-[#9CA3AF]">
-            <div>${statusChipHtml(blitzItem.status)} <span class="ml-1.5">${blitzItem.cue}</span></div>
-            <button onclick="nextBlitzQuestion()" class="btn-tap w-full py-2 rounded-lg bg-[#A78BFA]/15 text-xs font-semibold text-[#A78BFA]">
-              Следующий вид →
-            </button>
-          </div>
-        `}
-      `;
-    }
-
-    document.getElementById('booksSearchInput').addEventListener('input', e => {
-      booksQuery = e.target.value;
-      renderBooksList();
-    });
-
     // ==================== TAB 3: БАЗА Q&A ====================
     function renderQASections() {
       document.getElementById('qaCategoryBar').innerHTML = QA_SECTIONS.map(sec => `
-        <button onclick="setQACatFilter('${sec.id}')" class="filter-pill shrink-0 ${qaCatFilter === sec.id ? 'active' : ''}">
+        <button onclick="setQACatFilter('${sec.id}')" class="pill shrink-0 ${qaCatFilter === sec.id ? 'active' : ''}">
           ${sec.label}
         </button>
       `).join('');
@@ -1156,11 +1324,11 @@ for i, link in enumerate(links, 1):
       document.getElementById('qaList').innerHTML = filtered.map(item => {
         const done = learnedSet.has(item.id);
         return `
-          <article class="surface-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${done ? 'opacity-75' : ''}">
+          <article class="card p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${done ? 'opacity-70' : ''}">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs text-[#6B7280]">#${item.id}</span>
-                <button onclick="toggleQALearned(${item.id})" class="btn-tap px-2.5 py-1 rounded-full text-xs font-medium ${done ? 'bg-[#34D399]/10 text-[#34D399]' : 'bg-white/[0.04] text-[#9CA3AF] hover:text-[#F3F4F6]'}">
+                <button onclick="toggleQALearned(${item.id})" class="tap px-2.5 py-1 rounded-full text-xs font-medium ${done ? 'bg-[#34D399]/10 text-[#34D399]' : 'bg-white/[0.05] text-[#9CA3AF] hover:text-[#F3F4F6]'}">
                   ${done ? 'Выучил ✓' : 'Выучить'}
                 </button>
               </div>
@@ -1168,18 +1336,111 @@ for i, link in enumerate(links, 1):
               <p class="text-sm text-[#F3F4F6] bg-[#0A0A0D] p-3 rounded-xl border border-white/[0.06]">${item.short}</p>
               <p class="text-sm text-[#9CA3AF]">${item.explain}</p>
             </div>
-            <div class="pt-2.5 card-divider text-xs text-[#6B7280]">
+            <div class="pt-2.5 divider text-xs text-[#6B7280]">
               Ключи: ${item.keywords.join(' · ')}
             </div>
           </article>
         `;
-      }).join('') || `<div class="surface-card p-8 text-center text-sm text-[#6B7280] col-span-full">Ничего не найдено</div>`;
+      }).join('') || `<div class="card p-8 text-center text-sm text-[#6B7280] col-span-full">Ничего не найдено</div>`;
     }
 
     document.getElementById('qaSearchInput').addEventListener('input', e => { qaQuery = e.target.value; renderQAList(); });
     document.getElementById('qaUnlearnedChk').addEventListener('change', e => { qaOnlyUnlearned = e.target.checked; renderQAList(); });
 
-    // ==================== TAB 4: ДА / НЕТ ====================
+    // ==================== TAB 4: КНИГИ КО ====================
+    const BOOKS_FILTERS = [
+      { id: 'all', label: 'Все (38)' },
+      { id: 'red', label: 'Красная книга КО' },
+      { id: 'black', label: 'Чёрная книга КО' },
+      { id: 'common', label: 'Обычные виды' }
+    ];
+
+    function renderBooksFilters() {
+      document.getElementById('booksFilterBar').innerHTML = BOOKS_FILTERS.map(f => `
+        <button onclick="setBooksStatusFilter('${f.id}')" class="pill ${booksStatusFilter === f.id ? 'active' : ''}">
+          ${f.label}
+        </button>
+      `).join('');
+    }
+
+    function setBooksStatusFilter(id) {
+      booksStatusFilter = id;
+      renderBooksFilters();
+      renderBooksList();
+    }
+
+    function renderBooksList() {
+      const q = booksQuery.trim().toLowerCase();
+      const filtered = BOOKS_DATA.filter(sp => {
+        if (booksStatusFilter !== 'all' && sp.status !== booksStatusFilter) return false;
+        if (q && !`${sp.name} ${sp.group} ${sp.cue}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('booksList').innerHTML = filtered.map(sp => `
+        <article class="card p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#F3F4F6]">${sp.name}</h3>
+              <div class="text-xs text-[#6B7280] mt-0.5">${sp.group}</div>
+            </div>
+            ${statusChipHtml(sp.status)}
+          </div>
+          <div class="pt-2.5 divider text-sm text-[#9CA3AF]">
+            <span class="text-[#F3F4F6] font-medium">Как узнать за 2 сек:</span> ${sp.cue}
+          </div>
+        </article>
+      `).join('') || `<div class="card p-8 text-center text-sm text-[#6B7280] col-span-full">Ничего не найдено</div>`;
+    }
+
+    function nextBlitzQuestion() {
+      blitzItem = BOOKS_DATA[Math.floor(Math.random() * BOOKS_DATA.length)];
+      renderBlitzBox(null);
+    }
+
+    function answerBlitzQuestion(choice) {
+      if (!blitzItem) return;
+      const isOk = (choice === blitzItem.status);
+      if (isOk) blitzScore++;
+      document.getElementById('blitzScoreText').textContent = blitzScore;
+      renderBlitzBox({ isOk });
+    }
+
+    function renderBlitzBox(result) {
+      const el = document.getElementById('blitzContainer');
+      if (!blitzItem) return;
+
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-semibold text-[#F3F4F6]">${blitzItem.name}</div>
+            <div class="text-xs text-[#6B7280]">${blitzItem.group}</div>
+          </div>
+          ${result ? `<span class="text-xs font-semibold ${result.isOk ? 'text-[#34D399]' : 'text-[#F87171]'}">${result.isOk ? 'Верно ✓' : 'Ошибка ✕'}</span>` : ''}
+        </div>
+        ${!result ? `
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="answerBlitzQuestion('red')" class="tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#34D399]">Красная КО</button>
+            <button onclick="answerBlitzQuestion('black')" class="tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#F87171]">Чёрная КО</button>
+            <button onclick="answerBlitzQuestion('common')" class="tap py-2 rounded-lg bg-[#131318] border border-white/[0.08] text-xs font-medium text-[#9CA3AF]">Обычный</button>
+          </div>
+        ` : `
+          <div class="space-y-2.5 text-xs text-[#9CA3AF]">
+            <div>${statusChipHtml(blitzItem.status)} <span class="ml-1.5">${blitzItem.cue}</span></div>
+            <button onclick="nextBlitzQuestion()" class="tap w-full py-2 rounded-lg bg-[#A855F7]/20 text-xs font-semibold text-[#C084FC]">
+              Следующий вид →
+            </button>
+          </div>
+        `}
+      `;
+    }
+
+    document.getElementById('booksSearchInput').addEventListener('input', e => {
+      booksQuery = e.target.value;
+      renderBooksList();
+    });
+
+    // ==================== TAB 5: ДА / НЕТ ====================
     const TF_FILTERS = [
       { id: 'all', label: 'Все (33)' },
       { id: 'kaluga', label: 'Только Калуга (18)' },
@@ -1188,7 +1449,7 @@ for i, link in enumerate(links, 1):
 
     function renderTFFilters() {
       document.getElementById('tfFilterBar').innerHTML = TF_FILTERS.map(f => `
-        <button onclick="setTFFilter('${f.id}')" class="filter-pill ${tfFilter === f.id ? 'active' : ''}">
+        <button onclick="setTFFilter('${f.id}')" class="pill ${tfFilter === f.id ? 'active' : ''}">
           ${f.label}
         </button>
       `).join('');
@@ -1241,52 +1502,44 @@ for i, link in enumerate(links, 1):
         const done = Boolean(st);
 
         return `
-          <article class="surface-card p-4 sm:p-5 space-y-3.5">
+          <article class="card p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
               <span>#${idx + 1} · ${item.tag}</span>
               ${done ? `<span class="font-semibold ${st.isOk ? 'text-[#34D399]' : 'text-[#F87171]'}">${st.isOk ? 'Верно ✓' : 'Ошибка ✕'}</span>` : ''}
             </div>
             <p class="text-[15px] font-medium text-[#F3F4F6]">${item.s}</p>
             <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="answerTFItem(${item.id}, true)" class="btn-tap py-2.5 rounded-xl border text-sm font-medium ${done && st.choice === true ? (item.ok ? 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]' : 'bg-[#F87171]/10 border-[#F87171]/35 text-[#F87171]') : 'bg-[#0A0A0D] border-white/[0.08] text-[#F3F4F6]'}">
+              <button onclick="answerTFItem(${item.id}, true)" class="tap py-2.5 rounded-xl border text-sm font-medium ${done && st.choice === true ? (item.ok ? 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]' : 'bg-[#F87171]/10 border-[#F87171]/35 text-[#F87171]') : 'bg-[#0A0A0D] border-white/[0.08] text-[#F3F4F6]'}">
                 Верно
               </button>
-              <button onclick="answerTFItem(${item.id}, false)" class="btn-tap py-2.5 rounded-xl border text-sm font-medium ${done && st.choice === false ? (!item.ok ? 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]' : 'bg-[#F87171]/10 border-[#F87171]/35 text-[#F87171]') : 'bg-[#0A0A0D] border-white/[0.08] text-[#F3F4F6]'}">
+              <button onclick="answerTFItem(${item.id}, false)" class="tap py-2.5 rounded-xl border text-sm font-medium ${done && st.choice === false ? (!item.ok ? 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]' : 'bg-[#F87171]/10 border-[#F87171]/35 text-[#F87171]') : 'bg-[#0A0A0D] border-white/[0.08] text-[#F3F4F6]'}">
                 Неверно
               </button>
             </div>
-            ${done ? `<div class="pt-2.5 card-divider text-sm text-[#9CA3AF]">${item.exp}</div>` : ''}
+            ${done ? `<div class="pt-2.5 divider text-sm text-[#9CA3AF]">${item.exp}</div>` : ''}
           </article>
         `;
-      }).join('') || `<div class="surface-card p-8 text-center text-sm text-[#6B7280]">Нет карточек по выбранному фильтру</div>`;
+      }).join('') || `<div class="card p-8 text-center text-sm text-[#6B7280]">Нет карточек по выбранному фильтру</div>`;
     }
 
-    // ==================== TAB 5: ШПОРА ====================
-    function renderTraps() {
+    // ==================== TAB 6: ШПОРА ====================
+    function renderShpora() {
       document.getElementById('trapsList').innerHTML = TRAPS_DATA.map(t => `
-        <article class="surface-card p-4 sm:p-5 space-y-2">
+        <article class="card p-4 sm:p-5 space-y-2">
           <div class="text-xs text-[#6B7280]">Ловушка #${t.n}</div>
           <div class="text-sm font-medium text-[#F87171]">${t.vs}</div>
-          <div class="pt-2 card-divider text-sm text-[#F3F4F6]">→ ${t.fix}</div>
+          <div class="pt-2 divider text-sm text-[#F3F4F6]">→ ${t.fix}</div>
         </article>
       `).join('');
-    }
 
-    function renderGlossary() {
-      const q = glossaryQuery.trim().toLowerCase();
-      const filtered = GLOSSARY_DATA.filter(g => !q || `${g.term} ${g.def}`.toLowerCase().includes(q));
-      document.getElementById('glossaryList').innerHTML = filtered.map(g => `
-        <div class="py-3 first:pt-1 last:pb-0 space-y-1">
-          <div class="text-sm font-semibold text-[#A78BFA]">${g.term}</div>
-          <div class="text-sm text-[#9CA3AF]">${g.def}</div>
-        </div>
-      `).join('') || `<div class="py-6 text-center text-sm text-[#6B7280]">Термин не найден</div>`;
+      document.getElementById('rootsTableBody').innerHTML = ROOTS_DATA.map(r => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold text-[#C084FC] whitespace-nowrap">${r.root}</td>
+          <td class="py-2.5 pr-3 text-[#F3F4F6]">${r.mean}</td>
+          <td class="py-2.5 text-[#9CA3AF] text-xs sm:text-sm">${r.ex}</td>
+        </tr>
+      `).join('');
     }
-
-    document.getElementById('glossarySearchInput').addEventListener('input', e => {
-      glossaryQuery = e.target.value;
-      renderGlossary();
-    });
 
     function copyPythonCode() {
       const code = document.getElementById('pythonCodeBlock').innerText;
@@ -1298,9 +1551,9 @@ for i, link in enumerate(links, 1):
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Код скопирован');
+        showToast('Python-код скопирован');
       } catch (e) {
-        showToast('Ошибка копирования');
+        showToast('Не удалось скопировать');
       }
       document.body.removeChild(ta);
     }
@@ -1336,16 +1589,17 @@ for i, link in enumerate(links, 1):
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       persistState();
+      renderTermsCats();
+      renderTermsList();
       renderMunicips();
+      renderQASections();
+      renderQAList();
       renderBooksFilters();
       renderBooksList();
       nextBlitzQuestion();
-      renderQASections();
-      renderQAList();
       renderTFFilters();
       renderTFList();
-      renderTraps();
-      renderGlossary();
+      renderShpora();
     });
   </script>
 </body>

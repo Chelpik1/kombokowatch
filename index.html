@@ -601,6 +601,249 @@
     }
     .promo-close-btn:hover { background: var(--color-primary-container); color: var(--color-primary); border-color: var(--glass-border-glow); }
 
+    /* === АНИМИРОВАННОЕ МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ SHIKIMORI === */
+    #shikiAuthModal .shiki-auth-card {
+      max-width: 410px;
+      text-align: center;
+      align-items: center;
+      position: relative;
+      padding: 28px 24px 24px;
+      gap: 14px;
+      overflow: hidden;
+      animation: shikiAuthCardIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #shikiAuthModal .shiki-auth-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 140px;
+      background: radial-gradient(circle, var(--theme-glow) 0%, transparent 72%);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    @keyframes shikiAuthCardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .shiki-auth-visual {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 2px;
+      z-index: 2;
+    }
+    .shiki-auth-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid rgba(208, 188, 255, 0.16);
+      border-top-color: var(--color-primary);
+      border-right-color: var(--color-accent-vivid);
+      animation: shikiSpin 1.05s linear infinite;
+    }
+    .shiki-auth-ring-outer {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(208, 188, 255, 0.25);
+      animation: shikiSpinRev 5s linear infinite;
+    }
+    .shiki-auth-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(208, 188, 255, 0.24) 0%, rgba(154, 117, 240, 0.16) 100%);
+      border: 1.5px solid var(--glass-border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      box-shadow: 0 0 24px var(--theme-glow);
+      animation: shikiPulseOrb 1.8s ease-in-out infinite;
+    }
+    .shiki-auth-orb .material-symbols-rounded { font-size: 30px; }
+    .shiki-auth-visual.is-success .shiki-auth-ring,
+    .shiki-auth-visual.is-success .shiki-auth-ring-outer,
+    .shiki-auth-visual.is-error .shiki-auth-ring,
+    .shiki-auth-visual.is-error .shiki-auth-ring-outer {
+      display: none;
+    }
+    .shiki-auth-visual.is-success .shiki-auth-orb {
+      width: 72px;
+      height: 72px;
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.65);
+      color: #4ade80;
+      box-shadow: 0 0 32px rgba(74, 222, 128, 0.32);
+      animation: shikiPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .shiki-auth-visual.is-error .shiki-auth-orb {
+      width: 72px;
+      height: 72px;
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.65);
+      color: #f87171;
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.28);
+      animation: shikiShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .shiki-auth-svg {
+      width: 38px;
+      height: 38px;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .shiki-auth-svg path, .shiki-auth-svg line {
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: shikiStrokeDraw 0.45s 0.1s ease-out forwards;
+    }
+    @keyframes shikiSpin { to { transform: rotate(360deg); } }
+    @keyframes shikiSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes shikiPulseOrb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes shikiPopIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shikiShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
+    }
+    @keyframes shikiStrokeDraw { to { stroke-dashoffset: 0; } }
+
+    .shiki-auth-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin: 2px 0 4px;
+    }
+    .shiki-auth-step {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-variant);
+      opacity: 0.48;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .shiki-auth-step.active {
+      opacity: 1;
+      color: var(--color-primary);
+      border-color: var(--glass-border-glow);
+      background: rgba(208, 188, 255, 0.14);
+      box-shadow: 0 0 12px var(--theme-glow);
+    }
+    .shiki-auth-step.done {
+      opacity: 0.92;
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.35);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .shiki-auth-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.3;
+      margin: 0;
+      z-index: 2;
+    }
+    .shiki-auth-desc {
+      font-size: 13px;
+      color: var(--color-variant);
+      line-height: 1.5;
+      margin: 0;
+      max-width: 340px;
+      z-index: 2;
+    }
+    .shiki-auth-user-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--glass-border-glow);
+      margin-top: 2px;
+      z-index: 2;
+    }
+    .shiki-auth-user-pill img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--color-primary);
+    }
+    .shiki-auth-user-pill span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .shiki-auth-nick-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--glass-border);
+      text-align: left;
+      z-index: 2;
+    }
+    .shiki-auth-nick-box label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .shiki-auth-nick-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .shiki-auth-nick-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text-strong);
+      padding: 0 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .shiki-auth-nick-input:focus {
+      border-color: var(--color-primary);
+    }
+    .shiki-auth-actions {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+      z-index: 2;
+    }
+
     .social-btn {
       display: flex;
       align-items: center;
@@ -936,9 +1179,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
-      contain: layout style paint;
-      content-visibility: auto;
-      contain-intrinsic-size: 185px 310px;
+      contain: style;
     }
     .anime-card:hover {
       transform: translateY(-6px);
@@ -966,7 +1207,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.35s ease;
+      transition: opacity 0.25s ease, transform 0.3s ease;
     }
     .poster-wrap img.is-loaded {
       opacity: 1;
@@ -976,15 +1217,15 @@
     }
     .smooth-img {
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
     .smooth-img.is-loaded {
       opacity: 1;
     }
     .poster-wrap.nsfw-card img {
-      filter: blur(24px) brightness(0.38) !important;
-      -webkit-filter: blur(24px) brightness(0.38) !important;
-      transform: scale(1.18) !important;
+      filter: blur(14px) brightness(0.4) !important;
+      -webkit-filter: blur(14px) brightness(0.4) !important;
+      transform: scale(1.12) !important;
     }
     .nsfw-overlay {
       position: absolute;
@@ -8610,6 +8851,52 @@
     </div>
   </div>
 
+  <!-- Модальное окно статуса авторизации Shikimori -->
+  <div id="shikiAuthModal" class="modal-overlay" style="display: none;" onclick="if(event.target.id==='shikiAuthModal' && window._shikiAuthCanDismiss) closeShikiAuthModal()">
+    <div class="modal-content shiki-auth-card">
+      <button id="shikiAuthCloseBtn" class="promo-close-btn" onclick="closeShikiAuthModal()" style="display: none;">
+        <span class="material-symbols-rounded" style="font-size: 20px;">close</span>
+      </button>
+
+      <div id="shikiAuthVisual" class="shiki-auth-visual">
+        <div class="shiki-auth-ring-outer"></div>
+        <div class="shiki-auth-ring"></div>
+        <div id="shikiAuthOrb" class="shiki-auth-orb">
+          <span class="material-symbols-rounded">login</span>
+        </div>
+      </div>
+
+      <div id="shikiAuthSteps" class="shiki-auth-steps">
+        <div class="shiki-auth-step" id="shikiStep1">1. Переход</div>
+        <div class="shiki-auth-step" id="shikiStep2">2. Данные</div>
+        <div class="shiki-auth-step" id="shikiStep3">3. Вход</div>
+      </div>
+
+      <h3 id="shikiAuthTitle" class="shiki-auth-title">Перенаправляем на Shikimori...</h3>
+      <p id="shikiAuthDesc" class="shiki-auth-desc">Открываем страницу входа. Пожалуйста, подождите...</p>
+
+      <div id="shikiAuthUserPill" class="shiki-auth-user-pill">
+        <img id="shikiAuthUserAvatar" src="" alt="Avatar" />
+        <span id="shikiAuthUserNick"></span>
+      </div>
+
+      <div id="shikiAuthNickBox" class="shiki-auth-nick-box">
+        <label for="shikiAuthNickInput" id="shikiAuthNickLabel">Быстрый вход без VPN (по никнейму Shikimori)</label>
+        <div class="shiki-auth-nick-row">
+          <input id="shikiAuthNickInput" class="shiki-auth-nick-input" type="text" placeholder="Ваш никнейм или ссылка..." onkeydown="if(event.key==='Enter') loginShikimoriByNickname()" />
+          <button type="button" class="md-btn md-btn-filled" style="height: 40px; padding: 0 16px; font-size: 13px;" onclick="loginShikimoriByNickname()">
+            <span id="shikiAuthNickSubmitText">Войти</span>
+          </button>
+        </div>
+        <span id="shikiAuthNickHint" style="font-size: 11px; color: var(--color-variant); line-height: 1.4;">
+          Загрузит ваш профиль, аватар и все списки аниме без VPN. Для редактирования оценок на Shikimori потребуется OAuth (VPN на 10 сек.).
+        </span>
+      </div>
+
+      <div id="shikiAuthActions" class="shiki-auth-actions"></div>
+    </div>
+  </div>
+
   <!-- Модальное окно профиля и выхода из аккаунта -->
   <div id="logoutModal" class="modal-overlay" style="display: none;" onclick="if(event.target.id==='logoutModal') closeLogoutModal()">
     <div class="modal-content animate-fade" style="max-width: 420px; text-align: center; align-items: center; position: relative;">
@@ -10062,7 +10349,7 @@
       if (!p) return url;
       const base = (_shikiPreferredBase && _shikiPreferredBase !== 'https://shikimori.io')
         ? _shikiPreferredBase
-        : SHIKI_PROXY_BASE;
+        : apiUrl('/api/shiki');
       return `${base}${p}`;
     }
 
@@ -10073,8 +10360,8 @@
       const step = Number(imgEl.getAttribute('data-proxy-step') || '0');
       if (shikiPath) {
         const candidates = [
-          `${SHIKI_PROXY_BASE}${shikiPath}`,
-          `${apiUrl('/api/shiki')}${shikiPath}`
+          `${apiUrl('/api/shiki')}${shikiPath}`,
+          `${SHIKI_PROXY_BASE}${shikiPath}`
         ].filter((u, idx, arr) => u && arr.indexOf(u) === idx && u !== imgEl.src);
         if (step < candidates.length) {
           _shikiImgUseProxy = true;
@@ -10088,48 +10375,124 @@
       }
     }
 
+    function _isValidShikiResponse(res, base, serverBase, cleanPath) {
+      if (!res) return false;
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const isApi = cleanPath.startsWith('/api/');
+      const isHtmlFallback = isApi && ct.includes('text/html');
+      const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
+        || res.status === 403
+        || res.status === 405
+        || res.status === 502
+        || res.status === 503
+        || res.status === 504
+        || (res.status >= 520 && res.status <= 526);
+      return !isHtmlFallback && !isProxyMiss;
+    }
+
+    async function _fetchShikiSingle(base, serverBase, cleanPath, options, timeoutMs) {
+      let ctrl = null;
+      let timer = null;
+      const fetchOpts = { ...options };
+      if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
+        ctrl = new AbortController();
+        timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        fetchOpts.signal = ctrl.signal;
+      }
+      try {
+        const res = await fetch(`${base}${cleanPath}`, fetchOpts);
+        if (timer) clearTimeout(timer);
+        if (_isValidShikiResponse(res, base, serverBase, cleanPath)) {
+          return { res, base };
+        }
+        throw Object.assign(new Error(`Invalid proxy status ${res.status}`), { res });
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      }
+    }
+
     async function shikiApiFetch(path, options = {}) {
       const cleanPath = path.startsWith('/') ? path : '/' + path;
       const serverBase = apiUrl('/api/shiki');
-      const allBases = [serverBase, SHIKI_PROXY_BASE, 'https://shikimori.io'].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
-      const bases = (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase))
-        ? [_shikiPreferredBase, ...allBases.filter(b => b !== _shikiPreferredBase)]
-        : allBases;
+      const allBases = ['https://shikimori.io', serverBase, SHIKI_PROXY_BASE].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
+      const method = String(options.method || 'GET').toUpperCase();
+      const isReadOnly = method === 'GET' || method === 'HEAD' || cleanPath.startsWith('/api/graphql');
 
+      // 1. Быстрый путь через проверенный рабочий маршрут (если он свежий)
+      if (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase)) {
+        try {
+          const hit = await _fetchShikiSingle(_shikiPreferredBase, serverBase, cleanPath, options, 4500);
+          return hit.res;
+        } catch (_) {
+          _shikiPreferredBase = null;
+        }
+      }
+
+      // 2. Для чтения (каталог, GraphQL, профиль, списки) — параллельная гонка всех маршрутов: побеждает самый быстрый (150–400 мс)!
+      if (isReadOnly && allBases.length > 1) {
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          let remaining = allBases.length;
+          let lastRes = null;
+          let lastErr = null;
+          const ctrls = [];
+
+          allBases.forEach(base => {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            if (ctrl) ctrls.push(ctrl);
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
+            const fetchOpts = { ...options };
+            if (!fetchOpts.signal && ctrl) fetchOpts.signal = ctrl.signal;
+
+            fetch(`${base}${cleanPath}`, fetchOpts)
+              .then(res => {
+                if (timer) clearTimeout(timer);
+                if (!settled && _isValidShikiResponse(res, base, serverBase, cleanPath)) {
+                  settled = true;
+                  if (res.ok || res.status === 401 || res.status === 422) {
+                    _shikiPreferredBase = base;
+                    _shikiPreferredTs = Date.now();
+                  }
+                  ctrls.forEach(c => { if (c !== ctrl) { try { c.abort(); } catch (_) {} } });
+                  resolve(res);
+                  return;
+                }
+                lastRes = res;
+                remaining--;
+                if (!settled && remaining <= 0) {
+                  settled = true;
+                  if (lastRes) resolve(lastRes);
+                  else reject(lastErr || new Error('Shikimori API unavailable'));
+                }
+              })
+              .catch(err => {
+                if (timer) clearTimeout(timer);
+                lastErr = err;
+                remaining--;
+                if (!settled && remaining <= 0) {
+                  settled = true;
+                  if (lastRes) resolve(lastRes);
+                  else reject(lastErr || new Error('Shikimori API unavailable'));
+                }
+              });
+          });
+        });
+      }
+
+      // 3. Для изменяющих запросов (POST/PATCH/DELETE оценок) — последовательный fallback без дублирования записей
       let lastRes = null;
       let lastErr = null;
-
-      for (const base of bases) {
-        let timer = null;
-        let fetchOpts = { ...options };
-        if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
-          const ctrl = new AbortController();
-          timer = setTimeout(() => ctrl.abort(), 7000);
-          fetchOpts.signal = ctrl.signal;
-        }
+      for (const base of allBases) {
         try {
-          const res = await fetch(`${base}${cleanPath}`, fetchOpts);
-          if (timer) clearTimeout(timer);
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          const isApi = cleanPath.startsWith('/api/');
-          const isHtmlFallback = isApi && ct.includes('text/html');
-          const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
-            || res.status === 405
-            || res.status === 502
-            || res.status === 503
-            || res.status === 504
-            || (res.status >= 520 && res.status <= 526);
-
-          if (!isHtmlFallback && !isProxyMiss) {
-            if (res.ok || res.status === 401 || res.status === 422) {
-              _shikiPreferredBase = base;
-              _shikiPreferredTs = Date.now();
-            }
-            return res;
+          const hit = await _fetchShikiSingle(base, serverBase, cleanPath, options, 6000);
+          if (hit.res.ok || hit.res.status === 401 || hit.res.status === 422) {
+            _shikiPreferredBase = base;
+            _shikiPreferredTs = Date.now();
           }
-          lastRes = res;
+          return hit.res;
         } catch (err) {
-          if (timer) clearTimeout(timer);
+          if (err && err.res) lastRes = err.res;
           lastErr = err;
         }
       }
@@ -11331,6 +11694,14 @@
     }
 
     const loadedImageCache = new Set();
+    function markImageLoaded(url) {
+      if (!url) return;
+      if (loadedImageCache.size > 250) {
+        const first = loadedImageCache.values().next().value;
+        if (first) loadedImageCache.delete(first);
+      }
+      loadedImageCache.add(url);
+    }
     const isMobileOrTouchDevice = () =>
       (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches);
 
@@ -11342,15 +11713,14 @@
         if (!u || typeof u !== 'string' || loadedImageCache.has(u)) return;
         const img = new Image();
         img.decoding = 'async';
-        img.src = u;
-        img.onload = () => loadedImageCache.add(u);
+        img.src = resolveShikiImageUrl(u);
+        img.onload = () => markImageLoaded(img.src);
       });
     }
 
     function makeSmoothImgTag(src, alt = '', className = '', extraStyle = '', fallbackIcon = 'movie', isNsfw = false) {
       const safeAlt = escapeHtml(alt);
       const icon = fallbackIcon || 'movie';
-      const fallbackHtml = `<div class=\\'poster-fallback\\'><span class=\\'material-symbols-rounded\\'>${icon}</span><p>${safeAlt}</p></div>`;
       if (!src || String(src).includes('missing')) {
         return `<div class="poster-fallback"><span class="material-symbols-rounded">${icon}</span><p>${safeAlt}</p></div>`;
       }
@@ -11360,11 +11730,11 @@
       const jsSafeAlt = safeAlt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
       const isLoaded = loadedImageCache.has(resolvedSrc) || loadedImageCache.has(src);
       const extraClass = isLoaded ? 'is-loaded' : '';
-      const blurStyle = (isNsfw === true) ? 'filter: blur(22px) brightness(0.38); transform: scale(1.15);' : '';
+      const blurStyle = (isNsfw === true) ? 'filter: blur(14px) brightness(0.4); transform: scale(1.12);' : '';
       const styleAttr = [blurStyle, extraStyle].filter(Boolean).join('; ');
       const stylePart = styleAttr ? `style="${styleAttr}"` : '';
 
-      return `<img src="${safeSrc}" data-orig-src="${safeOrig}" alt="${safeAlt}" class="smooth-img ${className} ${extraClass}" ${stylePart} loading="lazy" decoding="async" onload="loadedImageCache.add(this.src); this.classList.add('is-loaded')" onerror="handleSmoothImgError(this, '${icon}', '${jsSafeAlt}')" />`;
+      return `<img src="${safeSrc}" data-orig-src="${safeOrig}" alt="${safeAlt}" class="smooth-img ${className} ${extraClass}" ${stylePart} loading="lazy" decoding="async" onload="markImageLoaded(this.src); this.classList.add('is-loaded')" onerror="handleSmoothImgError(this, '${icon}', '${jsSafeAlt}')" />`;
     }
 
     function updatePlayerSourceBarOrder() {
@@ -11464,10 +11834,19 @@
       if (!user) return;
       const nameEl = document.getElementById('logoutUserName');
       const avatarEl = document.getElementById('logoutUserAvatar');
+      const statusEl = document.getElementById('logoutUserStatus');
       if (nameEl) nameEl.textContent = user.nickname || 'Пользователь';
       if (avatarEl) {
         const av = user.image ? (user.image.x160 || user.image.x48) : 'https://shikimori.io/favicons/apple-touch-icon-180x180.png';
-        avatarEl.src = av;
+        avatarEl.src = resolveShikiImageUrl(av);
+      }
+      if (statusEl) {
+        const isEn = currentLang === 'en';
+        if (safeGet('shiki_token')) {
+          statusEl.textContent = isEn ? 'Authorized via Shikimori OAuth' : 'Авторизован через Shikimori';
+        } else {
+          statusEl.textContent = isEn ? 'Connected by Shikimori nickname (no VPN)' : 'Вход по никнейму Shikimori (без VPN)';
+        }
       }
       const modal = document.getElementById('logoutModal');
       if (modal) modal.style.display = 'flex';
@@ -11480,6 +11859,11 @@
     function performLogout() {
       localStorage.removeItem('shiki_token');
       localStorage.removeItem('shiki_user_id');
+      localStorage.removeItem('shiki_nick_session');
+      localStorage.removeItem('shiki_user_nickname');
+      localStorage.removeItem('shiki_user_avatar');
+      localStorage.removeItem('shiki_user_url');
+      try { sessionStorage.removeItem('shiki_token'); sessionStorage.removeItem('shiki_nick_session'); } catch (_) {}
       state.currentUser = null;
       state.userRates = {};
       ['sidebarAuthLogo', 'headerAuthLogo'].forEach(id => {
@@ -11992,7 +12376,7 @@
     };
 
     function isShikimoriAuthenticated() {
-      return !!(state.currentUser || safeGet('shiki_token'));
+      return !!(state.currentUser || safeGet('shiki_token') || safeGet('shiki_nick_session'));
     }
 
     function closeModalWithAnim(modalElOrId, onClosed) {
@@ -13107,19 +13491,20 @@
 
       if (typeof initYearSlider === 'function') initYearSlider();
 
-      await initGenresMap();
+      // Загружаем жанры в фоне — НЕ блокируем старт каталога!
+      initGenresMap().catch(() => {});
 
-      // Надежный механизм бесконечной ленты (Infinite Scroll) без глитчей и дерганий
+      // Надежный механизм бесконечной ленты (Infinite Scroll) без глитчей и перегрузки памяти
       let isInfiniteScrollCooldown = false;
 
       function triggerCatalogInfiniteScroll() {
         if (isInfiniteScrollCooldown) return;
-        if (state.isLoading || !state.hasMore) return;
+        if (state.isLoading || !state.hasMore || state.page > 40) return;
         const catalogView = document.getElementById('view-catalog');
         if (!catalogView || catalogView.style.display === 'none' || state.currentTab !== 'catalog') return;
 
         isInfiniteScrollCooldown = true;
-        setTimeout(() => { isInfiniteScrollCooldown = false; }, 350);
+        setTimeout(() => { isInfiniteScrollCooldown = false; }, 500);
 
         if (currentCatalogMode === 'manga') {
           fetchMangaCatalog(false);
@@ -13134,7 +13519,7 @@
         if (state.currentTab !== 'news' || !isShikimoriAuthenticated()) return;
 
         isInfiniteScrollCooldown = true;
-        setTimeout(() => { isInfiniteScrollCooldown = false; }, 350);
+        setTimeout(() => { isInfiniteScrollCooldown = false; }, 500);
 
         fetchShikimoriNews(false);
       }
@@ -13146,7 +13531,7 @@
             if (entries[0] && entries[0].isIntersecting) {
               triggerCatalogInfiniteScroll();
             }
-          }, { rootMargin: '500px 0px 500px 0px', threshold: 0 });
+          }, { rootMargin: '420px 0px 420px 0px', threshold: 0 });
           catObs.observe(catSentinel);
         }
 
@@ -13156,7 +13541,7 @@
             if (entries[0] && entries[0].isIntersecting) {
               triggerNewsInfiniteScroll();
             }
-          }, { rootMargin: '500px 0px 500px 0px', threshold: 0 });
+          }, { rootMargin: '420px 0px 420px 0px', threshold: 0 });
           newsObs.observe(newsSentinel);
         }
       }
@@ -13168,11 +13553,11 @@
         scrollThrottleTimer = setTimeout(() => {
           scrollThrottleTimer = null;
           const scrollBottom = document.documentElement.scrollHeight - (window.innerHeight + window.scrollY);
-          if (scrollBottom < 600) {
+          if (scrollBottom < 500) {
             triggerCatalogInfiniteScroll();
             triggerNewsInfiniteScroll();
           }
-        }, 160);
+        }, 200);
       }, { passive: true });
 
       window.addEventListener('resize', closeAllStatusDropdowns);
@@ -13181,67 +13566,102 @@
       const code = urlParams.get('code');
       const authError = urlParams.get('error');
       const roomParam = urlParams.get('room') || (window.location.hash.startsWith('#room=') ? window.location.hash.replace('#room=', '') : null);
-      const notifyAuthVpnHint = () => {
-        const msg = currentLang === 'en'
-          ? 'Could not sign in via Shikimori. Try enabling a VPN and try again.'
-          : 'Не удалось войти через Shikimori. Попробуйте включить VPN и повторить попытку.';
-        if (typeof showToast === 'function') showToast(msg, 6000);
+      const hash = window.location.hash.replace(/^#\/?/, '');
+      const animeIdParam = urlParams.get('animeId') || urlParams.get('anime');
+      const deepLinkId = /^\d+$/.test(hash) ? hash : (/^\d+$/.test(String(animeIdParam || '')) ? String(animeIdParam) : null);
+      const pendingRateAnimeId = sessionStorage.getItem('komboko_pending_rate_anime');
+
+      // МГНОВЕННО запускаем рендер и загрузку каталога на главном экране (не ждём профиль или жанры!)
+      let catalogBooted = false;
+      const bootMainCatalogNow = () => {
+        if (catalogBooted) return;
+        catalogBooted = true;
+        const initialCatalogView = document.getElementById('view-catalog');
+        if (initialCatalogView) {
+          initialCatalogView.classList.remove('catalog-view-enter');
+          void initialCatalogView.offsetWidth;
+          initialCatalogView.classList.add('catalog-view-enter');
+        }
+        renderContinueWatchingBlock();
+        fetchShikimoriCatalog(true);
+        if (typeof syncActivityWithServer === 'function') syncActivityWithServer();
+        setTimeout(() => {
+          if (typeof initBokuGreeting === 'function') initBokuGreeting();
+        }, 900);
       };
 
+      if (!roomParam && !deepLinkId && !pendingRateAnimeId) {
+        bootMainCatalogNow();
+      }
+
+      // Обработка авторизации Shikimori с пошаговыми анимированными модальными окнами
       if (authError) {
         window.history.replaceState({}, document.title, window.location.pathname);
         try { sessionStorage.removeItem('komboko_auth_attempt'); } catch (_) {}
-        setTimeout(notifyAuthVpnHint, 350);
+        setTimeout(() => {
+          showShikiAuthModal('error', {
+            desc: currentLang === 'en'
+              ? 'Authorization on Shikimori was cancelled or rejected. You can try again or sign in by nickname without VPN.'
+              : 'Авторизация на Shikimori была отменена или отклонена. Попробуйте снова или войдите по никнейму без VPN.'
+          });
+        }, 200);
       } else if (code) {
         window.history.replaceState({}, document.title, window.location.pathname);
         try { sessionStorage.removeItem('komboko_auth_attempt'); } catch (_) {}
+        showShikiAuthModal('exchanging');
         try {
           const redirectUri = window.location.origin + window.location.pathname;
-          const authEndpoints = [
-            apiUrl('/api/shikimori_auth'),
-            `${BACKEND_URL}/api/shikimori_auth`
-          ];
-          let tokenData = null;
-          for (const ep of authEndpoints) {
-            try {
-              const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ code, redirect_uri: redirectUri })
-              });
-              if (res.ok) {
-                const parsed = await res.json();
-                if (parsed && parsed.access_token) {
-                  tokenData = parsed;
-                  break;
-                }
-              }
-            } catch (_) {}
-          }
+          const tokenData = await exchangeShikiAuthCode(code, redirectUri);
           if (tokenData && tokenData.access_token) {
             safeSet('shiki_token', tokenData.access_token);
+            localStorage.removeItem('shiki_nick_session');
+            showShikiAuthModal('signing_in');
             const loaded = await fetchUserProfile(tokenData.access_token);
-            if (!loaded) {
-              setTimeout(notifyAuthVpnHint, 300);
+            if (loaded && state.currentUser) {
+              const av = state.currentUser.image ? (state.currentUser.image.x160 || state.currentUser.image.x48) : '';
+              showShikiAuthModal('success', {
+                nickname: state.currentUser.nickname,
+                avatar: av
+              });
+            } else {
+              showShikiAuthModal('error', {
+                desc: currentLang === 'en'
+                  ? 'Access token received, but failed to load your Shikimori profile. Try again or sign in by nickname.'
+                  : 'Токен получен, но не удалось загрузить профиль Shikimori. Попробуйте ещё раз или войдите по никнейму без VPN.'
+              });
             }
           } else {
-            setTimeout(notifyAuthVpnHint, 300);
+            showShikiAuthModal('error', {
+              desc: currentLang === 'en'
+                ? 'Could not obtain login credentials from Shikimori. Try again or sign in by nickname without VPN.'
+                : 'Не удалось получить данные для входа от Shikimori. Попробуйте снова или войдите по никнейму без VPN.'
+            });
           }
         } catch (err) {
           console.error('Auth error:', err);
-          setTimeout(notifyAuthVpnHint, 300);
+          showShikiAuthModal('error', {
+            desc: currentLang === 'en'
+              ? 'Network error during Shikimori sign-in. You can retry or sign in by nickname without VPN.'
+              : 'Ошибка сети при входе через Shikimori. Вы можете повторить попытку или войти по никнейму без VPN.'
+          });
         }
       } else {
         const savedToken = safeGet('shiki_token');
+        const savedNick = safeGet('shiki_nick_session');
         if (savedToken) {
           safeSet('shiki_token', savedToken);
-          await fetchUserProfile(savedToken);
+          // Восстанавливаем сессию в фоне, не задерживая каталог!
+          fetchUserProfile(savedToken).catch(() => {});
+        } else if (savedNick) {
+          fetchUserProfileByNickname(savedNick, true).catch(() => {});
         } else {
           try {
             const attemptTs = Number(sessionStorage.getItem('komboko_auth_attempt') || 0);
             if (attemptTs && Date.now() - attemptTs < 180000) {
               sessionStorage.removeItem('komboko_auth_attempt');
-              setTimeout(notifyAuthVpnHint, 450);
+              setTimeout(() => {
+                showShikiAuthModal('vpn_or_nick');
+              }, 300);
             }
           } catch (_) {}
         }
@@ -13251,17 +13671,13 @@
         if (!isShikimoriAuthenticated()) {
           sessionStorage.setItem('komboko_pending_room', roomParam);
           showAuthRequiredModal('watch_party', 'Вы перешли по приглашению в комнату совместного просмотра. Войдите через Shikimori, чтобы присоединиться к друзьям!');
-          renderContinueWatchingBlock();
-          fetchShikimoriCatalog(true);
+          bootMainCatalogNow();
           return;
         }
         setTimeout(() => joinWatchPartyRoom(roomParam), 350);
         return;
       }
 
-      const hash = window.location.hash.replace(/^#\/?/, '');
-      const animeIdParam = urlParams.get('animeId') || urlParams.get('anime');
-      const deepLinkId = /^\d+$/.test(hash) ? hash : (/^\d+$/.test(String(animeIdParam || '')) ? String(animeIdParam) : null);
       if (deepLinkId) {
         const epParam = Number(urlParams.get('ep') || urlParams.get('episode'));
         const timeParam = Number(urlParams.get('t') || urlParams.get('time'));
@@ -13284,9 +13700,6 @@
         return;
       }
 
-      // При свежем запуске сайта или PWA всегда открываем главный каталог (не восстанавливаем автоматически старый плеер)
-
-      const pendingRateAnimeId = sessionStorage.getItem('komboko_pending_rate_anime');
       if (pendingRateAnimeId) {
         sessionStorage.removeItem('komboko_pending_rate_anime');
         setTimeout(async () => {
@@ -13298,18 +13711,7 @@
         return;
       }
 
-      const initialCatalogView = document.getElementById('view-catalog');
-      if (initialCatalogView) {
-        initialCatalogView.classList.remove('catalog-view-enter');
-        void initialCatalogView.offsetWidth;
-        initialCatalogView.classList.add('catalog-view-enter');
-      }
-      renderContinueWatchingBlock();
-      fetchShikimoriCatalog(true);
-      if (typeof syncActivityWithServer === 'function') syncActivityWithServer();
-      setTimeout(() => {
-        if (typeof initBokuGreeting === 'function') initBokuGreeting();
-      }, 900);
+      bootMainCatalogNow();
     });
 
     // === ВОССТАНОВЛЕНИЕ ДЕКОДЕРА ВИДЕО И СЕССИИ ПРИ СВОРАЧИВАНИИ/РАЗВОРАЧИВАНИИ (iOS / PWA / ANDROID) ===
@@ -13408,9 +13810,14 @@
       const token = safeGet('shiki_token');
       if (!token) {
         state.pendingRateAnimeId = animeId;
-        const msg = currentLang === 'en'
-          ? 'Sign in with Shikimori to add this anime to your list and rate it.'
-          : 'Вы можете добавить это аниме в свой список Shikimori и поставить оценку, если войдете в аккаунт.';
+        const isNickMode = Boolean(state.currentUser);
+        const msg = isNickMode
+          ? (currentLang === 'en'
+            ? 'You are signed in by nickname (no-VPN mode). To edit lists and ratings on Shikimori, please complete full OAuth sign-in.'
+            : 'Вы вошли по никнейму (режим без VPN). Чтобы изменять списки и ставить оценки на Shikimori, нужен полный вход через OAuth.')
+          : (currentLang === 'en'
+            ? 'Sign in with Shikimori to add this anime to your list and rate it.'
+            : 'Вы можете добавить это аниме в свой список Shikimori и поставить оценку, если войдете в аккаунт.');
         showAuthRequiredModal('finish_rate', msg);
         return;
       }
@@ -13665,7 +14072,11 @@
       if (e) e.stopPropagation();
       const token = safeGet('shiki_token');
       if (!token || !state.currentUser) {
-        redirectToShikimoriLogin();
+        if (state.currentUser && !token) {
+          openShikiRateModal(animeId);
+        } else {
+          redirectToShikimoriLogin();
+        }
         return;
       }
 
@@ -14251,7 +14662,7 @@
     }
 
     async function fetchMangaCatalog(reset = true, query = '') {
-      if (state.isLoading || (!reset && !state.hasMore)) return;
+      if (!reset && (state.isLoading || !state.hasMore)) return;
       state.isLoading = true;
       const myFetchId = ++activeFetchId;
 
@@ -14302,7 +14713,15 @@
         renderMangaGrid(parsedManga, !isFirstPage);
       } catch (err) {
         if (myFetchId === activeFetchId && state.page === 1) {
-          grid.innerHTML = `<p style="grid-column:1/-1; color:#F2B8B5; text-align:center;">${currentLang === 'en' ? 'Failed to load manga catalog' : 'Ошибка загрузки каталога манги'}</p>`;
+          grid.innerHTML = `
+            <div style="grid-column:1/-1; display:flex; flex-direction:column; align-items:center; gap:12px; padding:36px 16px; text-align:center;">
+              <p style="color:#F2B8B5; font-size:14px;">${currentLang === 'en' ? 'Failed to load manga catalog' : 'Не удалось загрузить каталог манги'}</p>
+              <button type="button" class="md-btn md-btn-tonal" onclick="fetchMangaCatalog(true)" style="height:38px; padding:0 18px; font-size:13px;">
+                <span class="material-symbols-rounded" style="font-size:18px;">refresh</span>
+                <span>${currentLang === 'en' ? 'Retry' : 'Повторить'}</span>
+              </button>
+            </div>
+          `;
         }
       } finally {
         if (myFetchId === activeFetchId) {
@@ -14327,17 +14746,18 @@
       }
 
       if (Array.isArray(list)) {
-        prefetchImages(list.map(i => i.poster).filter(Boolean));
+        prefetchImages(list.map(i => i.posterThumb || i.poster).filter(Boolean));
       }
 
       const isEn = currentLang === 'en';
+      const cardAnimClass = (append && isMobileOrTouchDevice()) ? '' : 'animate-fade';
       let html = '';
       list.forEach(item => {
         state.itemsRegistry[String(item.id)] = item;
         const displayTitle = isEn ? (item.titleEn || item.titleRu) : item.titleRu;
         const safeTitle = (displayTitle || '').replace(/'/g, '').replace(/"/g, '&quot;');
 
-        const posterInner = makeSmoothImgTag(item.poster, safeTitle, '', '', 'auto_stories');
+        const posterInner = makeSmoothImgTag(item.posterThumb || item.poster, safeTitle, '', '', 'auto_stories');
 
         const kindMap = isEn
           ? { manga: 'Manga', manhwa: 'Manhwa', manhua: 'Manhua', light_novel: 'Light Novel', novel: 'Novel', one_shot: 'One-shot' }
@@ -14347,7 +14767,7 @@
         const statusText = isEn ? (item.statusEn || item.statusRu) : item.statusRu;
 
         html += `
-          <article class="anime-card animate-fade" onclick="openMangaReader('${item.id}')">
+          <article class="anime-card ${cardAnimClass}" onclick="openMangaReader('${item.id}')">
             <div class="poster-wrap">
               ${posterInner}
               <div class="card-badges">
@@ -15030,7 +15450,7 @@
     function closeDesignModal() { closeModalWithAnim('designModal'); }
 
     function isAnyPromoOrSystemModalOpen() {
-      const modalIds = ['promoModal-1', 'promoModal-2', 'promoModal-3', 'ageModal', 'logoutModal', 'welcomeModal', 'infoModal', 'designModal', 'termsModal', 'joinRoomModal', 'chibiGuideModal', 'bokuRouletteModal'];
+      const modalIds = ['promoModal-1', 'promoModal-2', 'promoModal-3', 'ageModal', 'logoutModal', 'shikiAuthModal', 'authRequiredModal', 'welcomeModal', 'infoModal', 'designModal', 'termsModal', 'joinRoomModal', 'chibiGuideModal', 'bokuRouletteModal'];
       return modalIds.some(id => {
         const el = document.getElementById(id);
         return el && el.style.display === 'flex';
@@ -15071,15 +15491,379 @@
       closeModalWithAnim(`promoModal-${id}`);
     }
 
-    function redirectToShikimoriLogin() {
+    let _shikiAuthAutoCloseTimer = null;
+    window._shikiAuthCanDismiss = true;
+
+    function closeShikiAuthModal() {
+      if (_shikiAuthAutoCloseTimer) {
+        clearTimeout(_shikiAuthAutoCloseTimer);
+        _shikiAuthAutoCloseTimer = null;
+      }
+      closeModalWithAnim('shikiAuthModal');
+    }
+
+    function showShikiAuthModal(stage, opts = {}) {
+      const modal = document.getElementById('shikiAuthModal');
+      if (!modal) return;
+      if (_shikiAuthAutoCloseTimer) {
+        clearTimeout(_shikiAuthAutoCloseTimer);
+        _shikiAuthAutoCloseTimer = null;
+      }
+
+      const isEn = currentLang === 'en';
+      const visual = document.getElementById('shikiAuthVisual');
+      const orb = document.getElementById('shikiAuthOrb');
+      const stepsWrap = document.getElementById('shikiAuthSteps');
+      const s1 = document.getElementById('shikiStep1');
+      const s2 = document.getElementById('shikiStep2');
+      const s3 = document.getElementById('shikiStep3');
+      const titleEl = document.getElementById('shikiAuthTitle');
+      const descEl = document.getElementById('shikiAuthDesc');
+      const closeBtn = document.getElementById('shikiAuthCloseBtn');
+      const userPill = document.getElementById('shikiAuthUserPill');
+      const userAvatar = document.getElementById('shikiAuthUserAvatar');
+      const userNick = document.getElementById('shikiAuthUserNick');
+      const nickBox = document.getElementById('shikiAuthNickBox');
+      const actionsEl = document.getElementById('shikiAuthActions');
+
+      if (s1) s1.textContent = isEn ? '1. Redirect' : '1. Переход';
+      if (s2) s2.textContent = isEn ? '2. Data' : '2. Данные';
+      if (s3) s3.textContent = isEn ? '3. Sign in' : '3. Вход';
+
+      const nickLbl = document.getElementById('shikiAuthNickLabel');
+      const nickInp = document.getElementById('shikiAuthNickInput');
+      const nickSub = document.getElementById('shikiAuthNickSubmitText');
+      const nickHint = document.getElementById('shikiAuthNickHint');
+      if (nickLbl) nickLbl.textContent = isEn ? 'Instant sign-in without VPN (Shikimori nickname)' : 'Быстрый вход без VPN (по никнейму Shikimori)';
+      if (nickInp) nickInp.placeholder = isEn ? 'Your nickname or profile URL...' : 'Ваш никнейм или ссылка на профиль...';
+      if (nickSub) nickSub.textContent = isEn ? 'Sign in' : 'Войти';
+      if (nickHint) nickHint.textContent = isEn
+        ? 'Loads your profile, avatar and anime lists without VPN. Editing ratings on Shikimori requires OAuth.'
+        : 'Загрузит ваш профиль, аватар и все списки аниме без VPN. Для изменения оценок на Shikimori потребуется OAuth.';
+
+      visual.classList.remove('is-success', 'is-error');
+      [s1, s2, s3].forEach(el => { if (el) el.classList.remove('active', 'done'); });
+      if (userPill) userPill.style.display = 'none';
+      if (nickBox) nickBox.style.display = 'none';
+      if (actionsEl) { actionsEl.style.display = 'none'; actionsEl.innerHTML = ''; }
+      if (stepsWrap) stepsWrap.style.display = 'flex';
+
+      if (stage === 'redirecting') {
+        window._shikiAuthCanDismiss = false;
+        if (closeBtn) closeBtn.style.display = 'none';
+        orb.innerHTML = '<span class="material-symbols-rounded">open_in_new</span>';
+        if (s1) s1.classList.add('active');
+        titleEl.textContent = opts.title || (isEn ? 'Redirecting to Shikimori...' : 'Перенаправляем на Shikimori...');
+        descEl.textContent = opts.desc || (isEn
+          ? 'Checking connection and opening the Shikimori authorization page...'
+          : 'Проверяем соединение и открываем страницу авторизации Shikimori...');
+      } else if (stage === 'exchanging') {
+        window._shikiAuthCanDismiss = false;
+        if (closeBtn) closeBtn.style.display = 'none';
+        orb.innerHTML = '<span class="material-symbols-rounded">vpn_key</span>';
+        if (s1) s1.classList.add('done');
+        if (s2) s2.classList.add('active');
+        titleEl.textContent = opts.title || (isEn ? 'Fetching login credentials...' : 'Получаем данные для входа...');
+        descEl.textContent = opts.desc || (isEn
+          ? 'Exchanging authorization code and verifying your session...'
+          : 'Обмениваем код авторизации и проверяем данные аккаунта...');
+      } else if (stage === 'signing_in') {
+        window._shikiAuthCanDismiss = false;
+        if (closeBtn) closeBtn.style.display = 'none';
+        orb.innerHTML = '<span class="material-symbols-rounded">person_check</span>';
+        if (s1) s1.classList.add('done');
+        if (s2) s2.classList.add('done');
+        if (s3) s3.classList.add('active');
+        titleEl.textContent = opts.title || (isEn ? 'Signing in, please wait...' : 'Входим в аккаунт, подождите пожалуйста...');
+        descEl.textContent = opts.desc || (isEn
+          ? 'Loading your profile, avatar and syncing anime lists...'
+          : 'Загружаем профиль, аватар и синхронизируем ваши списки аниме...');
+      } else if (stage === 'success') {
+        window._shikiAuthCanDismiss = true;
+        if (closeBtn) closeBtn.style.display = 'flex';
+        visual.classList.add('is-success');
+        orb.innerHTML = '<svg class="shiki-auth-svg" viewBox="0 0 36 36"><path d="M8 18.5 L15 25.5 L28 11.5"/></svg>';
+        [s1, s2, s3].forEach(el => { if (el) el.classList.add('done'); });
+        titleEl.textContent = opts.title || (isEn ? 'Signed in successfully!' : 'Вы успешно вошли!');
+        const nick = opts.nickname || state.currentUser?.nickname || '';
+        descEl.textContent = opts.desc || (isEn
+          ? (nick ? `Welcome, ${nick}! Your profile and lists are ready.` : 'Your Shikimori account is connected.')
+          : (nick ? `Добро пожаловать, ${nick}! Профиль и списки синхронизированы.` : 'Аккаунт Shikimori успешно подключён.'));
+        if (nick && userPill && userAvatar && userNick) {
+          userNick.textContent = nick;
+          userAvatar.src = resolveShikiImageUrl(opts.avatar || 'https://shikimori.io/favicons/apple-touch-icon-180x180.png');
+          userPill.style.display = 'inline-flex';
+        }
+        actionsEl.style.display = 'flex';
+        actionsEl.innerHTML = `
+          <button type="button" class="md-btn md-btn-filled" style="width:100%; height:42px;" onclick="closeShikiAuthModal()">
+            <span>${isEn ? 'Awesome!' : 'Отлично!'}</span>
+          </button>
+        `;
+        _shikiAuthAutoCloseTimer = setTimeout(() => closeShikiAuthModal(), 2400);
+      } else if (stage === 'vpn_or_nick') {
+        window._shikiAuthCanDismiss = true;
+        if (closeBtn) closeBtn.style.display = 'flex';
+        visual.classList.add('is-error');
+        orb.innerHTML = '<span class="material-symbols-rounded" style="font-size:34px;">wifi_off</span>';
+        if (stepsWrap) stepsWrap.style.display = 'none';
+        titleEl.textContent = isEn ? 'Shikimori is unreachable without VPN' : 'Shikimori не отвечает без VPN';
+        descEl.textContent = isEn
+          ? 'Your provider blocks shikimori.io, and its login captcha only works on the official domain. Sign in instantly by nickname below, or enable VPN for 10 seconds for full OAuth.'
+          : 'Провайдер блокирует shikimori.io, а капча на странице входа работает только на родном домене. Войдите по никнейму без VPN ниже или включите VPN на 10 секунд для OAuth.';
+        if (nickBox) nickBox.style.display = 'flex';
+        actionsEl.style.display = 'flex';
+        actionsEl.innerHTML = `
+          <button type="button" class="md-btn md-btn-tonal" style="width:100%; height:42px;" onclick="redirectToShikimoriLogin(true)">
+            <span class="material-symbols-rounded" style="font-size:18px;">open_in_new</span>
+            <span>${isEn ? 'Open Shikimori OAuth anyway (with VPN)' : 'Перейти на Shikimori (если VPN включён)'}</span>
+          </button>
+          <button type="button" class="md-btn md-btn-tonal" style="width:100%; height:38px; opacity:0.85;" onclick="closeShikiAuthModal()">
+            <span>${isEn ? 'Cancel' : 'Закрыть'}</span>
+          </button>
+        `;
+        setTimeout(() => { try { nickInp && nickInp.focus(); } catch (_) {} }, 180);
+      } else {
+        // stage === 'error'
+        window._shikiAuthCanDismiss = true;
+        if (closeBtn) closeBtn.style.display = 'flex';
+        visual.classList.add('is-error');
+        orb.innerHTML = '<svg class="shiki-auth-svg" viewBox="0 0 36 36"><line x1="11" y1="11" x2="25" y2="25"/><line x1="25" y1="11" x2="11" y2="25"/></svg>';
+        if (stepsWrap) stepsWrap.style.display = 'none';
+        titleEl.textContent = opts.title || (isEn ? 'Failed to sign in' : 'Не удалось войти');
+        descEl.textContent = opts.desc || (isEn
+          ? 'Could not complete Shikimori sign-in. Try again or sign in by nickname without VPN.'
+          : 'Не удалось завершить вход через Shikimori. Попробуйте ещё раз или войдите по никнейму без VPN.');
+        if (nickBox) nickBox.style.display = 'flex';
+        actionsEl.style.display = 'flex';
+        actionsEl.innerHTML = `
+          <button type="button" class="md-btn md-btn-filled" style="width:100%; height:42px;" onclick="redirectToShikimoriLogin(false)">
+            <span class="material-symbols-rounded" style="font-size:18px;">refresh</span>
+            <span>${isEn ? 'Try OAuth again' : 'Попробовать вход через Shikimori'}</span>
+          </button>
+          <button type="button" class="md-btn md-btn-tonal" style="width:100%; height:38px;" onclick="closeShikiAuthModal()">
+            <span>${isEn ? 'Close' : 'Закрыть'}</span>
+          </button>
+        `;
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    async function probeDirectShikiReachable(timeoutMs = 2600) {
+      let timer = null;
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        if (ctrl) timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        const res = await fetch(`https://shikimori.io/api/genres?_p=${Date.now()}`, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        return Boolean(res.ok && ct.includes('application/json'));
+      } catch (_) {
+        if (timer) clearTimeout(timer);
+        return false;
+      }
+    }
+
+    async function exchangeShikiAuthCode(code, redirectUri) {
+      const authEndpoints = [
+        apiUrl('/api/shikimori_auth'),
+        `${BACKEND_URL}/api/shikimori_auth`
+      ].filter((ep, idx, arr) => ep && arr.indexOf(ep) === idx);
+
+      // Гонка эндпоинтов обмена токена
+      for (const ep of authEndpoints) {
+        let timer = null;
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          if (ctrl) timer = setTimeout(() => ctrl.abort(), 8000);
+          const res = await fetch(ep, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code, redirect_uri: redirectUri }),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+          if (res.ok) {
+            const parsed = await res.json();
+            if (parsed && parsed.access_token) return parsed;
+          }
+        } catch (_) {
+          if (timer) clearTimeout(timer);
+        }
+      }
+      return null;
+    }
+
+    async function redirectToShikimoriLogin(forceDirect = false) {
       const redirectUri = window.location.origin + window.location.pathname;
+      const oauthUrl = `https://shikimori.io/oauth/authorize?client_id=${SHIKI_CLIENT_ID}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code`;
+
+      showShikiAuthModal('redirecting');
       try { sessionStorage.setItem('komboko_auth_attempt', String(Date.now())); } catch (_) {}
-      window.location.href = `https://shikimori.io/oauth/authorize?client_id=${SHIKI_CLIENT_ID}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code`;
+
+      if (forceDirect) {
+        setTimeout(() => { window.location.href = oauthUrl; }, 450);
+        return;
+      }
+
+      const t0 = Date.now();
+      const reachable = await probeDirectShikiReachable(2600);
+      if (reachable) {
+        const waitMore = Math.max(0, 600 - (Date.now() - t0));
+        setTimeout(() => { window.location.href = oauthUrl; }, waitMore);
+      } else {
+        try { sessionStorage.removeItem('komboko_auth_attempt'); } catch (_) {}
+        showShikiAuthModal('vpn_or_nick');
+      }
+    }
+
+    function applyAuthenticatedShikiUser(user, token = '') {
+      if (!user || !user.id) return false;
+      state.currentUser = user;
+      localStorage.setItem('shiki_user_id', String(user.id));
+      const rawAvatar = user.image ? (user.image.x160 || user.image.x80 || user.image.x48) : (user.avatar || 'https://shikimori.io/favicons/apple-touch-icon-180x180.png');
+      const avatar = resolveShikiImageUrl(rawAvatar);
+      if (user.nickname) localStorage.setItem('shiki_user_nickname', String(user.nickname));
+      if (rawAvatar) localStorage.setItem('shiki_user_avatar', String(rawAvatar));
+      if (user.url) {
+        const fullShikiUrl = String(user.url).startsWith('http') ? String(user.url) : `https://shikimori.one${user.url}`;
+        localStorage.setItem('shiki_user_url', fullShikiUrl);
+      } else if (user.nickname) {
+        localStorage.setItem('shiki_user_url', `https://shikimori.one/${encodeURIComponent(user.nickname)}`);
+      }
+      ['sidebarAuthLogo', 'headerAuthLogo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(user.nickname || '')}" onerror="this.src='${escapeHtml(SHIKI_PROXY_BASE + '/favicons/apple-touch-icon-180x180.png')}'" />`;
+          el.title = user.nickname || 'Shikimori';
+          el.oncontextmenu = (e) => {
+            e.preventDefault();
+            if (confirm(currentLang === 'en' ? 'Log out of your Shikimori account?' : 'Выйти из аккаунта Shikimori?')) {
+              performLogout();
+            }
+          };
+        }
+      });
+      fetchAllUserRates(user.id, token);
+      checkCrossDeviceProgress(user.id);
+      if (state.currentTab === 'news') {
+        renderNewsTab();
+      }
+      if (state.currentTab === 'lists') {
+        fetchUserRatesList(state.currentListFilter || 'watching');
+      }
+      const pendingRoom = sessionStorage.getItem('komboko_pending_room');
+      if (pendingRoom) {
+        sessionStorage.removeItem('komboko_pending_room');
+        setTimeout(() => {
+          switchTab('watch');
+          joinWatchPartyRoom(pendingRoom);
+        }, 400);
+      }
+      return true;
+    }
+
+    async function fetchUserProfileByNickname(rawNick, silent = false) {
+      const cleaned = String(rawNick || '')
+        .trim()
+        .replace(/^https?:\/\/(?:www\.)?(?:shikimori\.(?:io|one|me)|shiki\.one)\//i, '')
+        .replace(/^users\//i, '')
+        .replace(/^@/, '')
+        .split(/[/?#]/)[0]
+        .trim();
+      if (!cleaned) return false;
+      try {
+        const isNumericId = /^\d+$/.test(cleaned);
+        const path = isNumericId
+          ? `/api/users/${encodeURIComponent(cleaned)}`
+          : `/api/users/${encodeURIComponent(cleaned)}?is_nickname=1`;
+        const res = await shikiApiFetch(path, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return false;
+        const user = await res.json();
+        if (user && user.id) {
+          safeSet('shiki_nick_session', String(user.nickname || cleaned));
+          applyAuthenticatedShikiUser(user, '');
+          return true;
+        }
+        return false;
+      } catch (err) {
+        if (!silent) console.warn('fetchUserProfileByNickname error:', err);
+        return false;
+      }
+    }
+
+    async function loginShikimoriByNickname() {
+      const input = document.getElementById('shikiAuthNickInput');
+      const raw = (input ? input.value : '').trim();
+      const isEn = currentLang === 'en';
+      if (!raw) {
+        showToast(isEn ? 'Enter your Shikimori nickname' : 'Введите ваш никнейм на Shikimori');
+        if (input) input.focus();
+        return;
+      }
+
+      showShikiAuthModal('exchanging', {
+        title: isEn ? 'Looking up Shikimori profile...' : 'Получаем данные для входа...',
+        desc: isEn ? `Searching for "${raw}" via proxy...` : `Ищем профиль «${raw}» через прокси...`
+      });
+
+      try {
+        const cleaned = raw
+          .replace(/^https?:\/\/(?:www\.)?(?:shikimori\.(?:io|one|me)|shiki\.one)\//i, '')
+          .replace(/^users\//i, '')
+          .replace(/^@/, '')
+          .split(/[/?#]/)[0]
+          .trim();
+        const isNumericId = /^\d+$/.test(cleaned);
+        const path = isNumericId
+          ? `/api/users/${encodeURIComponent(cleaned)}`
+          : `/api/users/${encodeURIComponent(cleaned)}?is_nickname=1`;
+
+        const res = await shikiApiFetch(path, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) {
+          showShikiAuthModal('error', {
+            desc: res.status === 404
+              ? (isEn ? `User "${cleaned}" was not found on Shikimori. Check the spelling.` : `Пользователь «${cleaned}» не найден на Shikimori. Проверьте правильность никнейма.`)
+              : (isEn ? 'Failed to fetch profile from Shikimori. Please try again.' : 'Не удалось получить профиль с Shikimori. Попробуйте ещё раз.')
+          });
+          return;
+        }
+
+        const user = await res.json();
+        if (!user || !user.id) {
+          showShikiAuthModal('error', {
+            desc: isEn ? 'Invalid profile response from Shikimori.' : 'Не удалось распознать профиль Shikimori.'
+          });
+          return;
+        }
+
+        showShikiAuthModal('signing_in');
+        safeSet('shiki_nick_session', String(user.nickname || cleaned));
+        applyAuthenticatedShikiUser(user, '');
+        setTimeout(() => {
+          const av = user.image ? (user.image.x160 || user.image.x80 || user.image.x48) : '';
+          showShikiAuthModal('success', {
+            nickname: user.nickname || cleaned,
+            avatar: av
+          });
+        }, 420);
+      } catch (_) {
+        showShikiAuthModal('error', {
+          desc: isEn ? 'Network error while connecting to Shikimori proxy.' : 'Ошибка сети при подключении к прокси Shikimori.'
+        });
+      }
     }
 
     function handleAuthLogoClick() {
-      const token = safeGet('shiki_token');
-      if (!token || !state.currentUser) {
+      if (!state.currentUser && !safeGet('shiki_token') && !safeGet('shiki_nick_session')) {
+        redirectToShikimoriLogin();
+      } else if (!state.currentUser) {
         redirectToShikimoriLogin();
       } else {
         openLogoutModal();
@@ -15099,46 +15883,7 @@
         if (!res.ok) return false;
         const user = await res.json();
         if (user && user.id) {
-          state.currentUser = user;
-          localStorage.setItem('shiki_user_id', String(user.id));
-          const avatar = user.image ? (user.image.x160 || user.image.x48) : 'https://shikimori.io/favicons/apple-touch-icon-180x180.png';
-          if (user.nickname) localStorage.setItem('shiki_user_nickname', String(user.nickname));
-          if (avatar) localStorage.setItem('shiki_user_avatar', String(avatar));
-          if (user.url) {
-            const fullShikiUrl = String(user.url).startsWith('http') ? String(user.url) : `https://shikimori.one${user.url}`;
-            localStorage.setItem('shiki_user_url', fullShikiUrl);
-          } else if (user.nickname) {
-            localStorage.setItem('shiki_user_url', `https://shikimori.one/${encodeURIComponent(user.nickname)}`);
-          }
-          ['sidebarAuthLogo', 'headerAuthLogo'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) {
-              el.innerHTML = `<img src="${avatar}" alt="${user.nickname}" />`;
-              el.title = user.nickname;
-              el.oncontextmenu = (e) => {
-                e.preventDefault();
-                if (confirm(currentLang === 'en' ? 'Log out of your Shikimori account?' : 'Выйти из аккаунта Shikimori?')) {
-                  localStorage.removeItem('shiki_token');
-                  localStorage.removeItem('shiki_user_id');
-                  location.reload();
-                }
-              };
-            }
-          });
-          fetchAllUserRates(user.id, token);
-          checkCrossDeviceProgress(user.id);
-          if (state.currentTab === 'news') {
-            renderNewsTab();
-          }
-          const pendingRoom = sessionStorage.getItem('komboko_pending_room');
-          if (pendingRoom) {
-            sessionStorage.removeItem('komboko_pending_room');
-            setTimeout(() => {
-              switchTab('watch');
-              joinWatchPartyRoom(pendingRoom);
-            }, 400);
-          }
-          return true;
+          return applyAuthenticatedShikiUser(user, token);
         }
         return false;
       } catch (err) {
@@ -16570,7 +17315,7 @@
 
     async function fetchAllUserRates(userId, token) {
       try {
-        const headers = { 'Authorization': `Bearer ${token}` };
+        const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
         const rates = [];
 
         // Сначала быстрый v1 запрос (отдаёт весь список с метаданными anime за 1 обращение)
@@ -17681,7 +18426,7 @@
         btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${statusFilter}'`));
       });
 
-      if (!token || !state.currentUser) {
+      if (!state.currentUser) {
         filtersBar.style.display = 'none';
         grid.innerHTML = `
           <div class="loader-box" style="gap: 16px; grid-column: 1/-1; padding: 36px 16px; text-align: center; display: flex; flex-direction: column; align-items: center;">
@@ -17697,8 +18442,10 @@
       grid.innerHTML = `<div class="loader-box"><div class="spinner"></div></div>`;
 
       try {
+        const reqHeaders = { 'User-Agent': 'KombokoWatchApp' };
+        if (token) reqHeaders['Authorization'] = `Bearer ${token}`;
         const res = await shikiApiFetch(`/api/v2/user_rates?user_id=${state.currentUser.id}&status=${statusFilter}&target_type=Anime`, {
-          headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
+          headers: reqHeaders
         });
         const rates = await res.json();
 
@@ -17744,11 +18491,15 @@
 
     function parseAnimeItem(item) {
       let poster = null;
+      let posterThumb = null;
       if (item.poster && (item.poster.originalUrl || item.poster.mainUrl)) {
         poster = item.poster.originalUrl || item.poster.mainUrl;
+        posterThumb = item.poster.mainUrl || item.poster.originalUrl;
       } else if (item.image) {
         const rawImg = item.image.original || item.image.preview || item.image.x96;
+        const rawThumb = item.image.preview || item.image.x96 || item.image.original;
         if (rawImg && !rawImg.includes('missing')) poster = rawImg.startsWith('http') ? rawImg : `https://shikimori.io${rawImg}`;
+        if (rawThumb && !rawThumb.includes('missing')) posterThumb = rawThumb.startsWith('http') ? rawThumb : `https://shikimori.io${rawThumb}`;
       }
 
       let year = '2024';
@@ -17782,6 +18533,7 @@
         rating: item.score && Number(item.score) > 0 ? item.score : null,
         ageRating: item.rating || '',
         poster,
+        posterThumb: posterThumb || poster,
         description: cleanShikiText(item.description) || 'Описание отсутствует.',
         genres: rawGenres,
         genresRu,
@@ -17873,7 +18625,12 @@
 
     async function setAnimeStatusDirect(animeId, status) {
       const token = safeGet('shiki_token');
-      if (!token || !state.currentUser) return;
+      if (!token || !state.currentUser) {
+        if (state.currentUser && !token) {
+          openShikiRateModal(animeId, status || null);
+        }
+        return;
+      }
 
       const existingRate = state.userRates[animeId];
       try {
@@ -18657,7 +19414,7 @@
     }
 
     async function fetchShikimoriCatalog(reset = true, query = '') {
-      if (state.isLoading || (!reset && !state.hasMore)) return;
+      if (!reset && (state.isLoading || !state.hasMore)) return;
       state.isLoading = true;
       const myFetchId = ++activeFetchId;
 
@@ -18708,7 +19465,7 @@
         if (myFetchId !== activeFetchId || currentCatalogMode !== 'anime') return;
 
         const newItems = rawItems.filter(Boolean).map(item => parseAnimeItem(item));
-        if (newItems.length < state.limit || isSingleIdSearch) state.hasMore = false;
+        if (newItems.length < state.limit || isSingleIdSearch || state.page >= 40) state.hasMore = false;
 
         const isFirstPage = (state.page === 1);
         if (state.page === 1) state.animes = newItems;
@@ -18718,7 +19475,15 @@
         renderGrid(newItems, 'animeGrid', !isFirstPage);
       } catch (err) {
         if (myFetchId === activeFetchId && state.page === 1) {
-          grid.innerHTML = `<p style="grid-column:1/-1; color:#F2B8B5; text-align:center;">${t.emptyText}</p>`;
+          grid.innerHTML = `
+            <div style="grid-column:1/-1; display:flex; flex-direction:column; align-items:center; gap:12px; padding:36px 16px; text-align:center;">
+              <p style="color:#F2B8B5; font-size:14px;">${currentLang === 'en' ? 'Failed to load catalog. Check connection and retry.' : 'Не удалось загрузить каталог. Попробуйте обновить.'}</p>
+              <button type="button" class="md-btn md-btn-tonal" onclick="fetchShikimoriCatalog(true)" style="height:38px; padding:0 18px; font-size:13px;">
+                <span class="material-symbols-rounded" style="font-size:18px;">refresh</span>
+                <span>${currentLang === 'en' ? 'Retry' : 'Повторить'}</span>
+              </button>
+            </div>
+          `;
         }
       } finally {
         if (myFetchId === activeFetchId) {
@@ -18794,7 +19559,7 @@
       }
 
       if (Array.isArray(list)) {
-        prefetchImages(list.map(i => i.poster).filter(Boolean));
+        prefetchImages(list.map(i => i.posterThumb || i.poster).filter(Boolean));
       }
 
       const statusMap = {
@@ -18805,6 +19570,7 @@
         dropped: currentLang === 'en' ? 'Dropped' : 'Брошено'
       };
 
+      const cardAnimClass = (append && isMobileOrTouchDevice()) ? '' : 'animate-fade';
       let html = '';
       list.forEach((item, idx) => {
         item.isNsfw = checkIsAdultItem(item);
@@ -18822,7 +19588,7 @@
         const displayTitle = currentLang === 'en' ? (item.titleEn || item.titleRu) : item.titleRu;
         const safeTitle = (displayTitle || '').replace(/'/g, '').replace(/"/g, '&quot;');
         const posterTag = makeSmoothImgTag(
-          item.poster,
+          item.posterThumb || item.poster,
           safeTitle,
           '',
           '',
@@ -18868,7 +19634,7 @@
         const chUnit = isEnCard ? ' ch.' : ' гл.';
 
         html += `
-          <article class="anime-card animate-fade" style="--card-i: ${Math.min(idx, 16)};" data-anime-id="${idStr}" onclick="${clickHandler}">
+          <article class="anime-card ${cardAnimClass}" style="--card-i: ${Math.min(idx, 16)};" data-anime-id="${idStr}" onclick="${clickHandler}">
             <div class="poster-wrap ${item.isNsfw ? 'nsfw-card' : ''}">
               ${posterInner}
               <div class="card-badges">

@@ -3675,48 +3675,121 @@
     let _shikiPreferredBase = null;
     let _shikiPreferredTs = 0;
 
+    function _isValidShikiResponse(res, base, serverBase, cleanPath) {
+      if (!res) return false;
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const isApi = cleanPath.startsWith('/api/');
+      const isHtmlFallback = isApi && ct.includes('text/html');
+      const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
+        || res.status === 403
+        || res.status === 405
+        || res.status === 502
+        || res.status === 503
+        || res.status === 504
+        || (res.status >= 520 && res.status <= 526);
+      return !isHtmlFallback && !isProxyMiss;
+    }
+
+    async function _fetchShikiSingle(base, serverBase, cleanPath, options, timeoutMs) {
+      let ctrl = null;
+      let timer = null;
+      const fetchOpts = { ...options };
+      if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
+        ctrl = new AbortController();
+        timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        fetchOpts.signal = ctrl.signal;
+      }
+      try {
+        const res = await fetch(`${base}${cleanPath}`, fetchOpts);
+        if (timer) clearTimeout(timer);
+        if (_isValidShikiResponse(res, base, serverBase, cleanPath)) {
+          return { res, base };
+        }
+        throw Object.assign(new Error(`Invalid proxy status ${res.status}`), { res });
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      }
+    }
+
     async function shikiApiFetch(path, options = {}) {
       const cleanPath = path.startsWith('/') ? path : '/' + path;
       const serverBase = apiUrl('/api/shiki');
-      const allBases = [serverBase, SHIKI_PROXY_BASE, 'https://shikimori.io'].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
-      const bases = (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase))
-        ? [_shikiPreferredBase, ...allBases.filter(b => b !== _shikiPreferredBase)]
-        : allBases;
+      const allBases = ['https://shikimori.io', serverBase, SHIKI_PROXY_BASE].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
+      const method = String(options.method || 'GET').toUpperCase();
+      const isReadOnly = method === 'GET' || method === 'HEAD' || cleanPath.startsWith('/api/graphql');
+
+      if (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase)) {
+        try {
+          const hit = await _fetchShikiSingle(_shikiPreferredBase, serverBase, cleanPath, options, 4500);
+          return hit.res;
+        } catch (_) {
+          _shikiPreferredBase = null;
+        }
+      }
+
+      if (isReadOnly && allBases.length > 1) {
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          let remaining = allBases.length;
+          let lastRes = null;
+          let lastErr = null;
+          const ctrls = [];
+
+          allBases.forEach(base => {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            if (ctrl) ctrls.push(ctrl);
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
+            const fetchOpts = { ...options };
+            if (!fetchOpts.signal && ctrl) fetchOpts.signal = ctrl.signal;
+
+            fetch(`${base}${cleanPath}`, fetchOpts)
+              .then(res => {
+                if (timer) clearTimeout(timer);
+                if (!settled && _isValidShikiResponse(res, base, serverBase, cleanPath)) {
+                  settled = true;
+                  if (res.ok || res.status === 401 || res.status === 422) {
+                    _shikiPreferredBase = base;
+                    _shikiPreferredTs = Date.now();
+                  }
+                  ctrls.forEach(c => { if (c !== ctrl) { try { c.abort(); } catch (_) {} } });
+                  resolve(res);
+                  return;
+                }
+                lastRes = res;
+                remaining--;
+                if (!settled && remaining <= 0) {
+                  settled = true;
+                  if (lastRes) resolve(lastRes);
+                  else reject(lastErr || new Error('Shikimori API unavailable'));
+                }
+              })
+              .catch(err => {
+                if (timer) clearTimeout(timer);
+                lastErr = err;
+                remaining--;
+                if (!settled && remaining <= 0) {
+                  settled = true;
+                  if (lastRes) resolve(lastRes);
+                  else reject(lastErr || new Error('Shikimori API unavailable'));
+                }
+              });
+          });
+        });
+      }
 
       let lastRes = null;
       let lastErr = null;
-
-      for (const base of bases) {
-        let timer = null;
-        let fetchOpts = { ...options };
-        if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
-          const ctrl = new AbortController();
-          timer = setTimeout(() => ctrl.abort(), 7000);
-          fetchOpts.signal = ctrl.signal;
-        }
+      for (const base of allBases) {
         try {
-          const res = await fetch(`${base}${cleanPath}`, fetchOpts);
-          if (timer) clearTimeout(timer);
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          const isApi = cleanPath.startsWith('/api/');
-          const isHtmlFallback = isApi && ct.includes('text/html');
-          const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
-            || res.status === 405
-            || res.status === 502
-            || res.status === 503
-            || res.status === 504
-            || (res.status >= 520 && res.status <= 526);
-
-          if (!isHtmlFallback && !isProxyMiss) {
-            if (res.ok || res.status === 401 || res.status === 422) {
-              _shikiPreferredBase = base;
-              _shikiPreferredTs = Date.now();
-            }
-            return res;
+          const hit = await _fetchShikiSingle(base, serverBase, cleanPath, options, 6000);
+          if (hit.res.ok || hit.res.status === 401 || hit.res.status === 422) {
+            _shikiPreferredBase = base;
+            _shikiPreferredTs = Date.now();
           }
-          lastRes = res;
+          return hit.res;
         } catch (err) {
-          if (timer) clearTimeout(timer);
+          if (err && err.res) lastRes = err.res;
           lastErr = err;
         }
       }

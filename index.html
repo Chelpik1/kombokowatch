@@ -252,21 +252,22 @@
     body::before, body::after {
       content: '';
       position: fixed;
-      width: 600px;
-      height: 600px;
+      width: 720px;
+      height: 720px;
       border-radius: 50%;
-      filter: blur(140px);
       z-index: -1;
       pointer-events: none;
-      opacity: 0.35;
-      animation: floatOrbs 12s ease-in-out infinite alternate;
+      opacity: 0.26;
     }
-    body::before { top: -150px; left: -150px; background: var(--orb-1); }
-    body::after { bottom: -150px; right: -150px; background: var(--orb-2); animation-delay: -6s; }
-
-    @keyframes floatOrbs {
-      0% { transform: translateY(0px) scale(1); }
-      100% { transform: translateY(40px) scale(1.1); }
+    body::before {
+      top: -220px;
+      left: -220px;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 68%);
+    }
+    body::after {
+      bottom: -220px;
+      right: -220px;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 68%);
     }
 
     @keyframes fadeIn {
@@ -927,23 +928,22 @@
     }
     .anime-card {
       background: var(--glass-surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-radius: var(--radius-lg);
       overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s ease, border-color 0.26s ease;
-      contain: paint;
-      will-change: transform;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 185px 310px;
     }
     .anime-card:hover {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(-6px);
       border-color: var(--glass-border-glow);
-      box-shadow: 0 16px 50px rgba(208, 188, 255, 0.2);
+      box-shadow: 0 14px 36px rgba(208, 188, 255, 0.16);
     }
     .anime-card:active {
       transform: scale(0.97) !important;
@@ -954,9 +954,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 2 / 2.85;
-      background: linear-gradient(115deg, rgba(22, 17, 34, 0.95) 0%, rgba(45, 34, 70, 0.55) 50%, rgba(22, 17, 34, 0.95) 100%);
-      background-size: 200% 100%;
-      animation: shimmerBg 2.2s infinite linear;
+      background: linear-gradient(135deg, rgba(22, 17, 34, 0.96) 0%, rgba(38, 29, 60, 0.72) 100%);
       overflow: hidden;
     }
     @keyframes shimmerBg {
@@ -968,26 +966,20 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1.05);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
     .poster-wrap img.is-loaded {
       opacity: 1;
-      transform: scale(1);
     }
     .anime-card:hover .poster-wrap img.is-loaded {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
     .smooth-img {
       opacity: 0;
-      transform: scale(1.05);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.3s ease;
     }
     .smooth-img.is-loaded {
       opacity: 1;
-      transform: scale(1);
     }
     .poster-wrap.nsfw-card img {
       filter: blur(24px) brightness(0.38) !important;
@@ -1047,10 +1039,8 @@
       border-radius: var(--radius-sm);
       font-size: 11px;
       font-weight: 700;
-      background: rgba(12, 9, 20, 0.8);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 9, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--color-surface);
     }
     .badge-pill.rating { color: #FFD54F; }
@@ -4495,16 +4485,17 @@
     }
     .news-card {
       background: var(--glass-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s, border-color 0.28s;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s;
       position: relative;
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: 280px 320px;
     }
     .news-card:hover {
       transform: translateY(-5px);
@@ -4534,9 +4525,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(18, 15, 28, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(18, 15, 28, 0.9);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-full);
       padding: 3px 10px;
@@ -4578,11 +4567,10 @@
     }
     .news-placeholder-glow {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(208, 188, 255, 0.35) 0%, rgba(154, 117, 240, 0) 70%);
-      filter: blur(20px);
+      background: radial-gradient(circle, rgba(208, 188, 255, 0.28) 0%, rgba(154, 117, 240, 0) 70%);
       pointer-events: none;
     }
     .news-placeholder-content {
@@ -5535,20 +5523,16 @@
 
     /* Анимация перехода на страницу плеера тайтла в стиле iOS */
     #view-watch.ios-tab-enter {
-      animation: iosViewEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: iosViewEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-watch.ios-tab-enter .player-card {
-      animation: iosPlayerCardSpring 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: iosPlayerCardSpring 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-watch.ios-tab-enter .sidebar-panel {
-      animation: iosSidebarSlide 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: iosSidebarSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-watch.ios-tab-enter .anime-details-box {
-      animation: iosDetailsFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: iosDetailsFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes iosViewEnter {
@@ -5594,42 +5578,39 @@
 
     /* Плавная кинематографичная анимация Каталога */
     #view-catalog.catalog-view-enter {
-      animation: catalogViewSpring 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: catalogViewSpring 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-catalog.catalog-view-enter .continue-watching-section {
-      animation: catalogSubFloat 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: catalogSubFloat 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-catalog.catalog-view-enter .anime-card {
-      animation: catalogCardPop 0.52s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      animation-delay: calc(var(--card-i, 0) * 0.032s);
+      animation: catalogCardPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--card-i, 0) * 0.02s);
     }
 
     /* Плавная анимация перехода на вкладку Списки */
     #view-lists.lists-view-enter {
-      animation: listsViewEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: listsViewEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-lists.lists-view-enter .list-subtabs-wrap {
-      animation: listsPillDrop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: listsPillDrop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-lists.lists-view-enter #listFilters {
-      animation: listsFiltersSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: listsFiltersSlide 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-lists.lists-view-enter .anime-card,
     #view-lists.lists-view-enter .history-item {
-      animation: listCardCascade 0.48s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      animation-delay: calc(var(--card-i, 0) * 0.035s);
+      animation: listCardCascade 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--card-i, 0) * 0.02s);
     }
 
     /* Плавная анимация перехода на вкладку Новости */
     #view-news.news-view-enter {
-      animation: newsViewEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
+      animation: newsViewEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #view-news.news-view-enter .news-card {
-      animation: newsCardCascade 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      animation-delay: calc(var(--news-i, 0) * 0.038s);
+      animation: newsCardCascade 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--news-i, 0) * 0.02s);
     }
 
     @keyframes catalogViewSpring {
@@ -6194,16 +6175,13 @@
       width: 60px;
       height: 60px;
       object-fit: contain;
-      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(208, 188, 255, 0.5));
-      animation: chibiBounce 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
       transition: transform 0.2s ease;
     }
     .chibi-floating-bubble {
-      background: rgba(28, 22, 42, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(24, 19, 38, 0.96);
       border: 1px solid var(--glass-border-glow);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(208, 188, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       border-radius: 16px;
       padding: 6px 12px;
       font-size: 11.5px;
@@ -7933,6 +7911,144 @@
     html[data-lang="en"] #bokuAiQuotaBadge,
     html[data-lang="en"] #bokuTabChat {
       display: none !important;
+    }
+
+    /* =========================================================================
+       ОПТИМИЗАЦИЯ GPU / БАТАРЕИ ДЛЯ iOS SAFARI И МОБИЛЬНЫХ УСТРОЙСТВ
+       Убирает тяжелый real-time backdrop-filter blur, постоянные перерисовки и
+       бесконечные декоративные анимации, вызывавшие нагрев iPhone.
+       ========================================================================= */
+    @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+      body::before, body::after {
+        width: 420px;
+        height: 420px;
+        opacity: 0.22;
+      }
+
+      /* Заменяем дорогой real-time backdrop-filter на плотное стекло без GPU-пересчета на каждом кадре скролла */
+      .nav-rail,
+      .catalog-switch-container,
+      .search-container,
+      .search-autocomplete-dropdown,
+      .catalog-filters-pill-btn,
+      .filters-modal-content,
+      .filter-select,
+      .genre-chip,
+      .anime-card,
+      .badge-pill,
+      .relation-badge,
+      .status-dropdown,
+      .sidebar-panel,
+      .anime-details-box,
+      .player-card,
+      .anons-card,
+      .manga-reader-card,
+      .modal-overlay,
+      .modal-content,
+      .boku-roulette-modal,
+      .news-card,
+      .news-card-linked-badge,
+      .news-search-input-wrap,
+      .news-reader-card,
+      .news-auth-card,
+      .news-article-card,
+      .char-modal-card,
+      .rate-modal-card,
+      .social-modal-card,
+      .boku-modal-card,
+      .chibi-floating-bubble,
+      .voice-dropdown-menu,
+      .exo-fs-back-btn,
+      .exo-ep-badge,
+      .exo-ctrl-btn,
+      .exo-party-chat-panel,
+      .exo-compact-chat-bar,
+      .exo-danmaku-bubble,
+      .exo-voice-dropdown,
+      .exo-skip-btn,
+      .exo-speed-badge,
+      .exo-auto-next-overlay,
+      .continue-watching-card,
+      .list-subtabs-wrap {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .search-container,
+      .catalog-switch-container,
+      .catalog-filters-pill-btn,
+      .news-search-input-wrap,
+      .sidebar-panel,
+      .anime-details-box,
+      .player-card {
+        background: rgba(20, 16, 32, 0.92) !important;
+      }
+      html[data-theme-mode="light"] .search-container,
+      html[data-theme-mode="light"] .catalog-switch-container,
+      html[data-theme-mode="light"] .catalog-filters-pill-btn,
+      html[data-theme-mode="light"] .news-search-input-wrap,
+      html[data-theme-mode="light"] .sidebar-panel,
+      html[data-theme-mode="light"] .anime-details-box,
+      html[data-theme-mode="light"] .player-card {
+        background: rgba(255, 255, 255, 0.94) !important;
+      }
+
+      .nav-rail {
+        background: rgba(12, 10, 20, 0.96) !important;
+        box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45) !important;
+      }
+      html[data-theme-mode="light"] .nav-rail {
+        background: rgba(247, 246, 242, 0.96) !important;
+      }
+
+      .modal-overlay {
+        background: rgba(6, 5, 12, 0.86) !important;
+      }
+      .modal-content,
+      .boku-modal-card,
+      .rate-modal-card,
+      .char-modal-card,
+      .social-modal-card,
+      .news-article-card {
+        background: var(--bg-modal) !important;
+      }
+
+      .anime-card,
+      .news-card,
+      .sidebar-panel,
+      .anime-details-box,
+      .player-card,
+      .catalog-switch-container,
+      .search-box {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26) !important;
+      }
+
+      /* Убираем бесконечные декоративные анимации и фильтры на мобилках (GPU в покое = 0%) */
+      .chibi-welcome-hero,
+      .chibi-shocked,
+      .chibi-error-avatar,
+      .chibi-empty-mascot,
+      .chibi-promo-lying,
+      .chibi-sitting-corner,
+      .chibi-rate-avatar,
+      .chibi-floating-img {
+        animation: none !important;
+      }
+
+      /* На сенсорных экранах не запускаем тяжелый каскад карточек при каждом переключении вкладок */
+      #view-catalog.catalog-view-enter .anime-card,
+      #view-lists.lists-view-enter .anime-card,
+      #view-lists.lists-view-enter .history-item,
+      #view-news.news-view-enter .news-card {
+        animation: none !important;
+      }
+
+      .anime-card:hover,
+      .news-card:hover,
+      .anime-card:hover .poster-wrap img.is-loaded,
+      .news-card:hover .news-card-thumb {
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -9922,10 +10038,103 @@
       ? ''
       : ((window.location.hostname === 'komboko.fun' || window.location.hostname.endsWith('komboko.fun')) ? 'https://api.komboko.fun' : '');
 
+    const SHIKI_PROXY_BASE = `${BACKEND_URL}/shiki`;
     function apiUrl(path) {
       if (!path) return '';
       const clean = path.startsWith('/') ? path : '/' + path;
       return `${API_BASE}${clean}`;
+    }
+
+    let _shikiPreferredBase = null;
+    let _shikiPreferredTs = 0;
+    let _shikiImgUseProxy = false;
+
+    function _extractShikiPath(url) {
+      if (!url || typeof url !== 'string') return null;
+      const m = url.match(/^https?:\/\/(?:www\.|desu\.)?shikimori\.(?:io|one|me)(\/(?:uploads|system|favicons)\/[^"'<> ]*)/i);
+      return m ? m[1] : null;
+    }
+
+    function resolveShikiImageUrl(url) {
+      if (!url || typeof url !== 'string') return url;
+      if (!_shikiImgUseProxy) return url;
+      const p = _extractShikiPath(url);
+      if (!p) return url;
+      const base = (_shikiPreferredBase && _shikiPreferredBase !== 'https://shikimori.io')
+        ? _shikiPreferredBase
+        : SHIKI_PROXY_BASE;
+      return `${base}${p}`;
+    }
+
+    function handleSmoothImgError(imgEl, icon, fallbackTitle) {
+      if (!imgEl) return;
+      const origUrl = imgEl.getAttribute('data-orig-src') || imgEl.getAttribute('src') || '';
+      const shikiPath = _extractShikiPath(origUrl);
+      const step = Number(imgEl.getAttribute('data-proxy-step') || '0');
+      if (shikiPath) {
+        const candidates = [
+          `${SHIKI_PROXY_BASE}${shikiPath}`,
+          `${apiUrl('/api/shiki')}${shikiPath}`
+        ].filter((u, idx, arr) => u && arr.indexOf(u) === idx && u !== imgEl.src);
+        if (step < candidates.length) {
+          _shikiImgUseProxy = true;
+          imgEl.setAttribute('data-proxy-step', String(step + 1));
+          imgEl.src = candidates[step];
+          return;
+        }
+      }
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = `<div class="poster-fallback"><span class="material-symbols-rounded">${icon || 'movie'}</span><p>${fallbackTitle || ''}</p></div>`;
+      }
+    }
+
+    async function shikiApiFetch(path, options = {}) {
+      const cleanPath = path.startsWith('/') ? path : '/' + path;
+      const serverBase = apiUrl('/api/shiki');
+      const allBases = [serverBase, SHIKI_PROXY_BASE, 'https://shikimori.io'].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
+      const bases = (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase))
+        ? [_shikiPreferredBase, ...allBases.filter(b => b !== _shikiPreferredBase)]
+        : allBases;
+
+      let lastRes = null;
+      let lastErr = null;
+
+      for (const base of bases) {
+        let timer = null;
+        let fetchOpts = { ...options };
+        if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
+          const ctrl = new AbortController();
+          timer = setTimeout(() => ctrl.abort(), 7000);
+          fetchOpts.signal = ctrl.signal;
+        }
+        try {
+          const res = await fetch(`${base}${cleanPath}`, fetchOpts);
+          if (timer) clearTimeout(timer);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const isApi = cleanPath.startsWith('/api/');
+          const isHtmlFallback = isApi && ct.includes('text/html');
+          const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
+            || res.status === 405
+            || res.status === 502
+            || res.status === 503
+            || res.status === 504
+            || (res.status >= 520 && res.status <= 526);
+
+          if (!isHtmlFallback && !isProxyMiss) {
+            if (res.ok || res.status === 401 || res.status === 422) {
+              _shikiPreferredBase = base;
+              _shikiPreferredTs = Date.now();
+            }
+            return res;
+          }
+          lastRes = res;
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          lastErr = err;
+        }
+      }
+      if (lastRes) return lastRes;
+      throw lastErr || new Error('Shikimori API unavailable');
     }
 
     // =========================================================================
@@ -11122,18 +11331,19 @@
     }
 
     const loadedImageCache = new Set();
+    const isMobileOrTouchDevice = () =>
+      (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches);
 
     function prefetchImages(urls) {
       if (!Array.isArray(urls)) return;
-      urls.slice(0, 20).forEach(u => {
+      // На iPhone/мобильных не декодируем 20 постеров одновременно — native loading="lazy" экономит CPU/RAM и не греет телефон
+      if (isMobileOrTouchDevice()) return;
+      urls.slice(0, 6).forEach(u => {
         if (!u || typeof u !== 'string' || loadedImageCache.has(u)) return;
         const img = new Image();
+        img.decoding = 'async';
         img.src = u;
-        if (img.decode) {
-          img.decode().then(() => loadedImageCache.add(u)).catch(() => {});
-        } else {
-          img.onload = () => loadedImageCache.add(u);
-        }
+        img.onload = () => loadedImageCache.add(u);
       });
     }
 
@@ -11144,14 +11354,17 @@
       if (!src || String(src).includes('missing')) {
         return `<div class="poster-fallback"><span class="material-symbols-rounded">${icon}</span><p>${safeAlt}</p></div>`;
       }
-      const safeSrc = escapeHtml(src);
-      const isLoaded = loadedImageCache.has(src);
+      const resolvedSrc = resolveShikiImageUrl(src);
+      const safeSrc = escapeHtml(resolvedSrc);
+      const safeOrig = escapeHtml(src);
+      const jsSafeAlt = safeAlt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      const isLoaded = loadedImageCache.has(resolvedSrc) || loadedImageCache.has(src);
       const extraClass = isLoaded ? 'is-loaded' : '';
       const blurStyle = (isNsfw === true) ? 'filter: blur(22px) brightness(0.38); transform: scale(1.15);' : '';
       const styleAttr = [blurStyle, extraStyle].filter(Boolean).join('; ');
       const stylePart = styleAttr ? `style="${styleAttr}"` : '';
 
-      return `<img src="${safeSrc}" alt="${safeAlt}" class="smooth-img ${className} ${extraClass}" ${stylePart} loading="lazy" decoding="async" onload="loadedImageCache.add('${safeSrc}'); this.classList.add('is-loaded')" onerror="this.parentElement.innerHTML='${fallbackHtml}'" />`;
+      return `<img src="${safeSrc}" data-orig-src="${safeOrig}" alt="${safeAlt}" class="smooth-img ${className} ${extraClass}" ${stylePart} loading="lazy" decoding="async" onload="loadedImageCache.add(this.src); this.classList.add('is-loaded')" onerror="handleSmoothImgError(this, '${icon}', '${jsSafeAlt}')" />`;
     }
 
     function updatePlayerSourceBarOrder() {
@@ -12476,6 +12689,7 @@
       let stallCounter = 0;
       let lastWatchedTime = 0;
       setInterval(() => {
+        if (document.visibilityState !== 'visible' || state.currentTab !== 'watch') return;
         if (!video || video.paused || video.ended || video.seeking || video.readyState < 2) {
           stallCounter = 0;
           return;
@@ -12949,7 +13163,7 @@
 
       let scrollThrottleTimer = null;
       window.addEventListener('scroll', () => {
-        closeAllStatusDropdowns();
+        if (window._activeDropdownCleanup) closeAllStatusDropdowns();
         if (scrollThrottleTimer) return;
         scrollThrottleTimer = setTimeout(() => {
           scrollThrottleTimer = null;
@@ -12958,7 +13172,7 @@
             triggerCatalogInfiniteScroll();
             triggerNewsInfiniteScroll();
           }
-        }, 120);
+        }, 160);
       }, { passive: true });
 
       window.addEventListener('resize', closeAllStatusDropdowns);
@@ -13352,13 +13566,13 @@
       try {
         let res;
         if (activeRateState.existingRateId) {
-          res = await fetch(`https://shikimori.io/api/v2/user_rates/${activeRateState.existingRateId}`, {
+          res = await shikiApiFetch(`/api/v2/user_rates/${activeRateState.existingRateId}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
             body: JSON.stringify({ user_rate: payload })
           });
         } else {
-          res = await fetch(`https://shikimori.io/api/v2/user_rates`, {
+          res = await shikiApiFetch(`/api/v2/user_rates`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
             body: JSON.stringify({ user_rate: { ...payload, target_id: activeRateAnimeId, target_type: 'Anime', user_id: state.currentUser.id } })
@@ -13393,7 +13607,7 @@
       if (!confirm(currentLang === 'en' ? 'Remove title from all Shikimori lists?' : 'Удалить тайтл из всех списков Shikimori?')) return;
 
       try {
-        await fetch(`https://shikimori.io/api/v2/user_rates/${activeRateState.existingRateId}`, {
+        await shikiApiFetch(`/api/v2/user_rates/${activeRateState.existingRateId}`, {
           method: 'DELETE',
           headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
         });
@@ -13472,7 +13686,7 @@
       const newStatus = (nextEp === maxEp && maxEp > 0) ? 'completed' : rate.status;
 
       try {
-        const res = await fetch(`https://shikimori.io/api/v2/user_rates/${rate.id}`, {
+        const res = await shikiApiFetch(`/api/v2/user_rates/${rate.id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ user_rate: { episodes: nextEp, status: newStatus } })
@@ -14021,7 +14235,7 @@
       const variables = { page, limit, order };
       if (search) variables.search = search;
 
-      const res = await fetch('https://shikimori.io/api/graphql', {
+      const res = await shikiApiFetch('/api/graphql', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ query, variables })
@@ -14278,7 +14492,7 @@
       };
 
       if (!hasDesc) {
-        fetch(`https://shikimori.io/api/mangas/${shikiId}`)
+        shikiApiFetch(`/api/mangas/${shikiId}`)
           .then(r => r.json())
           .then(detail => {
             if (detail?.description) {
@@ -14758,7 +14972,7 @@
       const newStatus = (totalEp > 0 && episodeNum >= totalEp) ? 'completed' : 'watching';
 
       try {
-        const res = await fetch(`https://shikimori.io/api/v2/user_rates/${existingRate.id}`, {
+        const res = await shikiApiFetch(`/api/v2/user_rates/${existingRate.id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ user_rate: { episodes: episodeNum, status: newStatus } })
@@ -14775,7 +14989,7 @@
 
     async function initGenresMap() {
       try {
-        const res = await fetch('https://shikimori.io/api/genres');
+        const res = await shikiApiFetch('/api/genres');
         const genres = await res.json();
         if (Array.isArray(genres)) {
           genres.forEach(g => {
@@ -14874,7 +15088,7 @@
 
     async function fetchUserProfile(token) {
       try {
-        const res = await fetch('https://shikimori.io/api/users/whoami', {
+        const res = await shikiApiFetch('/api/users/whoami', {
           headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
         });
         if (res.status === 401) {
@@ -16361,7 +16575,7 @@
 
         // Сначала быстрый v1 запрос (отдаёт весь список с метаданными anime за 1 обращение)
         try {
-          const v1Res = await fetch(`https://shikimori.io/api/users/${userId}/anime_rates?limit=5000`, {
+          const v1Res = await shikiApiFetch(`/api/users/${userId}/anime_rates?limit=5000`, {
             headers,
             signal: AbortSignal.timeout(9000)
           }).catch(() => null);
@@ -16376,7 +16590,7 @@
           let page = 1;
           const limit = 100;
           while (page <= 8) {
-            const res = await fetch(`https://shikimori.io/api/v2/user_rates?user_id=${userId}&target_type=Anime&limit=${limit}&page=${page}`, {
+            const res = await shikiApiFetch(`/api/v2/user_rates?user_id=${userId}&target_type=Anime&limit=${limit}&page=${page}`, {
               headers,
               signal: AbortSignal.timeout(6000)
             }).catch(() => null);
@@ -16679,9 +16893,9 @@
           }
         } catch (_) {}
 
-        // 2. Резервный прямой запрос к Shikimori API
+        // 2. Резервный запрос к Shikimori API через прокси
         if (!topics) {
-          const res = await fetch(`https://shikimori.io/api/topics?forum=news&page=${state.newsState.page}&limit=${state.newsState.limit}${searchParam}`);
+          const res = await shikiApiFetch(`/api/topics?forum=news&page=${state.newsState.page}&limit=${state.newsState.limit}${searchParam}`);
           if (res.ok) {
             topics = await res.json();
           }
@@ -17084,7 +17298,7 @@
           } catch (_) {}
 
           if (!topic || !topic.html_body) {
-            const res = await fetch(`https://shikimori.io/api/topics/${topicId}`);
+            const res = await shikiApiFetch(`/api/topics/${topicId}`);
             if (res.ok) {
               topic = await res.json();
               state.newsState.topicsById[String(topicId)] = topic;
@@ -17420,7 +17634,7 @@
         } catch (_) {}
 
         if (!Array.isArray(comments)) {
-          const directRes = await fetch(`https://shikimori.io/api/comments?commentable_id=${topicId}&commentable_type=Topic&limit=40`);
+          const directRes = await shikiApiFetch(`/api/comments?commentable_id=${topicId}&commentable_type=Topic&limit=40`);
           if (directRes.ok) {
             comments = await directRes.json();
           }
@@ -17483,7 +17697,7 @@
       grid.innerHTML = `<div class="loader-box"><div class="spinner"></div></div>`;
 
       try {
-        const res = await fetch(`https://shikimori.io/api/v2/user_rates?user_id=${state.currentUser.id}&status=${statusFilter}&target_type=Anime`, {
+        const res = await shikiApiFetch(`/api/v2/user_rates?user_id=${state.currentUser.id}&status=${statusFilter}&target_type=Anime`, {
           headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
         });
         const rates = await res.json();
@@ -17630,7 +17844,7 @@
       if (search) variables.search = search;
       if (ids) variables.ids = String(ids);
 
-      const res = await fetch('https://shikimori.io/api/graphql', {
+      const res = await shikiApiFetch('/api/graphql', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ query, variables })
@@ -17665,7 +17879,7 @@
       try {
         if (!status) {
           if (existingRate) {
-            await fetch(`https://shikimori.io/api/v2/user_rates/${existingRate.id}`, {
+            await shikiApiFetch(`/api/v2/user_rates/${existingRate.id}`, {
               method: 'DELETE',
               headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
             });
@@ -17676,7 +17890,7 @@
         }
 
         if (existingRate) {
-          const res = await fetch(`https://shikimori.io/api/v2/user_rates/${existingRate.id}`, {
+          const res = await shikiApiFetch(`/api/v2/user_rates/${existingRate.id}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
             body: JSON.stringify({ user_rate: { status } })
@@ -17686,7 +17900,7 @@
             triggerQuest('quest_add_shiki_list');
           }
         } else {
-          const res = await fetch(`https://shikimori.io/api/v2/user_rates`, {
+          const res = await shikiApiFetch(`/api/v2/user_rates`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` },
             body: JSON.stringify({ user_rate: { status, target_id: animeId, target_type: 'Anime', user_id: state.currentUser.id } })
@@ -19525,7 +19739,7 @@
       state.currentRelationsData = null;
 
       try {
-        const res = await fetch(`https://shikimori.io/api/animes/${animeId}/related`);
+        const res = await shikiApiFetch(`/api/animes/${animeId}/related`);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           state.currentRelationsData = data;
@@ -19642,7 +19856,7 @@
           if (tRes.ok) topics = await tRes.json();
         } catch (_) {}
         if (!Array.isArray(topics)) {
-          const directT = await fetch(`https://shikimori.io/api/animes/${encodeURIComponent(idStr)}/topics?limit=8`).catch(() => null);
+          const directT = await shikiApiFetch(`/api/animes/${encodeURIComponent(idStr)}/topics?limit=8`).catch(() => null);
           if (directT && directT.ok) topics = await directT.json();
         }
 
@@ -19660,7 +19874,7 @@
             if (cRes.ok) comments = await cRes.json();
           } catch (_) {}
           if (!Array.isArray(comments) || comments.length === 0) {
-            const directC = await fetch(`https://shikimori.io/api/comments?commentable_id=${chosenTopic.id}&commentable_type=Topic&limit=40`).catch(() => null);
+            const directC = await shikiApiFetch(`/api/comments?commentable_id=${chosenTopic.id}&commentable_type=Topic&limit=40`).catch(() => null);
             if (directC && directC.ok) comments = await directC.json();
           }
         }
@@ -19781,7 +19995,7 @@
             }
           }
         `;
-        const gqlRes = await fetch('https://shikimori.io/api/graphql', {
+        const gqlRes = await shikiApiFetch('/api/graphql', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ query: gqlQuery, variables: { ids: String(animeId) } })
@@ -19816,7 +20030,7 @@
       } catch (e) {}
 
       try {
-        const res = await fetch(`https://shikimori.io/api/animes/${animeId}/roles`);
+        const res = await shikiApiFetch(`/api/animes/${animeId}/roles`);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           const charEntries = data.filter(r => r && r.character && r.character.id);
@@ -19871,7 +20085,7 @@
                 }
               }
             `;
-            const gqlRes = await fetch('https://shikimori.io/api/graphql', {
+            const gqlRes = await shikiApiFetch('/api/graphql', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
               body: JSON.stringify({ query: gqlQuery, variables: { ids: [String(charId)] } })
@@ -19888,7 +20102,7 @@
         }
 
         if (!char || typeof char.description === 'undefined') {
-          const res = await fetch(`https://shikimori.io/api/characters/${charId}`);
+          const res = await shikiApiFetch(`/api/characters/${charId}`);
           if (res.ok) {
             char = await res.json();
             if (char && char.id) state.charactersCache[String(charId)] = char;
@@ -22258,7 +22472,7 @@
       const user = state.currentUser;
       if (!targetWinner && token && user) {
         try {
-          const res = await fetch(`https://shikimori.io/api/v2/user_rates?user_id=${user.id}&target_type=Anime`, {
+          const res = await shikiApiFetch(`/api/v2/user_rates?user_id=${user.id}&target_type=Anime`, {
             headers: { 'User-Agent': 'KombokoWatchApp', 'Authorization': `Bearer ${token}` }
           });
           const rates = await res.json();
@@ -22509,8 +22723,9 @@
       cycleChibiMascotEmotion(chosen.spriteId);
     }
 
-    // Самостоятельная смена эмоций и реплик Боку (каждые 24 секунды)
+    // Самостоятельная смена эмоций и реплик Боку (каждые 24 секунды, только когда вкладка активна)
     setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
       const isWatch = document.body.classList.contains('in-watch-mode') || document.body.classList.contains('exo-fullscreen-active');
       if (!isWatch) {
         cycleChibiMascotEmotion(null, true);

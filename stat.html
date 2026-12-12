@@ -283,21 +283,22 @@
     body::before, body::after {
       content: '';
       position: fixed;
-      width: 600px;
-      height: 600px;
+      width: 720px;
+      height: 720px;
       border-radius: 50%;
-      filter: blur(140px);
       z-index: -1;
       pointer-events: none;
-      opacity: 0.35;
-      animation: floatOrbs 12s ease-in-out infinite alternate;
+      opacity: 0.26;
     }
-    body::before { top: -150px; left: -150px; background: var(--orb-1); }
-    body::after { bottom: -150px; right: -150px; background: var(--orb-2); animation-delay: -6s; }
-
-    @keyframes floatOrbs {
-      0% { transform: translateY(0px) scale(1); }
-      100% { transform: translateY(40px) scale(1.1); }
+    body::before {
+      top: -220px;
+      left: -220px;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 68%);
+    }
+    body::after {
+      bottom: -220px;
+      right: -220px;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 68%);
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
@@ -1394,6 +1395,29 @@
       .theme-option-card:first-child { grid-column: auto; }
     }
 
+    @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+      body::before, body::after {
+        width: 420px;
+        height: 420px;
+        opacity: 0.22;
+      }
+      .nav-rail,
+      .md-btn-tonal,
+      .glass-card,
+      .sync-banner,
+      .modal-overlay,
+      .modal-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .nav-rail {
+        background: rgba(12, 10, 20, 0.96) !important;
+      }
+      html[data-theme-mode="light"] .nav-rail {
+        background: rgba(247, 246, 242, 0.96) !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1819,15 +1843,56 @@
       return `${API_BASE}${clean}`;
     }
 
+    let _shikiPreferredBase = null;
+    let _shikiPreferredTs = 0;
+
     async function shikiApiFetch(path, options = {}) {
       const cleanPath = path.startsWith('/') ? path : '/' + path;
-      try {
-        const wRes = await fetch(`${SHIKI_PROXY_BASE}${cleanPath}`, options);
-        if (wRes && wRes.status !== 404 && wRes.status !== 502 && wRes.status !== 503 && wRes.status !== 522 && wRes.status !== 524) {
-          return wRes;
+      const serverBase = apiUrl('/api/shiki');
+      const allBases = [serverBase, SHIKI_PROXY_BASE, 'https://shikimori.io'].filter((b, idx, arr) => b && arr.indexOf(b) === idx);
+      const bases = (_shikiPreferredBase && Date.now() - _shikiPreferredTs < 5 * 60 * 1000 && allBases.includes(_shikiPreferredBase))
+        ? [_shikiPreferredBase, ...allBases.filter(b => b !== _shikiPreferredBase)]
+        : allBases;
+
+      let lastRes = null;
+      let lastErr = null;
+
+      for (const base of bases) {
+        let timer = null;
+        let fetchOpts = { ...options };
+        if (!fetchOpts.signal && typeof AbortController !== 'undefined') {
+          const ctrl = new AbortController();
+          timer = setTimeout(() => ctrl.abort(), 7000);
+          fetchOpts.signal = ctrl.signal;
         }
-      } catch (_) {}
-      return fetch(`https://shikimori.io${cleanPath}`, options);
+        try {
+          const res = await fetch(`${base}${cleanPath}`, fetchOpts);
+          if (timer) clearTimeout(timer);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const isApi = cleanPath.startsWith('/api/');
+          const isHtmlFallback = isApi && ct.includes('text/html');
+          const isProxyMiss = (base === serverBase && res.status === 404 && !res.headers.get('x-shiki-proxy'))
+            || res.status === 405
+            || res.status === 502
+            || res.status === 503
+            || res.status === 504
+            || (res.status >= 520 && res.status <= 526);
+
+          if (!isHtmlFallback && !isProxyMiss) {
+            if (res.ok || res.status === 401 || res.status === 422) {
+              _shikiPreferredBase = base;
+              _shikiPreferredTs = Date.now();
+            }
+            return res;
+          }
+          lastRes = res;
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          lastErr = err;
+        }
+      }
+      if (lastRes) return lastRes;
+      throw lastErr || new Error('Shikimori API unavailable');
     }
 
     function getDeviceId() {
